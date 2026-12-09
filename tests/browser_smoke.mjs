@@ -22,7 +22,7 @@ for (const [w, h, tag] of [[1280, 900, "desktop"], [390, 844, "mobile"]]) {
     const t = await p.locator("#" + id).innerText().catch(() => "");
     check(`${tag}: section ${id} renders`, !/failed to render|Could not load/.test(t) && t.length > 100, `${t.length} chars`);
   }
-  check(`${tag}: Ask the Desk is the tab right after Home`, (await p.$$eval("#nav a", (as) => as.map((a) => a.textContent))).slice(0, 2).join("|") === "Home|Ask the Desk");
+  check(`${tag}: Ask the Desk is the tab right after Summary`, (await p.$$eval("#nav a", (as) => as.map((a) => a.textContent))).slice(0, 2).join("|") === "Summary|Ask the Desk");
   const tabs = await p.$$eval("#nav a", (as) => as.map((a) => a.dataset.tab));
   const bad = [];
   for (const t of tabs) {

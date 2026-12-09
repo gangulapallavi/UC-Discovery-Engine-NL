@@ -130,7 +130,7 @@ SEC.desk = () => `<section class="block desk-block" id="desk"><div class="wrap">
     <div id="desk-thread" class="desk-thread" aria-live="polite">${DESK.answers.length ? DESK.answers.map((a, i) => Desk.renderAnswer(a, i, DESK.extra[i])).join("") : `<div class="desk-empty"><p class="muted small">Pick a question below, or type your own.</p></div>`}</div>
     <div class="row desk-suggest">${DESK_SUGGEST.map((d) => `<button class="small" data-act="desk-ask" data-q="${esc(d)}">${esc(d)}</button>`).join("")}</div>
     <form class="desk-input" data-form="desk"><label for="desk-q" class="sr">Your question</label><input id="desk-q" autocomplete="off" placeholder="Type a question, e.g. why do people call a local person?" maxlength="300"><button class="primary" type="submit">Ask</button></form>
-    <p class="small" style="margin:10px 0 0">Have your own comments to test? <a href="#lab">Add your own data</a>.</p>
+    <p class="small" style="margin:10px 0 0">Have your own comments to test? <a href="#lab">Analyse your data</a>.</p>
     <div class="row tiny faint" style="margin-top:8px"><label><input type="checkbox" id="desk-llm" ${AI.hasWebGPU() ? "" : "disabled"}> Also let an AI write the answer in its own words ${AI.hasWebGPU() ? "(big download, about 1 GB, only once)" : "(works only on a computer with Chrome or Edge)"}</label></div>
   </div>
 </div></section>`;
@@ -213,7 +213,7 @@ SEC.findings = () => {
   const any = wcount(c, themesOf), top3 = sorted(any).filter(([k]) => VAL(k) === "problem").slice(0, 3);
   const canMix = !!targetMix();
   return `<section class="block" id="findings"><div class="wrap">
-    <p class="eyebrow">Main points</p>
+    <p class="eyebrow">Key insights</p>
     <h2>Three things we learned</h2>
     <p class="lede">Online, ${pct(neg, tot)}% of comments are unhappy${w ? " (after the star fix)" : ""}. But in our survey, ${noIssue ?? "?"} of ${D.survey?.n_responses ?? "?"} customers had no problem at all. Unhappy people write more online. People who just stop booking usually write nothing.</p>
     <div class="row" style="margin-bottom:8px">
@@ -246,7 +246,7 @@ const PIPE = () => {
 SEC.method = () => {
   const p = PIPE(), cur = p[S.pipe];
   return `<section class="block" id="method"><div class="wrap">
-    <p class="eyebrow">Method</p>
+    <p class="eyebrow">Pipeline</p>
     <h2>How we went from comments to ideas</h2>
     <p class="lede">Tap a step. You'll see the AI's part and the person's part.</p>
     <div class="pipe" role="group" aria-label="Pipeline steps">${p.map((x, i) => `<button data-act="pipe" data-i="${i}" aria-pressed="${i === S.pipe}"><span class="n">0${i + 1}</span><span class="t">${x[0]}</span><span class="c">${x[1]}</span></button>`).join("")}</div>
@@ -281,7 +281,7 @@ const SRC_USED = (s, cs) => {
 SEC.sources = () => {
   const s = D.stats, cs = D.cleaning_stats || {}, used = SRC_USED(s, cs);
   return `<section class="block" id="sources"><div class="wrap">
-    <p class="eyebrow">Sources</p>
+    <p class="eyebrow">Data sources</p>
     <h2>Where the comments come from</h2>
     <div class="tiles">
       <div class="tile"><b>${used.length}</b><span>sources used</span></div>
@@ -326,7 +326,7 @@ function QUESTIONS() {
   ];
 }
 SEC.questions = () => `<section class="block" id="questions"><div class="wrap">
-  <p class="eyebrow">Key questions</p>
+  <p class="eyebrow">Research questions</p>
   <h2>Our 8 research questions, with short answers</h2>
   <p class="lede">Tap a question to open it. The dots show how much proof we have (5 = a lot). Survey numbers come from ${D.survey?.n_responses} people, so they are a small sample.</p>
   <div class="grid">${QUESTIONS().map((x, i) => `<details class="qcard"><summary><span class="qn">${i + 1}</span><span><span class="qq">${esc(x.q)}</span><div class="qa">${strength(x.s)}${esc(x.a)}</div></span><span class="chev" aria-hidden="true">⌄</span></summary>
@@ -340,7 +340,7 @@ SEC.journey = () => {
   const counts = wcount(inStage, themesOf), n = Object.values(wcount(inStage, () => "x"))[0] || 0;
   const entries = sorted(counts).map(([k, v]) => [k, v, tl(k), VCOL[VAL(k)]]);
   return `<section class="block" id="journey"><div class="wrap">
-    <p class="eyebrow">Journey</p>
+    <p class="eyebrow">Customer journey</p>
     <h2>From booking to the next need: what goes right and wrong</h2>
     <p class="lede">Choose a moment. Each bar is a topic people raise at that moment. Tap a bar to read the comments.</p>
     <div class="stages" role="group" aria-label="Journey stage">${STAGES.map(([id, l]) => `<button data-act="stage" data-v="${id}" aria-pressed="${S.stage === id}">${l}<span class="k">${c.filter((r) => r.journey_stage === id).length}</span></button>`).join("")}</div>
@@ -367,7 +367,7 @@ SEC.segments = () => {
   const row = ([name, items]) => { const oc = OUT.map((o) => items.filter((r) => outcome(r) === o).length); return `<div class="bar" title="${esc(name)}: ${OUT.map((o, i) => `${o} ${oc[i]}`).join(", ")}"><span>${esc(name)}</span><span class="track">${oc.map((v, i) => (v ? `<span class="fill" style="width:${(100 * v) / Math.max(1, items.length)}%;background:${OCOL[i]};border-radius:0"></span>` : "")).join("")}</span><span class="val">n=${items.length}</span></div>`; };
   const themeRows = [...new Set(G.g.flatMap(([, it]) => it.flatMap(themesOf)))].map((t) => [t, ...G.g.map(([, it]) => it.filter((r) => themesOf(r).includes(t)).length)]).sort((a, b) => b.slice(1).reduce((x, y) => x + y, 0) - a.slice(1).reduce((x, y) => x + y, 0)).slice(0, 8);
   return `<section class="block" id="segments"><div class="wrap">
-    <p class="eyebrow">Groups</p>
+    <p class="eyebrow">Segments</p>
     <h2>Compare groups of customers</h2>
     <p class="lede">Pick two groups to compare. Most comments don't say if the person booked again. We never count silence as leaving.</p>
     <div class="seg" role="group" aria-label="Segment" style="margin-bottom:18px">${Object.entries(groups).map(([k, v]) => `<button data-act="seg" data-v="${k}" aria-pressed="${S.seg === k}">${v.label}</button>`).join("")}</div>
@@ -413,7 +413,7 @@ SEC.opportunities = () => {
   else if (S.oppView === "mech") body = `<div class="grid g2">${ranked.map((o) => `<div class="card"><p class="eyebrow">${o.id} · ${esc(human(o.journey_stage))}</p><h3>${esc(o.hypothesis)}</h3><p class="muted">${esc(o.retention_mechanism)}</p><p class="small">${o.n_support} for, ${o.counter_ids.length} against. Did the supporters book again? ${esc(sorted(o.repeat_mix).map(([k, v]) => `${human(k)} ${v}`).join(", "))}.</p></div>`).join("")}</div>`;
   else { const g = unmetGroups(pool()); body = `<p class="muted">Needs the AI found in the comments. Tap one to read them.</p>${bars(sorted(Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.length]))).map(([k, v]) => [k, v, k]), { act: "unmet-quotes" })}`; }
   return `<section class="block" id="opportunities"><div class="wrap">
-    <p class="eyebrow">Ideas</p>
+    <p class="eyebrow">Opportunities</p>
     <h2>Ideas that could bring people back</h2>
     <p class="lede">Each idea is a guess to test, not a fact. "Proof" comes from the data. You can score the rest. The score only says what to look at first.</p>
     <div class="seg" role="group" aria-label="Opportunity view" style="margin-bottom:20px">${Object.entries(views).map(([k, v]) => `<button data-act="oppview" data-v="${k}" aria-pressed="${S.oppView === k}">${v}</button>`).join("")}</div>
@@ -422,7 +422,7 @@ SEC.opportunities = () => {
 };
 
 SEC.caveats = () => `<section class="block" id="caveats"><div class="wrap">
-    <p class="eyebrow">Limits</p>
+    <p class="eyebrow">Bias and limits</p>
     <h2>What to keep in mind</h2>
     <div class="seg" role="group" aria-label="Limits view" style="margin:14px 0 18px"><button data-act="cav" data-v="bias" aria-pressed="${S.cav === "bias"}">Why the data leans negative</button><button data-act="cav" data-v="limits" aria-pressed="${S.cav === "limits"}">What we can't know yet</button></div>
     ${S.cav === "bias" ? SEC.bias() : SEC.limits()}
@@ -569,7 +569,7 @@ const LSTEPS = ["Read", "Clean up", "Label", "Check", "Topics", "Ideas", "Next"]
 const ALIASES = { text: ["text", "review", "content", "comment", "feedback", "body", "raw_text", "raw text", "response", "summary (paraphrased)"], date: ["published_at", "date", "at", "created_at", "timestamp"], rating: ["rating", "score", "stars", "rating (1-5)"], url: ["url", "link", "source_url"], service: ["service", "category"] };
 const guess = (cols, n) => { const low = cols.map((c) => c.toLowerCase().trim()); for (const x of n) { const i = low.indexOf(x); if (i >= 0) return cols[i]; } return ""; };
 SEC.lab = () => `<section class="block" id="lab"><div class="wrap">
-  <p class="eyebrow">Try it</p>
+  <p class="eyebrow">Analyse your data</p>
   <h2>Test the tool with your own comments</h2>
   <p class="lede">Add a file, or paste comments (one on each line). It all runs on your device. Nothing is sent anywhere. Your results are marked <span class="pill ai">live</span> and kept apart from our data.</p>
   <div class="grid g2">
@@ -659,11 +659,11 @@ function renderLab() {
 // ======================================================= render + events
 // Views: 5 main tabs, each with a few sub-tabs. One view at a time, so people switch instead of scrolling.
 const TABS = [
-  ["home", "Home", "c1", [["home", "Home", ["top", "dash"]]]],
-  ["ask", "Ask the Desk", "c5", [["desk", "Ask a question", ["desk"]], ["lab", "Add your own data", ["lab"]]]],
-  ["found", "What we found", "c2", [["findings", "Main points", ["findings"]], ["questions", "Key questions", ["questions"]], ["journey", "Journey", ["journey"]], ["segments", "Groups", ["segments"]]]],
-  ["ideas", "Ideas", "c4", [["opportunities", "Ideas", ["opportunities"]]]],
-  ["how", "How we know", "c3", [["method", "Method", ["method"]], ["sources", "Sources", ["sources"]], ["validation", "AI evidence log", ["validation"]], ["caveats", "Limits", ["caveats"]]]],
+  ["home", "Summary", "c1", [["home", "Summary", ["top", "dash"]]]],
+  ["ask", "Ask the Desk", "c5", [["desk", "Research assistant", ["desk"]], ["lab", "Analyse your data", ["lab"]]]],
+  ["found", "Insights", "c2", [["findings", "Key insights", ["findings"]], ["questions", "Research questions", ["questions"]], ["journey", "Customer journey", ["journey"]], ["segments", "Segments", ["segments"]]]],
+  ["ideas", "Opportunities", "c4", [["opportunities", "Opportunities", ["opportunities"]]]],
+  ["how", "Methodology", "c3", [["method", "Pipeline", ["method"]], ["sources", "Data sources", ["sources"]], ["validation", "AI evidence log", ["validation"]], ["caveats", "Bias and limits", ["caveats"]]]],
 ];
 const SUBS = TABS.flatMap(([main, , col, subs]) => subs.map(([id, label, secs]) => ({ main, id, label, secs, col })));
 const ORDER = [...SUBS.flatMap((x) => x.secs)];

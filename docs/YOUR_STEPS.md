@@ -34,7 +34,7 @@ These sites don't allow automatic collection without a login, or they charge for
 
 ## Step 3: Blind golden-set labelling (about 40 minutes)
 Do this on a laptop, after the site is live.
-1. Open the site and click **How we know** in the top menu, then the **AI evidence log** sub-tab, then open **Label the 20 golden-set items yourself**.
+1. Open the site and click **Methodology** in the top menu, then the **AI evidence log** sub-tab, then open **Label the 20 golden-set items yourself**.
 2. For each of the 20 items, choose *repeat status*, *primary theme* and *sentiment*, and tick any *secondary themes* and *alternatives* that apply. Use your own judgement. **Before you finish, don't open evidence drawers or Ask the Desk sources**, because they show the AI's labels.
 3. When all 20 are done, click **Freeze my labels and reveal the engine's**. Labels cannot be changed after this.
 4. Click **Download frozen labels (JSON)** and **Download comparison (CSV)**, then send both files in the project chat.
@@ -52,7 +52,7 @@ Labelling guide:
 
 ## Step 4: Testing checklist (about 15 minutes)
 Open the site in an **incognito window**. Tick each item and note anything odd.
-- [ ] Desktop: 5 coloured tabs sit in one row: Home, Ask the Desk, What we found, Ideas, How we know. Inside some tabs, small sub-tabs switch the part you see (for example Main points, Key questions, Journey, Groups).
+- [ ] Desktop: 5 coloured tabs sit in one row: Summary, Ask the Desk, Insights, Opportunities, Methodology. Inside some tabs, small sub-tabs switch the part you see (for example Main points, Key questions, Journey, Groups).
 - [ ] Summary: the tiles show real counts. "Pick what you want to see" switches the chart, one at a time.
 - [ ] Old summary note: the dashboard tiles and panels show real counts. Each panel's link opens its tab, and a question chip opens Ask the Desk with an answer.
 - [ ] Phone: everything is readable, nothing spills off the side, and the tab row scrolls sideways.
@@ -63,8 +63,8 @@ Open the site in an **incognito window**. Tick each item and note anything odd.
 - [ ] Overview: switch **Core categories / All**. The numbers change.
 - [ ] Journey: click a bar. A panel opens with real quotes.
 - [ ] Opportunities: rate one opportunity and the score appears. Moving a weight slider re-ranks.
-- [ ] Ask the Desk → Add your own data: paste a review you write yourself (for example "My AC technician never came back for the follow-up, so I called the local guy") and click **Run the seven steps**. The model downloads (about 90 MB), then step 3 shows the review tagged and marked "live". Use Next to see each step.
-- [ ] Ask the Desk → Add your own data: upload a small CSV with a column named `review`. The columns are detected, and short or duplicate rows are removed.
+- [ ] Ask the Desk → Analyse your data: paste a review you write yourself (for example "My AC technician never came back for the follow-up, so I called the local guy") and click **Run the seven steps**. The model downloads (about 90 MB), then step 3 shows the review tagged and marked "live". Use Next to see each step.
+- [ ] Ask the Desk → Analyse your data: upload a small CSV with a column named `review`. The columns are detected, and short or duplicate rows are removed.
 - [ ] AI evidence log: before you label, the dots show "?" and the matrix shows dashes. After you freeze your labels, the dots, bars, kappa, matrix and "Where it failed" cards fill in from your answers.
 - [ ] How it works: under "Survey and interviews" it says no interviews yet, with a template link.
 - [ ] Footer downloads: each file opens (CSV in Excel or Sheets, JSON or Markdown in any editor). The evidence log link opens.
