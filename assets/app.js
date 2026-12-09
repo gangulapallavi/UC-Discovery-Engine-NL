@@ -120,7 +120,7 @@ SEC.top = () => {
 };
 
 // ---------------- Ask the Desk (right after the overview)
-const DESK_SUGGEST = ["Why do people not book a second time?", "Why do happy customers not come back?", "Who do people call instead of Urban Company?", "What makes people need a service again?", "How are AC repair and cleaning different?", "Do people keep the same worker?", "Which ideas have the most proof?", "Can we trust this data?"];
+const DESK_SUGGEST = ["Summarise what the data says", "Why are people unhappy with Urban Company?", "What do people like about Urban Company?", "Why do people not book a second time?", "Why do happy customers not come back?", "Who do people call instead of Urban Company?", "What makes people need a service again?", "How are AC repair and cleaning different?", "Do people keep the same worker?", "Which ideas have the most proof?", "Can we trust this data?"];
 const DESK = { answers: [], extra: {} };
 SEC.desk = () => `<section class="block desk-block" id="desk"><div class="wrap">
   <p class="eyebrow">Research assistant</p>

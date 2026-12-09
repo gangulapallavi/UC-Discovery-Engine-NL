@@ -70,10 +70,10 @@ function confFrom(nPublic, nSurvey) {
   if (nPublic >= 40) return "Medium";
   return "Low";
 }
-const CATS = [["ac_appliance_repair", /\b(ac|a\.c\.|air ?con|appliance|washing|fridge|repair|technician)\b/i], ["cleaning", /clean|bathroom|kitchen|deep clean/i], ["salon_beauty_spa", /salon|beauty|spa|massage|wax|facial|hair/i], ["electrician_plumber_carpenter", /electric|plumb|carpent/i], ["pest_control", /pest|termite|cockroach/i], ["water_purifier", /\bro\b|purifier|water filter/i]];
+const CATS = [["ac_appliance_repair", /\b(ac|a\.c\.|air ?con|appliance|washing|fridge|repair|technician)\b/i], ["cleaning", /clean|bathroom|kitchen|deep clean/i], ["salon_beauty_spa", /salon|beauty|spa|massage|wax|facial|hair/i], ["electrician_plumber_carpenter", /electric|plumb|carpent/i], ["pest_control", /pest|termite|cockroach/i], ["water_purifier", /\bro\b|purifier|water filter/i], ["painting_waterproofing", /paint|waterproof|whitewash/i]];
 
 // ------------------------------------------------------------------ analyses
-const CAT_NAMES = { ac_appliance_repair: "AC and appliance repair", cleaning: "Cleaning", salon_beauty_spa: "Salon, beauty and spa", electrician_plumber_carpenter: "Electrician, plumber and carpenter", pest_control: "Pest control", water_purifier: "Water purifier", native_products: "Native products", painting_waterproofing: "Painting and waterproofing", instahelp: "InstaHelp", other: "Other or unclear" };
+const CAT_NAMES = { unknown: "Service not stated", ac_appliance_repair: "AC and appliance repair", cleaning: "Cleaning", salon_beauty_spa: "Salon, beauty and spa", electrician_plumber_carpenter: "Electrician, plumber and carpenter", pest_control: "Pest control", water_purifier: "Water purifier", native_products: "Native products", painting_waterproofing: "Painting and waterproofing", instahelp: "InstaHelp", other: "Other or unclear" };
 const catName = (k) => CAT_NAMES[k] || C.cap(C.human(k));
 const CITY_RE = /\b(bangalore|bengaluru|mumbai|delhi|ncr|gurgaon|gurugram|noida|hyderabad|chennai|pune|kolkata|ahmedabad|jaipur)\b/i;
 const A = {};
@@ -219,33 +219,114 @@ A.opps = () => {
     confidence: conf("Medium", "Evidence strength is computed; value and feasibility still need your judgement."), evidence: [],
   };
 };
+
+// ------------------------------------------------------------------ summaries over all comments
+const rp = (a, b) => Math.round(C.pct(a, b));
+const UNHAPPY = () => P().filter((r) => r.sentiment === "negative" || r.sentiment === "mixed");
+const HAPPY = () => P().filter((r) => r.sentiment === "positive");
+const PROBLEMS = {
+  support_resolution: "no one fixes it when something goes wrong", availability_cancellation: "workers cancel late or don't turn up",
+  trust_inconsistency: "the work is poor or changes from visit to visit", price_perception: "prices and extra fees feel too high",
+  app_experience: "the app is slow or buggy", "emergent:property_damage": "things get damaged during the visit",
+  local_preference: "a local person feels cheaper or easier", choice_difficulty: "it isn't clear what a service includes",
+  safety_privacy: "safety or behaviour worries", same_professional: "they can't keep the same worker", no_continuity: "nothing happens after the job",
+};
+const chipCode = (t) => "WEB-" + t.replace(/^emergent:/, "").replace(/[^a-z]/gi, "").toUpperCase().slice(0, 10);
+const quoteOf = (r) => (r.quote_verified && r.supporting_quote ? r.supporting_quote : r.raw_text.slice(0, 150) + (r.raw_text.length > 150 ? "…" : ""));
+function pickQuotes(items, n = 2, re, theme) {
+  const seen = new Set(), score = (r) => (theme && r.primary_theme === theme) * 3 + (re ? re.test(quoteOf(r)) * 10 + re.test(r.raw_text) : 0) + (quoteOf(r).length >= 35) * 3 + (r.text_kind !== "paraphrase") * 4 + !!r.quote_verified * 2 + ["explicit_non_repeat", "intent_not_to_return"].includes(r.repeat_status) * 2 + Math.min((r.supporting_quote || "").length, 120) / 60;
+  return [...items].sort((a, b) => score(b) - score(a) || String(a.evidence_id).localeCompare(b.evidence_id)).filter((r) => { const k = r.platform; if (seen.has(k) && seen.size < n) return false; seen.add(k); return true; }).slice(0, n);
+}
+function quoteFor(r, re) {
+  const q = quoteOf(r);
+  if (!re || re.test(q) || !re.test(r.raw_text)) return q;
+  const sent = r.raw_text.split(/(?<=[.!?])\s+|\n+/).find((x) => re.test(x)) || q;
+  return sent.length > 170 ? sent.slice(0, 167) + "…" : sent;
+}
+const TOPIC_RE = () => Object.fromEntries(THEME_KEYS);
+const qline = (r, re) => `“${esc(quoteFor(r, re))}” <span class="tiny faint">(${esc(C.human(r.platform))}, ${esc(r.published_at || "undated")})</span>`;
+function rankProblems(u) {
+  const m = {}; for (const r of u) for (const t of new Set(themesOf(r))) if (PROBLEMS[t]) m[t] = (m[t] || 0) + 1;
+  return C.sorted(m);
+}
+const joinAnd = (xs) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
+A.complaints = () => {
+  const u = UNHAPPY(), all = P(), ranked = rankProblems(u), top4 = ranked.slice(0, 4), lv = u.filter((r) => ["explicit_non_repeat", "intent_not_to_return"].includes(r.repeat_status));
+  return {
+    headline: `Mostly because ${joinAnd(ranked.slice(0, 3).map(([t]) => PROBLEMS[t]))}.`,
+    lead: `${u.length} of ${all.length} online comments in view (${rp(u.length, all.length)}%) are unhappy. Ranked by how often each reason comes up in them: ${ranked.slice(0, 6).map(([t, v]) => `${lc(C.tl(t))} ${rp(v, u.length)}% ${pubChip(chipCode(t), `Unhappy comments: ${C.tl(t)}`, u.filter((r) => themesOf(r).includes(t)))}`).join(", ")}. One comment can give more than one reason.`,
+    bullets: [
+      ...top4.map(([t, v]) => { const re = TOPIC_RE()[t], qs = pickQuotes(u.filter((r) => themesOf(r).includes(t)), 1, re, t); return `<strong>${esc(C.tl(t))}</strong> (${v}): ${qs.map((r) => qline(r, re)).join(" ")}`; }),
+      `${lv.length} of these people say they won't come back. They mention ${themeList(topThemes(lv, 3).filter(([t]) => PROBLEMS[t]))}. ${pubChip("WEB-LEAVERS", "Unhappy comments that say they won't come back", lv)}`,
+      `In the survey, the issues people said would stop them rebooking were ${list(top("BARRIERS", 3))}. ${svChip("BARRIERS")}`,
+      `Unhappy people write more, so these are the loudest reasons, not a measure of how many customers feel this. ${mChip("NOTE-BIAS")}`,
+    ],
+    confidence: conf(u.length >= 100 ? "Medium" : "Low", `Based on ${u.length} unhappy comments from ${new Set(u.map((r) => r.platform)).size} websites, each reason backed by exact quotes.`),
+    evidence: u,
+  };
+};
+const LIKES = [["Polite, good behaviour", /polite|behaviou?r|humble|courteous|nice person|well.?mannered|respectful/i], ["Good, neat work", /neat|clean|excellent work|good work|great job|good job|thorough|perfect|quality/i],
+  ["On time and quick", /on time|punctual|timely|quick|fast|prompt|in time|on tym/i], ["Easy and convenient", /easy|convenient|hassle|one place|one platform|all in one|user friendly|time saving/i],
+  ["Skilled and professional", /professional|skilled|expert|knowledge|trained|explained/i], ["Worth the money", /worth|reasonable|value|affordable|fair price|no hidden/i]];
+A.praise = () => {
+  const h = HAPPY(), all = P(), rows = LIKES.map(([k, re]) => [k, h.filter((r) => re.test(r.raw_text))]).filter(([, it]) => it.length).sort((a, b) => b[1].length - a[1].length);
+  return {
+    headline: `People like it when ${joinAnd(rows.slice(0, 3).map(([k]) => lc(k).replace(/^good, neat work$/, "the work is neat").replace(/^polite, good behaviour$/, "the worker is polite").replace(/^on time and quick$/, "the worker is on time").replace(/^easy and convenient$/, "booking is easy").replace(/^skilled and professional$/, "the worker is skilled").replace(/^worth the money$/, "it feels worth the money")))}.`,
+    lead: `${h.length} of ${all.length} online comments in view (${rp(h.length, all.length)}%) are happy. What they praise: ${rows.map(([k, it], i) => `${lc(k)} (${it.length}) ${pubChip("WEB-LIKE" + (i + 1), `Happy comments: ${k}`, it)}`).join(", ")}. ${pubChip("WEB-HAPPY", "All happy comments", h)}`,
+    bullets: [
+      ...rows.slice(0, 3).map(([k, it]) => `<strong>${esc(k)}</strong>: ${pickQuotes(it.filter((r) => (r.raw_text || "").length > 25), 1, LIKES.find(([x]) => x === k)[1]).map((r) => qline(r, LIKES.find(([x]) => x === k)[1])).join(" ")}`),
+      `In the survey, the strongest reasons to pick a provider were ${list(top("CHOOSE", 3))}. ${svChip("CHOOSE")}`,
+      `Happy comments are short and rarely say if the person booked again, so they show what works, not why people return.`,
+    ],
+    confidence: conf(h.length >= 80 ? "Medium" : "Low", `Grouped by keywords in ${h.length} happy comments. Most are short.`), evidence: h,
+  };
+};
+A.overview = () => {
+  const u = UNHAPPY(), all = P(), ranked = rankProblems(u), g = retGroups(), local = cnt("WHO", "A local person I already knew"), ucw = cnt("WHO", "Urban Company");
+  return {
+    headline: "People stop booking when a visit doesn't go as promised and no one helps put it right. Many quietly go back to a local person they know.",
+    lead: `From ${all.length} online comments and a ${N()}-person survey. ${rp(u.length, all.length)}% of comments are unhappy. ${mChip("NOTE-DATA")}`,
+    bullets: [
+      `<strong>Top reasons in unhappy comments:</strong> ${ranked.slice(0, 4).map(([t, v]) => `${lc(C.tl(t))} ${rp(v, u.length)}% ${pubChip(chipCode(t), `Unhappy comments: ${C.tl(t)}`, u.filter((r) => themesOf(r).includes(t)))}`).join(", ")}.`,
+      `<strong>Damage is a surprise finding:</strong> ${withTheme(["emergent:property_damage"]).length} comments say something at home was damaged. ${pubChip("WEB-DAMAGE", "Comments about damage", withTheme(["emergent:property_damage"]))}`,
+      `<strong>Where the next job goes:</strong> in the survey, a local person they knew (${local}) about as often as Urban Company (${ucw}). ${svChip("WHO")}`,
+      `<strong>Booking again:</strong> ${g.yes} of ${g.base} survey people whose 90 days are over booked again. ${svChip("RETURN")} ${mChip("NOTE-WINDOW")}`,
+      `<strong>What works:</strong> polite, on-time, skilled workers and easy booking. ${pubChip("WEB-HAPPY", "All happy comments", HAPPY())}`,
+      `Price comes up too (${rp((ranked.find(([t]) => t === "price_perception") || [0, 0])[1], u.length)}% of unhappy comments), but changing price is outside this case.`,
+    ],
+    confidence: conf("Medium", "Many comments and several websites agree on the top reasons. The survey is small, and online comments lean negative."), evidence: u,
+  };
+};
 function themeAnswer(tid) {
   const it = withTheme([tid]), lv = it.filter((r) => ["explicit_non_repeat", "intent_not_to_return"].includes(r.repeat_status));
   const cats = C.sorted(it.reduce((m, r) => ((m[r.category] = (m[r.category] || 0) + 1), m), {})).slice(0, 3);
   return {
     headline: `${C.tl(tid)} comes up in ${it.length} of ${P().length} online comments.`,
-    lead: `Most often in ${cats.map(([k, v]) => `${lc(catName(k))} (${v})`).join(", ")}. ${lv.length} of these item${lv.length === 1 ? " comes" : "s come"} from people who say they are leaving. ${pubChip("WEB-T", `Online comments: ${C.tl(tid)}`, it)} ${mChip("NOTE-BIAS")}`,
-    bullets: [`Related survey answer, what would stop people rebooking: ${list(top("BARRIERS", 3))}. ${svChip("BARRIERS")}`],
+    lead: `Most often in ${cats.map(([k, v]) => `${lc(catName(k))} (${v})`).join(", ")}. ${lv.length} of these come${lv.length === 1 ? "s" : ""} from people who say they are leaving. ${pubChip("WEB-T", `Online comments: ${C.tl(tid)}`, it)} ${mChip("NOTE-BIAS")}`,
+    bullets: [...pickQuotes(it, 2, TOPIC_RE()[tid], tid).map((r) => `In their words: ${qline(r, TOPIC_RE()[tid])}`), `${rp(it.filter((r) => r.sentiment === "negative" || r.sentiment === "mixed").length, it.length)}% of these comments are unhappy.`, `Related survey answer, what would stop people rebooking: ${list(top("BARRIERS", 3))}. ${svChip("BARRIERS")}`],
     confidence: conf(confFrom(it.length, 0), "Counts are from complaint-heavy online comments, so they show salience, not prevalence."), evidence: it,
   };
 }
 const ROUTES = [
   ["interviews", /interview|simulat/i],
+  ["overview", /summar|overview|big picture|in short|tl;?dr|main (problem|finding|issue)|key (finding|insight)|what does the data (say|show)|what did (we|you) (find|learn)|tell me about (the )?(data|customers|urban)/i],
   ["satisfied", /(satisf|happy|good experience|liked).*(not|n't|never|don.?t).*(book|return|come back|use)|silent|quiet/i],
+  ["bias", /\bbias|skew|representative|lean.? negative|(data|comments|reviews) .*too negative|complain(t|ers)? only/i],
+  ["praise", /\b(like|loves?|praise|enjoy|happy with|good about|best about|positive|works well|appreciate)\b/i],
+  ["complaints", /hate|dislike|complain|annoy|angry|frustrat|unhappy|upset|bad (about|experience|review)|worst|what.?s wrong|go(es)? wrong|biggest (problem|issue)|pain point|negative|criticis|why .*(rate|review).* low|1.?star/i],
   ["why_not", /(why|reason).*(not|n't|never|stop|don.?t|didn.?t|leave|churn|drop)|second time|not (book|come|return)|churn|drop.?off|stop using|leave/i],
   ["why_rebook", /(why|what makes).*(book again|return|come back|repeat|loyal|stay)|repeat customer|loyal/i],
   ["triggers", /trigger|need (a )?service again|need .* again|next need|notice|recogni|when do .*need|realis|realiz|what prompts|remind/i],
   ["alternatives", /local|alternative|instead|competitor|neighbou?r|whatsapp|off.?app|other (app|provider)|who do they (turn|call|go)|switch/i],
   ["pro", /same (pro|professional|person|cleaner|technician|worker)|relationship|professional('s)? number|rebook (the|a) pro/i],
   ["expect", /expect|after (the )?(service|visit|booking)|post.?service|follow.?up|warranty/i],
-  ["category", /\b(ac|cleaning|salon|spa|appliance|repair|plumb|electric|carpent|pest|purifier|categor)/i],
+  ["category", /\b(ac|cleaning|salon|spa|appliance|repair|plumb|electric|carpent|pest|purifier|paint|waterproof|categor)/i],
   ["segments", /city|bangalore|bengaluru|hyderabad|household|family|elders|channel|acquisition|how .*find|segment|\bage\b/i],
   ["unmet", /unmet|need(s)? .*(not|un)met|missing|wish|gap|pain point/i],
   ["opps", /opportunit|\bideas?\b|what should|recommend|solution|fix|improve|priorit|mvp|build/i],
-  ["bias", /bias|negativ|skew|representative|complain(t|ers)? only/i],
   ["data", /how many|data|source|coverage|method|accura|valid|bias|trust (the|this)|reliable is/i],
 ];
-const THEME_KEYS = [["emergent:property_damage", /damag|broke|scratch|acid/i], ["availability_cancellation", /cancel|no.?show|late|slot|delay|reschedul/i], ["support_resolution", /support|refund|complain|customer care|help ?cent/i], ["price_perception", /price|expensive|cost|charge|fee/i], ["trust_inconsistency", /quality|inconsisten|trust|rude|unskilled/i], ["safety_privacy", /safe|privacy|theft|conduct/i], ["choice_difficulty", /choose|package|confus|which service/i]];
+const THEME_KEYS = [["emergent:property_damage", /damag|\bbroke\b|\bbroken\b|scratch|\bacid\b|ruin|rusted/i], ["availability_cancellation", /cancel|no.?show|late|slot|delay|reschedul/i], ["support_resolution", /support|refund|complain|customer care|help ?cent/i], ["price_perception", /price|expensive|cost|charge|fee/i], ["trust_inconsistency", /quality|inconsisten|trust|rude|unskilled/i], ["safety_privacy", /safe|privacy|theft|conduct/i], ["choice_difficulty", /choose|package|confus|which service|included|include/i], ["app_experience", /\bapp\b.*(slow|crash|bug|hang|glitch)|crash|glitch|otp|login/i], ["local_preference", /local (person|guy|technician|maid|people)|own maid|regular maid/i], ["same_professional", /same (worker|pro|person|cleaner|technician)/i]];
 
 // ------------------------------------------------------------------ fallback: retrieval-based
 let bm;
@@ -259,7 +340,7 @@ function fallback(question) {
   return {
     headline: ranked.length ? `The closest evidence points to ${lc(C.tl(topThemes(ranked, 1)[0]?.[0] || "other_emergent"))}.` : "The survey speaks to this more than online comments do.",
     lead: `${ranked.length ? `The ${ranked.length} most related online comments centre on ${themeList(topThemes(ranked, 3))}. ${pubChip("WEB-MATCH", "Most related online comments", ranked)}` : ""} ${keys.map((k) => `Survey, "${esc(q(k).question)}": ${list(top(k, 3))}. ${svChip(k)}`).join(" ")}`,
-    bullets: ["The Desk has no pre-built analysis for this question, so this answer comes from keyword matching. Read the sources before relying on it."],
+    bullets: [...(ranked.length ? [`Mood of these comments: ${rp(ranked.filter((r) => r.sentiment === "negative" || r.sentiment === "mixed").length, ranked.length)}% unhappy.`, ...pickQuotes(ranked, 2).map((r) => `In their words: ${qline(r)}`)] : []), "There is no ready-made analysis for this question, so this answer is built from the closest matching comments. Read the sources before relying on it."],
     confidence: conf("Low", "Matched by keywords, not a dedicated analysis."), evidence: ranked,
   };
 }
@@ -269,7 +350,7 @@ export function answer(question) {
   const route = ROUTES.find(([, re]) => re.test(question));
   const th = THEME_KEYS.find(([, re]) => re.test(question));
   let a, kind;
-  if (route && th && !/\b(data|source|survey|bias)\b/i.test(question) && ["data", "opps", "category"].includes(route[0]) && !(route[0] === "category" && CATS.some(([, re]) => re.test(question)))) { kind = "theme"; a = themeAnswer(th[0]); }
+  if (route && th && !/\b(data|source|survey|bias)\b/i.test(question) && ["data", "opps", "category", "complaints"].includes(route[0]) && !(route[0] === "category" && CATS.some(([, re]) => re.test(question)))) { kind = "theme"; a = themeAnswer(th[0]); }
   else if (route) { kind = route[0]; a = A[kind](question); }
   else if (th) { kind = "theme"; a = themeAnswer(th[0]); }
   else { kind = "fallback"; a = fallback(question); }

@@ -56,6 +56,11 @@ check("desk: every answer states its confidence", cards.every((t) => /How sure: 
 check("desk: every pre-built answer cites a source tag", cards.every((t) => /\b(SURVEY|WEB|NOTE)-[A-Z0-9]+/.test(t)));
 await p.fill("#desk-q", "How many reviews mention late arrival?"); await p.press("#desk-q", "Enter");
 check("desk: typed question routes to the matching theme", (await p.locator(".msg.desk").last().innerText()).includes("Late, cancelled or no free slot"));
+const lastDesk = async (q) => { await p.fill("#desk-q", q); await p.press("#desk-q", "Enter"); await p.waitForTimeout(100); return p.locator(".msg.desk").last().innerText(); };
+{ const t = await lastDesk("Why do people hate Urban Company?"); check("desk: complaints answer ranks reasons with tags and quotes", t.includes("Mostly because") && /WEB-[A-Z]/.test(t) && t.includes("\u201c")); }
+{ const t = await lastDesk("What do people like about Urban Company?"); check("desk: praise answer cites happy comments", /WEB-[A-Z]/.test(t) && t.includes("\u201c")); }
+{ const t = await lastDesk("Summarise what the data says"); check("desk: summary answer cites web and survey", /WEB-[A-Z]/.test(t) && /SURVEY-[A-Z]/.test(t)); }
+{ const t = await lastDesk("What about painting?"); check("desk: 'painting' is not read as a pain point", !t.includes("Mostly because")); }
 await p.fill("#desk-q", "What did the interviews say?"); await p.press("#desk-q", "Enter");
 check("desk: says no interviews yet instead of inventing them", (await p.locator(".msg.desk").last().innerText()).includes("No interviews have been added yet"));
 await p.fill("#desk-q", "asdf qwerty zxcv"); await p.press("#desk-q", "Enter");
