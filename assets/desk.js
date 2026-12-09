@@ -193,6 +193,16 @@ A.bias = () => {
     confidence: conf("High", "Direct counts from the data files."), evidence: [],
   };
 };
+A.interviews = () => {
+  const ip = C.interviews?.();
+  if (!ip) return { headline: "No interview data has been added yet.", lead: `The Desk answers from public feedback and the survey only. ${mChip("M-DATA")}`, bullets: [], confidence: conf("High", "No interview file is loaded."), evidence: [] };
+  return {
+    headline: "No real interviews have been run yet. The five interview profiles on file are simulated, so they are hypotheses, not evidence.",
+    lead: `The researcher's file of ${ip.profiles.length} simulated conversations was anonymised and kept out of every count, quote and accuracy figure. ${mChip("M-DATA")} The hypotheses it suggests:`,
+    bullets: ip.cross_hypotheses.map(esc).concat([`Next step: run 5 or 6 real interviews with the question guide in the Limits section, then replace each simulation with a dated, consented record.`]),
+    confidence: conf("Low", "Simulated material; nothing here was said by a real customer."), evidence: [],
+  };
+};
 A.data = () => ({
   headline: `${C.D.stats.n_items} public feedback items and a ${N()}-person survey, all real and traceable.`,
   lead: `${mChip("M-DATA")} Platforms: ${C.sorted(C.D.stats.by_platform).map(([k, v]) => `${C.human(k)} ${v}`).join(", ")}. The AI's supporting quotes were verified word for word (${C.D.stats.n_quote_verified}/${C.D.stats.n_core}). ${mChip("M-CODING")}`,
@@ -219,6 +229,7 @@ function themeAnswer(tid) {
   };
 }
 const ROUTES = [
+  ["interviews", /interview|simulat/i],
   ["satisfied", /(satisf|happy|good experience|liked).*(not|n't|never|don.?t).*(book|return|come back|use)|silent|quiet/i],
   ["why_not", /(why|reason).*(not|n't|never|stop|don.?t|didn.?t|leave|churn|drop)|second time|not (book|come|return)|churn|drop.?off|stop using|leave/i],
   ["why_rebook", /(why|what makes).*(book again|return|come back|repeat|loyal|stay)|repeat customer|loyal/i],

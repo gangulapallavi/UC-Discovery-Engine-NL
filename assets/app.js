@@ -4,7 +4,7 @@ import * as Desk from "./desk.js";
 
 // =============================================================== data
 const D = {};
-const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels"];
+const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels", "interview_prep"];
 async function loadData() {
   await Promise.all(FILES.map(async (f) => { try { D[f] = await fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)); } catch { D[f] = null; } }));
   if (!D.golden_human_labels?.labels) D.golden_human_labels = null;
@@ -396,6 +396,13 @@ SEC.limits = () => `<section class="block" id="limits"><div class="wrap">
       <li>Ask: "Has a visit ever damaged something or not lasted? What did you do next time?"</li>
       <li>Record total bookings and whether the 90-day window has fully passed.</li></ul></div>
   </div>
+  ${D.interview_prep ? (() => { const ip = D.interview_prep; return `<div class="card sim" style="margin-top:22px">
+    <p class="eyebrow">Interview prep · <span class="pill warn">Simulated, not evidence</span></p>
+    <h3>Five profiles and the hypotheses they suggest</h3>
+    <p class="small muted">${esc(ip.notice)} ${esc(ip.privacy)}</p>
+    <div class="table-wrap"><table class="small"><thead><tr><th>Profile</th><th>Came back in 90 days</th><th>Bookings</th><th>Pattern</th><th>Hypothesis to test</th></tr></thead><tbody>${ip.profiles.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.returned_90d)}</td><td>${esc(x.bookings)}</td><td>${esc(x.pattern)}</td><td>${esc(x.hypothesis)}</td></tr>`).join("")}</tbody></table></div>
+    <details style="margin-top:10px"><summary class="small">Cross-profile hypotheses and the question guide</summary><ol class="small">${ip.cross_hypotheses.map((h) => `<li>${esc(h)}</li>`).join("")}</ol><p class="small"><strong>Ask in real interviews:</strong></p><ul class="small">${ip.guide_questions.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></details>
+  </div>`; })() : ""}
 </div></section>`;
 
 // ---------------- lab
@@ -572,6 +579,6 @@ document.addEventListener("dragleave", (e) => e.target.closest?.("#drop")?.class
 document.addEventListener("drop", (e) => { const d = e.target.closest?.("#drop"); if (d) { e.preventDefault(); d.classList.remove("over"); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); } });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 loadData().then(() => {
-  Desk.initDesk({ D, pool, tl, human, cap, sorted, evCard, bars, table, pct, unmetGroups, golden: goldenSummary, openDrawer, scopeLabel: () => (S.scope === "core" ? "core categories, India" : "all reviews") });
+  Desk.initDesk({ D, pool, tl, human, cap, sorted, evCard, bars, table, pct, unmetGroups, golden: goldenSummary, openDrawer, scopeLabel: () => (S.scope === "core" ? "core categories, India" : "all reviews"), interviews: () => D.interview_prep });
   render(); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }).catch((e) => { $("#page").innerHTML = `<div class="wrap" style="padding:80px 0"><p class="pill bad">Could not load the evidence base: ${esc(e.message)}</p><p>If you opened index.html from disk, serve the folder instead (see README).</p></div>`; });
