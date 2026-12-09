@@ -1,7 +1,18 @@
 {
- "run_at": "2026-12-09T19:24:58+00:00",
+ "run_at": "2026-12-09T21:04:16+00:00",
  "window_start": "2025-06-17",
  "per_source": {
+  "S02_APPSTORE": {
+   "raw_count": 500,
+   "eligible_count": 432,
+   "other_exclusions": 68
+  },
+  "S01_PLAY": {
+   "raw_count": 4000,
+   "other_exclusions": 1833,
+   "eligible_count": 2163,
+   "duplicate_count": 4
+  },
   "S10_RESEARCHER_V5": {
    "raw_count": 234,
    "eligible_count": 172,
@@ -9,7 +20,10 @@
   }
  },
  "exclusion_reasons": {
-  "outside_window": 57,
-  "too_short_low_information": 5
+  "too_short_low_information": 1905,
+  "exact_duplicate": 3,
+  "near_duplicate_of": 1,
+  "removed_harmful_content": 1,
+  "outside_window": 57
  }
 }

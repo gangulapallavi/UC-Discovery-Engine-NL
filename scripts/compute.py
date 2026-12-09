@@ -80,7 +80,7 @@ def main():
     rel = [r for r in allr if r["core"]]
     C = collections.Counter
     stats = {
-        "built_at": now_iso(), "n_items": len(allr), "n_labelled": sum(r["ai_labelled"] for r in allr), "n_relevant": sum(1 for r in allr if r["ai_labelled"] and r.get("relevant", True)), "n_core": len(rel),
+        "built_at": now_iso(), "n_items": len(allr), "n_unlabelled": sum(not r["ai_labelled"] for r in allr), "by_platform_labelled": dict(C(r["platform"] for r in allr if r["ai_labelled"])), "n_labelled": sum(r["ai_labelled"] for r in allr), "n_relevant": sum(1 for r in allr if r["ai_labelled"] and r.get("relevant", True)), "n_core": len(rel),
         "core_definition": "AI-labelled, relevant, India market, category not InstaHelp or Native products",
         "excluded_from_core": dict(C("international" if r["market"] != "india" else ("non_core_category:" + str(r.get("category"))) if r.get("category") in TAX["core_category_exclusions"] else "not_relevant_or_unlabelled" for r in allr if not r["core"])),
         "n_needs_review": sum(bool(r.get("needs_review")) for r in rel),
@@ -118,7 +118,8 @@ def main():
                      "source_diversity": dict(C(recs[i]["platform"] for i in sup)),
                      "repeat_mix": dict(C(recs[i]["repeat_status"] for i in sup)), "evidence_detail": detail, "ratings": ratings,
                      "weighted_score": None if o.get("rejected") else score, "dimensions_scored": sorted(scored), "complete": len(scored) == 5})
-    write_json(SITE_DATA / "evidence.json", sorted(allr, key=lambda r: (r["published_at"] or "0000"), reverse=True))
+    # Only AI-labelled items are published to the site. Cleaned-but-unlabelled items are counted in stats.
+    write_json(SITE_DATA / "evidence.json", sorted((r for r in allr if r["ai_labelled"]), key=lambda r: (r["published_at"] or "0000"), reverse=True))
     write_json(SITE_DATA / "stats.json", stats)
     write_json(SITE_DATA / "opportunities.json", {"built_at": now_iso(), "config_version": CFG["config_version"], "weights": CFG["weights"], "anchors": CFG["anchors"], "items": opps})
     write_json(SITE_DATA / "run_log.json", read_json(PROC / "run_log.json", []))

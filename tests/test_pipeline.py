@@ -40,7 +40,9 @@ def test_published_data_consistent():
     root = pathlib.Path(__file__).resolve().parent.parent / "data"
     ev = json.load(open(root / "evidence.json")); st = json.load(open(root / "stats.json"))
     core = [r for r in ev if r["core"]]
-    assert len(ev) == st["n_items"] and len(core) == st["n_core"]
+    assert len(ev) == st["n_labelled"] and len(core) == st["n_core"]
+    assert st["n_labelled"] + st["n_unlabelled"] == st["n_items"]
+    assert all(r["ai_labelled"] for r in ev)  # only AI-read items are published
     assert sum(st["repeat_status"].values()) == len(core)
     for r in core:
         assert normalise_quote(r["supporting_quote"]) in normalise_quote(r["raw_text"]) or not r["quote_verified"]
@@ -65,3 +67,11 @@ def test_interview_import_rules(tmp_path, monkeypatch):
     items, rej = ii.load(f)
     assert len(items) == 1 and "[phone]" in items[0]["quote"] and items[0]["returned_90d"] == "no"
     assert [r[1] for r in rej] == ["no recorded consent", "no customer quote", "marked as simulated"]
+
+def test_run2_sample_is_stratified_and_fully_labelled():
+    root = pathlib.Path(__file__).resolve().parent.parent
+    smp = json.load(open(root / "pipeline/processed/run2_sample.json"))
+    assert sum(x["sampled"] for x in smp["strata"]) == smp["n"] == len(smp["evidence_ids"])
+    ev = {r["evidence_id"] for r in json.load(open(root / "data/evidence.json"))}
+    removed = set(smp.get("removed_after_sampling", {}))
+    assert set(smp["evidence_ids"]) - removed <= ev and not (removed & ev)

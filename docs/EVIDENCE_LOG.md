@@ -1,6 +1,6 @@
 # AI Evidence Log: UC Discovery Engine (Part 1)
 
-Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-09T19:24:59+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
+Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-09T21:04:16+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
 
 ## 1. Objective, metric and scope
 **Metric.** For a selected month, each customer whose first completed booking that month is in a core category (InstaHelp excluded) is an anchor, counted once. Numerator: anchors with at least one later qualifying completed booking (any category) within 90 days, excluding redos, warranty claims and refunded bookings. Denominator: anchors with a fully observed 90-day window. **Public feedback cannot measure this rate.** Stated intent is not completed behaviour, and review frequencies are never converted into a retention rate.
@@ -12,15 +12,21 @@ Generated from the repository data by `scripts/build_evidence_log.py`. Dataset b
 ## 2. Source register
 | source_id | platform | access_method | collected_at | raw | eligible | duplicates | other exclusions | limitations |
 |---|---|---|---|---|---|---|---|---|
-| S10_RESEARCHER_V5 | app_store, complaint_forum, google_play, justdial, mouthshut, reddit, social, trustpilot, uc_company_hosted | Researcher-compiled sheet of public posts (manual collection) | 2026-12-09 | 234 | 172 | 0 | 62 | 135 of 172 items are researcher paraphrases, not verbatim |
+| S02_APPSTORE | app_store | GitHub Action `collect.yml` → `scripts/collect_appstore.py` (public App Store RSS, India) | 2026-12-09 | 500 | 432 | 0 | 68 | RSS gives at most 500 recent reviews |
+| S01_PLAY | google_play | GitHub Action `collect.yml` → `scripts/collect_play.py` (public Play reviews, India, newest first) | 2026-12-09 | 4000 | 2163 | 4 | 1833 | Newest reviews only (about 2 months); 1-star and 5-star heavy; most are very short |
+| S10_RESEARCHER_V5 | app_store, complaint_forum, google_play, justdial, mouthshut, reddit, social, trustpilot, uc_company_hosted | Researcher-compiled sheet of public posts (manual collection) | 2026-12-09 | 234 | 172 | 0 | 62 | 135 items are researcher paraphrases, not verbatim |
 | S20_SURVEY | Google Form (researcher) | own survey | n/a | 28 | aggregate only | n/a | names and timestamps removed | small convenience sample, self-reported |
 | BUSINESS_CONTEXT | investor, news, aggregate pages | researcher sheet | n/a | 28 | kept separate | n/a | not customer feedback | context only |
 
-Window start: 2025-06-17 (18 months). Exclusion reasons: {"outside_window": 57, "too_short_low_information": 5}. Undated items kept and flagged: 23.
-Items by platform: trustpilot 108, uc_company_hosted 18, reddit 16, complaint_forum 12, mouthshut 7, app_store 4, justdial 4, social 2, google_play 1.
-Core analysis set: **143** items (AI-labelled, relevant, India market, category not InstaHelp or Native products). Excluded from core: {"non_core_category:native_products": 6, "non_core_category:instahelp": 11, "international": 12}.
+Window start: 2025-06-17 (18 months). Exclusion reasons: {"too_short_low_information": 1905, "exact_duplicate": 3, "near_duplicate_of": 1, "removed_harmful_content": 1, "outside_window": 57}. Undated items kept and flagged: 23.
+Items by platform: google_play 2164, app_store 436, trustpilot 108, uc_company_hosted 18, reddit 16, complaint_forum 12, mouthshut 7, justdial 4, social 2.
+Core analysis set: **635** items (AI-labelled, relevant, India market, category not InstaHelp or Native products). Excluded from core: {"not_relevant_or_unlabelled": 1965, "non_core_category:instahelp": 109, "non_core_category:native_products": 46, "international": 12}.
 
-**Collection status of automated sources.** Collectors for Google Play (`scripts/collect_play.py`), the App Store public RSS (`scripts/collect_appstore.py`) and Reddit public JSON (`scripts/collect_reddit.py`) are implemented, and the *Collect public feedback* GitHub Action runs them. In the build environment these hosts were blocked by network policy, so **no automated pull has been run yet. Counts above come from the researcher dataset only.** Coverage is below the 500 to 1,000 target until the Action runs.
+Items read by AI, by platform: google_play 533, app_store 111, trustpilot 108, uc_company_hosted 18, reddit 16, complaint_forum 12, mouthshut 7, justdial 4, social 2 (811 of 2767; 1956 kept and counted but not read).
+
+**Collection status of automated sources.** The *Collect public feedback* GitHub Action (`collect.yml`) was run by the researcher on 2026-12-09. Google Play returned 4,000 reviews and the App Store RSS 500. Reddit public JSON and GDELT news returned 0 items from the runner, and YouTube was skipped because no `YT_API_KEY` secret is set. Instagram, X, LinkedIn and Google Maps are not collected by code (no legitimate public API for this use); they can be added by hand through `templates/manual_comments_template.csv`.
+
+**Sampling for AI labelling (run 2).** The new store reviews were too many to label in one logged session, so `scripts/sample_for_labelling.py` drew a seeded (20261210), stratified random sample of 640, proportional to each platform × star group, from the 2,596 new store reviews (`pipeline/processed/run2_sample.json`). One sampled review was removed by a person before analysis for hateful content (`pipeline/processed/removed_items.json`), leaving 639. The sample has the same star mix as everything collected; the star-fix reweighting to the Google Play rating histogram is applied on top.
 
 ## 3. Data dictionary and processing
 Schema fields: `evidence_id`, `source_id`, `platform`, `source_url`, `raw_text`, `text_kind`, `published_at`, `collected_at`, `rating`, `category`, `city`, `city_display`, `city_source`, `household_type`, `acquisition_channel`, `journey_stage`, `sentiment`, `repeat_status`, `repeat_window_days`, `expectations`, `need_trigger`, `barriers`, `alternatives`, `unmet_needs`, `primary_theme`, `secondary_themes`, `emergent_theme`, `contradicts_themes`, `supporting_quote`, `quote_verified`, `interpretation`, `evidence_type`, `confidence`, `needs_review`, `model_version`, `prompt_version`, `validation_status`, `correction_notes`. Unknowns are `unknown` or empty lists, never guesses.
@@ -33,30 +39,31 @@ Pipeline: collect or import → 18-month window → minimum 6 words → exact an
 | R20261209191211 | import | claude-opus-5-5 (Claude Code session, batch run 1) | classify-v1.0 | 172 | 172 | 0 | 5 | 0 |
 | R20261209191359 | import | claude-opus-5-5 (Claude Code session, batch run 1) | classify-v1.0 | 172 | 172 | 0 | 5 | 0 |
 | R20261209192458 | import | claude-opus-5-5 (Claude Code session, batch run 1) | classify-v1.0 | 172 | 172 | 0 | 5 | 0 |
+| R20261209210416 | import | claude-opus-5-5 (Claude Code session, batch run 2: stratified sample of store reviews) | classify-v1.0 | 639 | 639 | 0 | 0 | 0 |
 
-Batch labels were produced by Claude (claude-opus-5-5) in a Claude Code session following `prompts/classify_v1.md`, written to `pipeline/labels/labels_run1.jsonl`, and imported through `scripts/classify.py`, which applies all the checks. Runs are idempotent: a re-run replaces labels by evidence_id, so nothing is double-counted. Live analysis on the site uses in-browser models: WebLLM (Qwen2.5-1.5B or Llama-3.2-1B, same prompt) or Transformers.js zero-shot (`Xenova/nli-deberta-v3-xsmall`) plus `Xenova/all-MiniLM-L6-v2` embeddings. Prompts: `prompts/classify_v1.md`, `prompts/assistant_v1.md`, `prompts/synthesis_v1.md`.
+Batch labels were produced by Claude (claude-opus-5-5) in a Claude Code session following `prompts/classify_v1.md`, written to `pipeline/labels/labels_run1.jsonl` (run 1, researcher set) and `pipeline/labels/labels_run2.jsonl` (run 2, store-review sample; batch files `run2_batch*.py`), and imported through `scripts/classify.py`, which applies all the checks. Runs are idempotent: a re-run replaces labels by evidence_id, so nothing is double-counted. Live analysis on the site uses in-browser models: WebLLM (Qwen2.5-1.5B or Llama-3.2-1B, same prompt) or Transformers.js zero-shot (`Xenova/nli-deberta-v3-xsmall`) plus `Xenova/all-MiniLM-L6-v2` embeddings. Prompts: `prompts/classify_v1.md`, `prompts/assistant_v1.md`, `prompts/synthesis_v1.md`.
 
 ## 5. Taxonomy v1.1 and theme discovery
 | theme | starting hypothesis | items (core, any position) |
 |---|---|---|
 | Unrecognised next need | yes | 0 |
 | Unsure when to service again | yes | 1 |
-| No post-service continuity | yes | 3 |
-| Wants the same professional | no | 3 |
-| Prefers local / off-app provider | yes | 4 |
+| No post-service continuity | yes | 4 |
+| Wants the same professional | no | 6 |
+| Prefers local / off-app provider | yes | 17 |
 | Only books when something breaks | yes | 0 |
-| Hard to choose the right service | yes | 6 |
-| No view of home maintenance | yes | 0 |
-| Trust / inconsistent quality | yes | 59 |
-| Convenience and reliability praised | yes | 21 |
-| Price / extra charges perception | no | 27 |
-| Support and complaint resolution | no | 45 |
-| Slots, delays and cancellations | no | 39 |
-| App and booking flow issues | no | 5 |
-| Safety, privacy and conduct | no | 5 |
-| Other / emergent | no | 1 |
+| Hard to choose the right service | yes | 15 |
+| No view of home maintenance | yes | 1 |
+| Trust / inconsistent quality | yes | 128 |
+| Convenience and reliability praised | yes | 200 |
+| Price / extra charges perception | no | 140 |
+| Support and complaint resolution | no | 161 |
+| Slots, delays and cancellations | no | 121 |
+| App and booking flow issues | no | 35 |
+| Safety, privacy and conduct | no | 8 |
+| Other / emergent | no | 3 |
 
-Emergent themes proposed by the AI (not in the starting taxonomy): property_damage (14), diagnosis_distrust (2), cannot_verify_work (1), pro_initiated_off_app (1), rating_credibility (1), post_service_safety (1). *Property damage* recurred often enough to become opportunity O13. *Diagnosis distrust* became O14.
+Emergent themes proposed by the AI (not in the starting taxonomy): property_damage (14), service_option_removed (7), loyalty_not_valued (2), diagnosis_distrust (2), worker_fairness_concern (1), cannot_verify_work (1), pro_initiated_off_app (1), rating_credibility (1), post_service_safety (1). *Property damage* recurred often enough to become opportunity O13. *Diagnosis distrust* became O14.
 Change log: v1.1 (2026-12-09): merged salon_women and salon_spa_men into salon_beauty_spa, because most reviews do not say whose service it was; added contradicts_themes for counter-evidence.
 
 ## 6. Opportunity comparison method
@@ -70,20 +77,20 @@ Weights (proposed, not official): evidence_strength 30%, retention_relevance 25%
 
 | id | hypothesis | support n/N | counter | sources | evidence strength |
 |---|---|---|---|---|---|
-| O1 | Customers do not notice their next home-service need until something fails, so the next booking never starts. | 0/143 | 0 | 0 | None |
-| O2 | Customers do not know when a service should be repeated, so the right moment passes. | 1/143 | 2 | 1 | 1 |
-| O3 | Nothing links one completed booking to the next (history, care advice, follow-up), so the relationship ends at completion. | 3/143 | 0 | 2 | 1 |
-| O4 | Customers who liked a professional want them again and leave (or take them off-app) when they cannot. | 3/143 | 1 | 2 | 1 |
-| O5 | For the next need, customers default to local providers, neighbours or WhatsApp contacts. | 4/143 | 1 | 2 | 1 |
-| O6 | UC is used only for breakdowns, so bookings are rare and unpredictable. | 0/143 | 3 | 0 | None |
-| O7 | Customers struggle to pick the right service or package and stall or mis-book. | 6/143 | 0 | 3 | 2 |
-| O8 | Households lack a view of what needs care and when. | 0/143 | 0 | 0 | None |
-| O9 | Variable quality between visits makes customers unsure the next booking will be as good. | 59/143 | 0 | 7 | 5 |
-| O10 | Poor complaint resolution after a bad visit ends the relationship. | 45/143 | 2 | 7 | 5 |
-| O11 | No slots, delays and cancellations push customers to alternatives at the moment of need. | 39/143 | 0 | 4 | 4 |
-| O13 | Fear of damage to fittings, floors or appliances during a service makes customers hesitant to let UC into the home again. | 14/143 | 0 | 2 | 2 |
-| O14 | Customers doubt repair diagnoses and quotes, check with brand or local technicians, and take the next repair elsewhere. | 2/143 | 0 | 2 | 1 |
-| O12 | Perceived high prices or add-on charges deter rebooking. **(rejected: constraint)** | 27/143 | 0 | 5 | 4 |
+| O1 | Customers do not notice their next home-service need until something fails, so the next booking never starts. | 0/635 | 0 | 0 | None |
+| O2 | Customers do not know when a service should be repeated, so the right moment passes. | 1/635 | 2 | 1 | 1 |
+| O3 | Nothing links one completed booking to the next (history, care advice, follow-up), so the relationship ends at completion. | 4/635 | 0 | 3 | 1 |
+| O4 | Customers who liked a professional want them again and leave (or take them off-app) when they cannot. | 6/635 | 1 | 3 | 2 |
+| O5 | For the next need, customers default to local providers, neighbours or WhatsApp contacts. | 17/635 | 7 | 3 | 3 |
+| O6 | UC is used only for breakdowns, so bookings are rare and unpredictable. | 0/635 | 3 | 0 | None |
+| O7 | Customers struggle to pick the right service or package and stall or mis-book. | 15/635 | 0 | 5 | 3 |
+| O8 | Households lack a view of what needs care and when. | 1/635 | 0 | 1 | 1 |
+| O9 | Variable quality between visits makes customers unsure the next booking will be as good. | 128/635 | 20 | 9 | 5 |
+| O10 | Poor complaint resolution after a bad visit ends the relationship. | 161/635 | 5 | 7 | 5 |
+| O11 | No slots, delays and cancellations push customers to alternatives at the moment of need. | 121/635 | 0 | 6 | 5 |
+| O13 | Fear of damage to fittings, floors or appliances during a service makes customers hesitant to let UC into the home again. | 14/635 | 0 | 2 | 2 |
+| O14 | Customers doubt repair diagnoses and quotes, check with brand or local technicians, and take the next repair elsewhere. | 2/635 | 0 | 2 | 1 |
+| O12 | Perceived high prices or add-on charges deter rebooking. **(rejected: constraint)** | 140/635 | 9 | 6 | 5 |
 
 ## 7. Validation: golden set
 20 items selected deterministically (seed 20261209). Criteria: explicit repeat or non-repeat (5), alternative provider mentioned (3), positive or mixed (3), flagged for review / low confidence (2), multi-label (2+ secondary themes) (2), verbatim customer text (3), any other platform not yet covered (2). Fields compared: repeat_status, primary_theme, secondary_themes, sentiment, alternatives.
@@ -111,10 +118,10 @@ Note: the golden set is drawn from the same run it evaluates, and the AI labels 
 Pending the golden-set review. Each disagreement the researcher upholds will be logged in `pipeline/processed/corrections.json` with the original output preserved.
 
 ## 9. Bias assessment
-- **Negative selection:** 81.8% of core items are negative. In the researcher's survey, 14 of 28 recent customers reported no issues.
-- **Silent churn:** only 1 item(s) describe a satisfied customer who did not return. Need-recognition themes are nearly absent, which may reflect what people post rather than what happens. This must be tested in interviews with non-returners.
-- **Missing attributes:** city stated in text for 1 core items (+44 from source tags), household type 0, acquisition channel 0.
-- **Source concentration:** trustpilot 62.8%, uc_company_hosted 10.5%, reddit 9.3%.
+- **Negative selection:** 56.4% of core items are negative. In the researcher's survey, 14 of 28 recent customers reported no issues.
+- **Silent churn:** only 2 item(s) describe a satisfied customer who did not return. Need-recognition themes are nearly absent, which may reflect what people post rather than what happens. This must be tested in interviews with non-returners.
+- **Missing attributes:** city stated in text for 11 core items (+44 from source tags), household type 2, acquisition channel 1.
+- **Source concentration:** google_play 78.2%, app_store 15.8%, trustpilot 3.9%.
 - **Items, not people:** counts are feedback items. One person may author several.
 - No re-weighting has been applied. Re-weighting by star rating needs the Play Store rating distribution (collected by the Action), and it would not fix silent churn anyway.
 

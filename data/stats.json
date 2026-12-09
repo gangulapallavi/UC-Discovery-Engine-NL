@@ -1,34 +1,49 @@
 {
- "built_at": "2026-12-09T19:24:59+00:00",
- "n_items": 172,
- "n_labelled": 172,
- "n_relevant": 172,
- "n_core": 143,
- "core_definition": "AI-labelled, relevant, India market, category not InstaHelp or Native products",
- "excluded_from_core": {
-  "non_core_category:native_products": 6,
-  "non_core_category:instahelp": 11,
-  "international": 12
- },
- "n_needs_review": 14,
- "n_quote_verified": 143,
- "by_platform": {
+ "built_at": "2026-12-09T21:04:16+00:00",
+ "n_items": 2767,
+ "n_unlabelled": 1956,
+ "by_platform_labelled": {
+  "app_store": 111,
+  "google_play": 533,
   "trustpilot": 108,
   "complaint_forum": 12,
   "uc_company_hosted": 18,
-  "app_store": 4,
-  "google_play": 1,
+  "reddit": 16,
+  "mouthshut": 7,
+  "social": 2,
+  "justdial": 4
+ },
+ "n_labelled": 811,
+ "n_relevant": 802,
+ "n_core": 635,
+ "core_definition": "AI-labelled, relevant, India market, category not InstaHelp or Native products",
+ "excluded_from_core": {
+  "not_relevant_or_unlabelled": 1965,
+  "non_core_category:instahelp": 109,
+  "non_core_category:native_products": 46,
+  "international": 12
+ },
+ "n_needs_review": 35,
+ "n_quote_verified": 635,
+ "by_platform": {
+  "app_store": 436,
+  "google_play": 2164,
+  "trustpilot": 108,
+  "complaint_forum": 12,
+  "uc_company_hosted": 18,
   "reddit": 16,
   "mouthshut": 7,
   "social": 2,
   "justdial": 4
  },
  "by_source": {
+  "S02_APPSTORE": 432,
+  "S01_PLAY": 2163,
   "S10_RESEARCHER_V5": 172
  },
  "by_text_kind": {
-  "paraphrase": 135,
-  "verbatim": 37
+  "verbatim": 2632,
+  "paraphrase": 135
  },
  "by_month": {
   "2025-06": 1,
@@ -44,100 +59,120 @@
   "2026-07": 21,
   "2026-08": 12,
   "2026-09": 20,
-  "2026-10": 31,
-  "2026-11": 15,
-  "2026-12": 7,
+  "2026-10": 1220,
+  "2026-11": 1184,
+  "2026-12": 244,
   "undated": 23
  },
  "undated": 23,
  "sentiment": {
-  "negative": 117,
-  "positive": 22,
-  "mixed": 1,
-  "neutral": 2,
+  "negative": 358,
+  "mixed": 58,
+  "positive": 215,
+  "neutral": 3,
   "unknown": 1
  },
  "repeat_status": {
-  "intent_not_to_return": 10,
-  "unknown": 120,
-  "completed_repeat": 7,
-  "explicit_non_repeat": 5,
-  "intent_to_return": 1
+  "unknown": 525,
+  "intent_not_to_return": 48,
+  "completed_repeat": 36,
+  "explicit_non_repeat": 23,
+  "intent_to_return": 3
  },
  "category": {
-  "cleaning": 59,
-  "electrician_plumber_carpenter": 5,
-  "other": 34,
-  "ac_appliance_repair": 26,
-  "salon_beauty_spa": 12,
-  "pest_control": 2,
-  "water_purifier": 5
+  "ac_appliance_repair": 56,
+  "unknown": 354,
+  "cleaning": 106,
+  "salon_beauty_spa": 31,
+  "other": 38,
+  "electrician_plumber_carpenter": 32,
+  "water_purifier": 8,
+  "pest_control": 4,
+  "painting_waterproofing": 6
  },
- "city_known": 1,
+ "city_known": 11,
  "city_display": {
-  "unknown": 98,
+  "unknown": 580,
+  "Prayagraj": 1,
+  "Siliguri": 1,
+  "delhi": 1,
+  "Kerala": 1,
+  "UAE": 1,
+  "NCR": 1,
+  "Gurgaon": 2,
+  "kanpur": 1,
+  "Trivandrum": 1,
+  "Rajkot": 1,
   "Hyderabad": 3,
   "Chennai": 4,
   "Bengaluru": 25,
   "Mumbai": 5,
   "Delhi": 4,
   "Raipur": 1,
-  "Gurgaon": 1,
   "Bangalore": 1,
   "Bhopal": 1
  },
  "city_from_metadata": 44,
- "household_known": 0,
- "channel_known": 0,
+ "household_known": 2,
+ "channel_known": 1,
  "primary_theme": {
-  "price_perception": 7,
-  "trust_inconsistency": 45,
-  "support_resolution": 21,
-  "availability_cancellation": 28,
-  "safety_privacy": 5,
-  "convenience_value": 21,
-  "choice_difficulty": 5,
-  "no_continuity": 1,
-  "local_preference": 4,
-  "same_professional": 1,
-  "app_experience": 4,
-  "other_emergent": 1
+  "trust_inconsistency": 99,
+  "price_perception": 88,
+  "convenience_value": 199,
+  "availability_cancellation": 90,
+  "app_experience": 30,
+  "support_resolution": 83,
+  "choice_difficulty": 13,
+  "local_preference": 16,
+  "no_continuity": 2,
+  "maintenance_visibility": 1,
+  "other_emergent": 3,
+  "safety_privacy": 8,
+  "same_professional": 3
  },
  "any_theme": {
-  "price_perception": 27,
-  "availability_cancellation": 39,
-  "support_resolution": 45,
-  "trust_inconsistency": 59,
-  "safety_privacy": 5,
-  "convenience_value": 21,
-  "same_professional": 3,
-  "choice_difficulty": 6,
+  "support_resolution": 161,
+  "trust_inconsistency": 128,
+  "price_perception": 140,
+  "convenience_value": 200,
+  "availability_cancellation": 121,
+  "app_experience": 35,
+  "emergent:service_option_removed": 7,
+  "choice_difficulty": 15,
+  "local_preference": 17,
+  "same_professional": 6,
+  "no_continuity": 4,
+  "maintenance_visibility": 1,
+  "emergent:loyalty_not_valued": 2,
+  "other_emergent": 3,
+  "safety_privacy": 8,
+  "emergent:worker_fairness_concern": 1,
   "emergent:property_damage": 14,
-  "no_continuity": 3,
-  "local_preference": 4,
-  "app_experience": 5,
   "interval_uncertainty": 1,
   "emergent:cannot_verify_work": 1,
   "emergent:pro_initiated_off_app": 1,
   "emergent:rating_credibility": 1,
-  "other_emergent": 1,
   "emergent:diagnosis_distrust": 2,
   "emergent:post_service_safety": 1
  },
  "need_trigger": {
-  "life_event_or_move": 3,
-  "periodic_maintenance": 5,
-  "breakdown_or_problem": 1,
-  "guests_or_festival": 1
+  "periodic_maintenance": 8,
+  "life_event_or_move": 5,
+  "breakdown_or_problem": 15,
+  "guests_or_festival": 3
  },
  "alternatives": {
-  "competitor_app": 5,
-  "local_provider": 3,
+  "brand_service_centre": 4,
+  "local_provider": 20,
+  "competitor_app": 16,
+  "family_or_friends": 1,
   "same_pro_off_app": 1,
-  "neighbour_or_society_referral": 3,
-  "brand_service_centre": 2
+  "neighbour_or_society_referral": 3
  },
  "emergent": {
+  "service_option_removed": 7,
+  "loyalty_not_valued": 2,
+  "worker_fairness_concern": 1,
   "property_damage": 14,
   "cannot_verify_work": 1,
   "pro_initiated_off_app": 1,
@@ -164,10 +199,13 @@
   "other_emergent",
   "emergent:cannot_verify_work",
   "emergent:diagnosis_distrust",
+  "emergent:loyalty_not_valued",
   "emergent:post_service_safety",
   "emergent:pro_initiated_off_app",
   "emergent:property_damage",
-  "emergent:rating_credibility"
+  "emergent:rating_credibility",
+  "emergent:service_option_removed",
+  "emergent:worker_fairness_concern"
  ],
  "theme_by_repeat": {
   "unrecognised_need": {},
@@ -175,59 +213,71 @@
    "intent_not_to_return": 1
   },
   "no_continuity": {
+   "completed_repeat": 1,
    "unknown": 3
   },
   "same_professional": {
-   "unknown": 2,
-   "completed_repeat": 1
+   "completed_repeat": 2,
+   "intent_to_return": 1,
+   "unknown": 3
   },
   "local_preference": {
-   "intent_not_to_return": 1,
-   "explicit_non_repeat": 2,
-   "unknown": 1
+   "intent_not_to_return": 4,
+   "unknown": 6,
+   "explicit_non_repeat": 7
   },
   "reactive_usage": {},
   "choice_difficulty": {
-   "unknown": 5,
+   "unknown": 12,
+   "intent_not_to_return": 1,
+   "explicit_non_repeat": 1,
    "completed_repeat": 1
   },
-  "maintenance_visibility": {},
+  "maintenance_visibility": {
+   "unknown": 1
+  },
   "trust_inconsistency": {
-   "unknown": 50,
-   "intent_not_to_return": 4,
-   "explicit_non_repeat": 3,
-   "completed_repeat": 2
+   "unknown": 96,
+   "intent_not_to_return": 19,
+   "completed_repeat": 6,
+   "explicit_non_repeat": 7
   },
   "convenience_value": {
-   "unknown": 16,
-   "intent_to_return": 1,
-   "completed_repeat": 4
+   "unknown": 181,
+   "completed_repeat": 15,
+   "intent_not_to_return": 1,
+   "intent_to_return": 2,
+   "explicit_non_repeat": 1
   },
   "price_perception": {
-   "intent_not_to_return": 1,
-   "unknown": 25,
-   "explicit_non_repeat": 1
+   "unknown": 109,
+   "intent_not_to_return": 18,
+   "completed_repeat": 7,
+   "explicit_non_repeat": 6
   },
   "support_resolution": {
-   "intent_not_to_return": 6,
-   "unknown": 36,
-   "completed_repeat": 2,
-   "explicit_non_repeat": 1
+   "unknown": 122,
+   "completed_repeat": 8,
+   "intent_not_to_return": 22,
+   "explicit_non_repeat": 9
   },
   "availability_cancellation": {
-   "intent_not_to_return": 4,
-   "unknown": 34,
-   "explicit_non_repeat": 1
+   "completed_repeat": 6,
+   "intent_not_to_return": 12,
+   "unknown": 98,
+   "explicit_non_repeat": 5
   },
   "app_experience": {
-   "unknown": 5
+   "unknown": 32,
+   "completed_repeat": 3
   },
   "safety_privacy": {
-   "intent_not_to_return": 2,
-   "unknown": 3
+   "unknown": 5,
+   "explicit_non_repeat": 1,
+   "intent_not_to_return": 2
   },
   "other_emergent": {
-   "unknown": 1
+   "unknown": 3
   },
   "emergent:cannot_verify_work": {
    "unknown": 1
@@ -235,6 +285,9 @@
   "emergent:diagnosis_distrust": {
    "unknown": 1,
    "explicit_non_repeat": 1
+  },
+  "emergent:loyalty_not_valued": {
+   "completed_repeat": 2
   },
   "emergent:post_service_safety": {
    "unknown": 1
@@ -249,6 +302,15 @@
   },
   "emergent:rating_credibility": {
    "unknown": 1
+  },
+  "emergent:service_option_removed": {
+   "completed_repeat": 2,
+   "intent_not_to_return": 1,
+   "unknown": 3,
+   "explicit_non_repeat": 1
+  },
+  "emergent:worker_fairness_concern": {
+   "unknown": 1
   }
  },
  "theme_by_sentiment": {
@@ -257,46 +319,65 @@
    "negative": 1
   },
   "no_continuity": {
-   "negative": 3
+   "negative": 4
   },
   "same_professional": {
-   "positive": 2,
-   "negative": 1
+   "negative": 2,
+   "positive": 3,
+   "mixed": 1
   },
   "local_preference": {
-   "negative": 4
+   "negative": 15,
+   "positive": 2
   },
   "reactive_usage": {},
   "choice_difficulty": {
-   "negative": 3,
+   "mixed": 4,
+   "negative": 8,
    "neutral": 2,
    "positive": 1
   },
-  "maintenance_visibility": {},
+  "maintenance_visibility": {
+   "positive": 1
+  },
   "trust_inconsistency": {
-   "negative": 58,
-   "mixed": 1
+   "negative": 116,
+   "mixed": 9,
+   "positive": 3
   },
   "convenience_value": {
-   "positive": 21
+   "positive": 194,
+   "mixed": 2,
+   "negative": 4
   },
   "price_perception": {
-   "negative": 27
+   "mixed": 24,
+   "negative": 112,
+   "positive": 4
   },
   "support_resolution": {
-   "negative": 43,
-   "positive": 2
+   "negative": 148,
+   "positive": 5,
+   "mixed": 8
   },
   "availability_cancellation": {
-   "negative": 39
+   "negative": 110,
+   "mixed": 9,
+   "positive": 2
   },
   "app_experience": {
-   "negative": 5
+   "negative": 25,
+   "mixed": 5,
+   "positive": 4,
+   "neutral": 1
   },
   "safety_privacy": {
-   "negative": 5
+   "negative": 7,
+   "mixed": 1
   },
   "other_emergent": {
+   "negative": 1,
+   "mixed": 1,
    "unknown": 1
   }
  },
@@ -306,25 +387,34 @@
    "trustpilot": 1
   },
   "no_continuity": {
+   "google_play": 1,
    "trustpilot": 2,
    "justdial": 1
   },
   "same_professional": {
+   "google_play": 3,
    "uc_company_hosted": 2,
    "trustpilot": 1
   },
   "local_preference": {
-   "trustpilot": 3,
-   "app_store": 1
+   "app_store": 2,
+   "google_play": 12,
+   "trustpilot": 3
   },
   "reactive_usage": {},
   "choice_difficulty": {
+   "app_store": 1,
+   "google_play": 8,
    "trustpilot": 2,
    "reddit": 3,
    "mouthshut": 1
   },
-  "maintenance_visibility": {},
+  "maintenance_visibility": {
+   "google_play": 1
+  },
   "trust_inconsistency": {
+   "app_store": 9,
+   "google_play": 60,
    "trustpilot": 39,
    "uc_company_hosted": 2,
    "reddit": 9,
@@ -334,99 +424,127 @@
    "justdial": 2
   },
   "convenience_value": {
+   "app_store": 34,
+   "google_play": 146,
    "uc_company_hosted": 16,
-   "app_store": 1,
    "reddit": 4
   },
   "price_perception": {
+   "app_store": 16,
+   "google_play": 98,
    "trustpilot": 20,
    "complaint_forum": 3,
    "uc_company_hosted": 1,
-   "app_store": 1,
    "mouthshut": 2
   },
   "support_resolution": {
+   "app_store": 23,
+   "google_play": 95,
    "trustpilot": 36,
    "complaint_forum": 4,
-   "google_play": 1,
-   "app_store": 1,
    "mouthshut": 1,
    "reddit": 1,
    "justdial": 1
   },
   "availability_cancellation": {
+   "app_store": 14,
+   "google_play": 68,
    "trustpilot": 31,
    "complaint_forum": 5,
    "mouthshut": 2,
    "justdial": 1
   },
   "app_experience": {
+   "app_store": 8,
+   "google_play": 22,
    "trustpilot": 4,
    "complaint_forum": 1
   },
   "safety_privacy": {
+   "google_play": 3,
    "trustpilot": 3,
    "reddit": 2
   },
   "other_emergent": {
+   "google_play": 2,
    "complaint_forum": 1
   }
  },
  "category_by_theme": {
   "ac_appliance_repair": {
-   "trust_inconsistency": 16,
-   "price_perception": 9,
-   "availability_cancellation": 3,
-   "support_resolution": 7,
+   "support_resolution": 20,
+   "trust_inconsistency": 29,
+   "price_perception": 18,
+   "app_experience": 1,
+   "convenience_value": 7,
+   "maintenance_visibility": 1,
+   "local_preference": 7,
+   "safety_privacy": 1,
+   "availability_cancellation": 7,
    "emergent:property_damage": 2,
-   "local_preference": 2,
-   "convenience_value": 3,
    "emergent:pro_initiated_off_app": 1,
    "emergent:diagnosis_distrust": 2
   },
   "cleaning": {
-   "price_perception": 9,
-   "availability_cancellation": 14,
-   "support_resolution": 10,
-   "trust_inconsistency": 24,
+   "support_resolution": 24,
+   "availability_cancellation": 26,
+   "trust_inconsistency": 33,
+   "price_perception": 22,
+   "convenience_value": 33,
+   "emergent:service_option_removed": 6,
+   "same_professional": 3,
+   "app_experience": 4,
+   "no_continuity": 1,
+   "choice_difficulty": 8,
+   "local_preference": 2,
    "safety_privacy": 2,
-   "convenience_value": 16,
-   "same_professional": 2,
    "emergent:property_damage": 10,
-   "choice_difficulty": 5,
    "emergent:cannot_verify_work": 1,
-   "other_emergent": 1,
-   "app_experience": 1
+   "other_emergent": 1
   },
   "salon_beauty_spa": {
-   "availability_cancellation": 3,
-   "trust_inconsistency": 8,
+   "price_perception": 8,
+   "app_experience": 1,
+   "convenience_value": 4,
+   "support_resolution": 6,
+   "availability_cancellation": 6,
+   "emergent:service_option_removed": 1,
+   "choice_difficulty": 1,
+   "trust_inconsistency": 11,
+   "emergent:worker_fairness_concern": 1,
+   "other_emergent": 1,
+   "safety_privacy": 3,
    "same_professional": 1,
-   "support_resolution": 3,
-   "emergent:property_damage": 2,
-   "price_perception": 1,
-   "safety_privacy": 2
+   "emergent:property_damage": 2
   },
   "electrician_plumber_carpenter": {
-   "trust_inconsistency": 3,
-   "support_resolution": 2,
-   "price_perception": 1,
-   "availability_cancellation": 1,
-   "emergent:post_service_safety": 1,
+   "convenience_value": 6,
+   "choice_difficulty": 3,
+   "price_perception": 11,
+   "support_resolution": 10,
+   "availability_cancellation": 3,
+   "trust_inconsistency": 10,
+   "local_preference": 1,
    "safety_privacy": 1,
+   "emergent:post_service_safety": 1,
    "no_continuity": 1
   },
   "pest_control": {
+   "support_resolution": 3,
+   "trust_inconsistency": 2,
    "availability_cancellation": 1,
-   "support_resolution": 1,
-   "no_continuity": 1,
-   "trust_inconsistency": 1
+   "no_continuity": 1
   },
-  "painting_waterproofing": {},
-  "water_purifier": {
-   "trust_inconsistency": 1,
+  "painting_waterproofing": {
+   "trust_inconsistency": 4,
    "price_perception": 1,
-   "support_resolution": 4,
+   "support_resolution": 3
+  },
+  "water_purifier": {
+   "support_resolution": 7,
+   "trust_inconsistency": 2,
+   "availability_cancellation": 1,
+   "price_perception": 1,
    "no_continuity": 1,
    "interval_uncertainty": 1,
    "convenience_value": 1
@@ -434,21 +552,59 @@
   "instahelp": {},
   "native_products": {},
   "other": {
-   "price_perception": 6,
-   "availability_cancellation": 17,
-   "support_resolution": 18,
-   "trust_inconsistency": 6,
+   "support_resolution": 20,
+   "availability_cancellation": 18,
+   "convenience_value": 2,
+   "price_perception": 8,
+   "trust_inconsistency": 7,
    "choice_difficulty": 1,
    "local_preference": 2,
    "app_experience": 4,
-   "convenience_value": 1,
    "emergent:rating_credibility": 1
   },
-  "unknown": {}
+  "unknown": {
+   "price_perception": 71,
+   "convenience_value": 147,
+   "trust_inconsistency": 30,
+   "support_resolution": 68,
+   "availability_cancellation": 59,
+   "app_experience": 25,
+   "local_preference": 5,
+   "emergent:loyalty_not_valued": 2,
+   "other_emergent": 1,
+   "safety_privacy": 1,
+   "same_professional": 2,
+   "choice_difficulty": 2
+  }
  },
  "satisfied_non_returners": [
+  "E21BC7A3D",
   "E8DDD2FBD"
  ],
- "bias": null,
+ "bias": {
+  "population_histogram": [
+   60816,
+   8729,
+   24299,
+   201836,
+   1864879
+  ],
+  "sample_histogram": [
+   334,
+   25,
+   30,
+   36,
+   202
+  ],
+  "weights": {
+   "1": 0.053,
+   "2": 0.101,
+   "3": 0.235,
+   "4": 1.627,
+   "5": 2.679
+  },
+  "n_rated": 627,
+  "collected_at": "2026-12-09T20:51:15+00:00"
+ },
  "multi_label_note": "Items can carry several themes, so theme shares can sum to more than 100%."
 }

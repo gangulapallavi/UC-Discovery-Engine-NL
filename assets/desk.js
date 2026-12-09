@@ -50,7 +50,7 @@ function mChip(id) {
   const M = {
     "NOTE-BIAS": ["Why the data leans negative", () => `<p>${C.pct(c.filter((r) => r.sentiment === "negative").length, c.length)}% of online comments in view are negative, while ${cnt("ISSUES", "No issues faced")} of ${ans("ISSUES")} survey people faced no issues. Online comments over-represent complaints, and customers who quietly stop booking rarely post. Public counts show what people complain about, not how common it is.</p>`],
     "NOTE-CODING": ["How online comments were coded", () => `<p>Each item was tagged by an AI under a fixed prompt (repeat status, themes, alternatives, unmet needs), with a word-for-word supporting quote that code verified (${s.n_quote_verified}/${s.n_core} in the core set). Silence is never coded as not returning.</p>`],
-    "NOTE-DATA": ["What data the Desk uses", () => `<p>${s.n_items} online comments (${s.n_core} in the core set, India, excluding InstaHelp and Native), from ${Object.keys(s.by_platform).length} platforms, plus the researcher's survey of ${N()} people. ${s.by_text_kind.paraphrase || 0} online comments are paraphrases. Business-context sources are kept separate.</p>`],
+    "NOTE-DATA": ["What data the Desk uses", () => `<p>${s.n_items} online comments kept, from ${Object.keys(s.by_platform).length} websites. AI read ${s.n_labelled} of them: the researcher's first set, plus a fair random sample of new Google Play and App Store reviews. ${s.n_core} are in the core set (India, not InstaHelp or Native). There is also the researcher's survey of ${N()} people. ${s.by_text_kind.paraphrase || 0} online comments are paraphrases. Business-context sources are kept separate.</p>`],
     "NOTE-WINDOW": ["Survey: people whose 90 days are over", () => { const g = retGroups(); return `<p>Of ${N()} people, ${g.yes} booked again within 90 days and ${g.no} did not. ${g.open} said 90 days had not yet passed and ${g.unsure} weren't sure; they are left out of the "full window" base of ${g.base}. Self-reported, small convenience sample.</p>`; }],
   };
   CHIPS[id] = { title: M[id][0], kind: "method", render: M[id][1] };
@@ -205,7 +205,7 @@ A.interviews = () => {
   };
 };
 A.data = () => ({
-  headline: `${C.D.stats.n_items} online comments and a ${N()}-person survey, all real and traceable.`,
+  headline: `${C.D.stats.n_labelled} online comments read by AI (out of ${C.D.stats.n_items} kept) and a ${N()}-person survey, all real and traceable.`,
   lead: `${mChip("NOTE-DATA")} Platforms: ${C.sorted(C.D.stats.by_platform).map(([k, v]) => `${C.human(k)} ${v}`).join(", ")}. The AI's supporting quotes were verified word for word (${C.D.stats.n_quote_verified}/${C.D.stats.n_core}). ${mChip("NOTE-CODING")}`,
   bullets: [`Accuracy against a human: ${C.golden() ? C.golden().headline + " on the blind golden set" : "pending; the 20-item golden set is waiting for blind human labels"}.`, `Biases: complaint-heavy sources, silent leavers missing, sparse city and household details. ${mChip("NOTE-BIAS")}`],
   confidence: conf("High", "These are direct counts of the data files."), evidence: [],

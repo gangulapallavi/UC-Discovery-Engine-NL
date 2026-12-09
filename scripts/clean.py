@@ -1,7 +1,7 @@
 """Normalise raw collections into the evidence schema: date window, relevance, min length, PII scrub, exact and
 near-duplicate removal. Every exclusion is logged with a reason so counts in the source register are reproducible."""
 import argparse, collections, datetime, glob, json, re
-from common import RAW, PROC, blank_record, norm_text, scrub_pii, stable_id, shingles, jaccard, write_json, now_iso
+from common import RAW, PROC, read_json, blank_record, norm_text, scrub_pii, stable_id, shingles, jaccard, write_json, now_iso
 
 UC = re.compile(r"urban\s*company|urbanclap|urban\s*clap|\buc\b", re.I)
 
@@ -10,6 +10,9 @@ def load_raw():
         blob = json.load(open(path))
         for it in blob["items"]:
             yield blob, it
+
+# Items removed by a person after reading them (e.g. hate speech). Ids and reasons only, no text.
+REMOVED = read_json(PROC / "removed_items.json", {})
 
 def main():
     ap = argparse.ArgumentParser()
@@ -40,6 +43,7 @@ def main():
                     if jaccard(sh, osh) >= 0.8:
                         reason = f"near_duplicate_of:{other_id}"; stats[sid]["duplicate_count"] += 1; break
         eid = stable_id(plat, it["native_id"])
+        if not reason and eid in REMOVED: reason = "removed_harmful_content"
         if reason:
             if not reason.endswith("duplicate") and not reason.startswith("near_dup"): stats[sid]["other_exclusions"] += 1
             excl.append({"evidence_id": eid, "source_id": sid, "reason": reason, "published_at": pub})

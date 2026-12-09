@@ -122,7 +122,7 @@ const DESK = { answers: [], extra: {} };
 SEC.desk = () => `<section class="block desk-block" id="desk"><div class="wrap">
   <p class="eyebrow">Ask the Desk</p>
   <h2>Ask a question, get an answer from the data</h2>
-  <p class="lede">Answers use only our data: ${D.stats.n_items} online comments and ${D.survey?.n_responses} survey answers. Click a purple tag to see where a number came from.</p>
+  <p class="lede">Answers use only our data: ${D.stats.n_relevant} online comments read by AI and ${D.survey?.n_responses} survey answers. Click a purple tag to see where a number came from.</p>
   <div class="desk">
     <div id="desk-thread" class="desk-thread" aria-live="polite">${DESK.answers.length ? DESK.answers.map((a, i) => Desk.renderAnswer(a, i, DESK.extra[i])).join("") : `<div class="desk-empty"><p class="muted small">Pick a question below, or type your own.</p></div>`}</div>
     <div class="row desk-suggest">${DESK_SUGGEST.map((d) => `<button class="small" data-act="desk-ask" data-q="${esc(d)}">${esc(d)}</button>`).join("")}</div>
@@ -252,6 +252,7 @@ SEC.method = () => {
     <p class="small" style="margin-top:14px">Want to see it work? <a href="#lab">Try it with your own comments</a>.</p>` : `
     <div class="grid g2">
       <div><h3>Comments kept, by website</h3>${bars(sorted(D.stats.by_platform).map(([k, v]) => [k, v, PLATFORM_NAMES[k] || cap(human(k))]), { denom: D.stats.n_items })}
+        <p class="small">AI read ${D.stats.n_labelled} of the ${D.stats.n_items}: the first set we gathered, plus a fair random sample of new Google Play and App Store reviews (same star mix as all we collected). ${D.stats.n_unlabelled} are kept and counted, not read yet.</p>
         <p class="tiny faint">${D.stats.by_text_kind.paraphrase || 0} of ${D.stats.n_items} comments were written in short form by the researcher, not in the customer's own words. They are marked everywhere.</p></div>
       <div><h3>Not added yet</h3>
         <p class="small muted">Tools for Google Play, App Store and Reddit are ready, but have not run yet. They run on GitHub. YouTube and X need an account or a key, so we left them out.</p>
@@ -391,8 +392,8 @@ SEC.caveats = () => `<section class="block" id="caveats"><div class="wrap">
 SEC.bias = () => {
   const s = D.stats, c = pool();
   return `<div class="grid g3" id="bias">
-      <div class="card"><h3>Unhappy people write more</h3><p class="muted">${pct(c.filter((r) => r.sentiment === "negative").length, c.length)}% of comments are unhappy. Trustpilot alone gives ${pct(s.by_platform.trustpilot || 0, s.n_items)}% of them. The "star fix" button balances star ratings when we know the app store's mix.</p></div>
-      <div class="card"><h3>Quiet leavers write nothing</h3><p class="muted">Only ${s.satisfied_non_returners.length} comment is from a happy customer who did not come back. No fix can add people who never write. The survey and interviews help here.</p></div>
+      <div class="card"><h3>Unhappy people write more</h3><p class="muted">${pct(c.filter((r) => r.sentiment === "negative").length, c.length)}% of comments are unhappy. On Google Play, ${pct(s.bias?.population_histogram?.[4] || 0, (s.bias?.population_histogram || [1]).reduce((a, b) => a + b, 0))}% of all star ratings are 5 stars, but only ${pct(s.bias?.sample_histogram?.[4] || 0, s.bias?.n_rated || 1)}% of our rated comments are. The "star fix" button balances this.</p></div>
+      <div class="card"><h3>Quiet leavers write nothing</h3><p class="muted">Only ${s.satisfied_non_returners.length} ${s.satisfied_non_returners.length === 1 ? "comment is" : "comments are"} from a happy customer who did not come back. No fix can add people who never write. The survey and interviews help here.</p></div>
       <div class="card"><h3>Details are missing</h3><p class="muted">Comments rarely say family type or how they found the app. Where a city is named, it is mostly Bengaluru. We count comments, not people. One person may write more than once.</p></div>
     </div>`;
 };
@@ -511,7 +512,8 @@ SEC.validation = () => {
 SEC.limits = () => `<div class="grid g2" id="limits">
     <div class="card"><h3>What we can't know yet</h3><ul class="muted">
       <li>Online comments can't tell us how many people book again, or how common a problem is.</li>
-      <li>We have ${D.stats.n_items} comments. The goal is 500 to 1,000, after the app store and Reddit data comes in.</li>
+      <li>We kept ${D.stats.n_items} comments. AI read a fair sample of ${D.stats.n_labelled}. The other ${D.stats.n_unlabelled} are counted but not read yet.</li>
+      <li>Reddit, news and YouTube gave no new comments this time. Instagram, X, LinkedIn and Google Maps can't be collected by a program; they can be added by hand.</li>
       <li>${D.stats.by_text_kind.paraphrase || 0} comments are short summaries, not the customer's own words.</li>
       <li>Very few comments talk about noticing a new need or picking who to call.</li>
       <li>The survey is small, people answered it themselves, and most live in Bengaluru.</li></ul></div>
@@ -664,7 +666,7 @@ const EV_COLS = ["evidence_id", "source_id", "platform", "source_url", "publishe
 function slide() {
   oppState(); const s = D.stats, g = goldenSummary();
   const top = D.opportunities.items.filter((o) => !o.rejected).map((o) => ({ ...o, ws: weightedScore(R[o.id], W) })).sort((a, b) => (b.ws.score ?? -1) - (a.ws.score ?? -1) || b.n_support - a.n_support).slice(0, 3);
-  return `# UC Discovery Engine\n\n**Inputs:** ${s.n_items} public feedback items from ${Object.keys(s.by_platform).length} platforms (${s.n_core} in the core set), plus a ${D.survey?.n_responses}-person survey and ${D.business_context?.items?.length ?? 0} business-context sources kept separate.\n\n**AI + checks:** schema-bound AI tagging (prompt classify-v1.0) → taxonomy and explicit-only checks → word-for-word quote verification (${s.n_quote_verified}/${s.n_core}) → deterministic counts and evidence-strength scoring. "Ask the Desk" answers questions from the same data with source tags and confidence.\n\n**Top opportunities (hypotheses, not measured uplift):**\n${top.map((o) => `- ${o.id}: ${o.hypothesis} (${o.n_support}/${o.n_eligible} items, ${Object.keys(o.source_diversity).length} sources, ${o.counter_ids.length} counter, strength ${o.ratings.evidence_strength}/5)`).join("\n")}\n\n**Validation:** ${g ? `${g.headline} human–AI agreement on ${g.m.n} blind golden-set items` : "golden set awaiting blind human labels"}.\n\n**Limits:** ${pct(s.sentiment.negative, s.n_core)}% negative, silent leavers absent, ${s.by_text_kind.paraphrase || 0} paraphrased items. Public feedback cannot estimate the 90-day rate.\n\n**Engine:** https://gangulapallavi.github.io/UC-Discovery-Engine-NL/\n`;
+  return `# UC Discovery Engine\n\n**Inputs:** ${s.n_items} public feedback items kept from ${Object.keys(s.by_platform).length} platforms; ${s.n_labelled} AI-labelled (first set + seeded stratified sample of new store reviews), ${s.n_core} in the core set, plus a ${D.survey?.n_responses}-person survey and ${D.business_context?.items?.length ?? 0} business-context sources kept separate.\n\n**AI + checks:** schema-bound AI tagging (prompt classify-v1.0) → taxonomy and explicit-only checks → word-for-word quote verification (${s.n_quote_verified}/${s.n_core}) → deterministic counts and evidence-strength scoring. "Ask the Desk" answers questions from the same data with source tags and confidence.\n\n**Top opportunities (hypotheses, not measured uplift):**\n${top.map((o) => `- ${o.id}: ${o.hypothesis} (${o.n_support}/${o.n_eligible} items, ${Object.keys(o.source_diversity).length} sources, ${o.counter_ids.length} counter, strength ${o.ratings.evidence_strength}/5)`).join("\n")}\n\n**Validation:** ${g ? `${g.headline} human–AI agreement on ${g.m.n} blind golden-set items` : "golden set awaiting blind human labels"}.\n\n**Limits:** ${pct(s.sentiment.negative, s.n_core)}% negative, silent leavers absent, ${s.by_text_kind.paraphrase || 0} paraphrased items. Public feedback cannot estimate the 90-day rate.\n\n**Engine:** https://gangulapallavi.github.io/UC-Discovery-Engine-NL/\n`;
 }
 document.addEventListener("submit", (e) => { if (e.target.dataset.form === "desk") { e.preventDefault(); const i = $("#desk-q"); deskAsk(i.value); i.value = ""; } });
 document.addEventListener("click", async (e) => {
