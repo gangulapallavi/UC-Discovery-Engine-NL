@@ -125,9 +125,9 @@ const DESK = { answers: [], extra: {} };
 SEC.desk = () => `<section class="block desk-block" id="desk"><div class="wrap">
   <p class="eyebrow">Research assistant</p>
   <h2>Evidence-backed answers to your research questions</h2>
-  <p class="lede">Answers use only our data: ${D.stats.n_relevant} online comments read by AI and ${D.survey?.n_responses} survey answers. Click a purple tag to see where a number came from.</p>
+  <p class="lede">Answers use only our data: ${D.stats.n_relevant} online comments read by AI and ${D.survey?.n_responses} survey answers.</p>
   <div class="desk">
-    <div id="desk-thread" class="desk-thread" aria-live="polite">${DESK.answers.length ? DESK.answers.map((a, i) => Desk.renderAnswer(a, i, DESK.extra[i])).join("") : `<div class="desk-empty"><p class="muted small">Pick a question below, or type your own.</p></div>`}</div>
+    <div id="desk-thread" class="desk-thread" aria-live="polite">${DESK.answers.length ? DESK.answers.map((a, i) => Desk.renderAnswer(a, i, DESK.extra[i])).join("") : `<div class="desk-empty"></div>`}</div>
     <div class="row desk-suggest">${DESK_SUGGEST.map((d) => `<button class="small" data-act="desk-ask" data-q="${esc(d)}">${esc(d)}</button>`).join("")}</div>
     <form class="desk-input" data-form="desk"><label for="desk-q" class="sr">Your question</label><input id="desk-q" autocomplete="off" placeholder="Type a question, e.g. why do people call a local person?" maxlength="300"><button class="primary" type="submit">Ask</button></form>
     <p class="small" style="margin:10px 0 0">Have your own comments to test? <a href="#lab">Analyse your data</a>.</p>
@@ -178,7 +178,6 @@ SEC.dash = () => {
       <div class="kpi k3"><b>${yes} of ${full}</b><span>booked again in 90 days (survey)</span></div>
       <div class="kpi k5"><b>${D.stats.n_quote_verified}/${D.stats.n_core}</b><span>quotes checked as real</span></div>
     </div>
-    <p class="small muted" style="margin:6px 0 10px">Pick what you want to see:</p>
     <div class="stages" role="group" aria-label="Pick a chart">${Object.entries(VIEWS).map(([k, v]) => `<button data-act="dview" data-v="${k}" aria-pressed="${S.dview === k}">${v[0]}</button>`).join("")}</div>
     <div class="panel big"><h3>${V[0]}</h3><p class="takeaway">${esc(V[1])}</p>${V[2]()}<a class="open" href="#${V[3]}">See more →</a></div>
     <p class="small" style="margin-top:14px">Have a question? <a href="#desk">Ask the Desk</a>.</p>
@@ -222,9 +221,9 @@ SEC.findings = () => {
     </div>
     ${w ? `<p class="tiny faint">Weight per star (1★ to 5★): ${w.map((x) => x.toFixed(2)).join(", ")}. Comments with no stars count as 1. This fixes the star mix only. It can't add people who never wrote.</p>` : ""}
     <div class="three" style="margin-top:28px">
-      <div class="card"><b class="big">1</b><h3>After the job, the link is lost</h3><p class="muted">${oneTime} of ${one?.n_answered ?? "?"} people kept no contact of the worker. For their next job, ${local} called a local person they knew, and ${ucw} used Urban Company. Online comments almost never talk about this moment.</p></div>
-      <div class="card"><b class="big">2</b><h3>People leave after a bad visit that isn't fixed</h3><p class="muted">Top complaints: ${top3.map(([k, v]) => `${esc(tl(k))} (${fmt(v)})`).join(", ")}. People who say they left usually had one bad visit, then poor help, and then went somewhere else.</p></div>
-      <div class="card"><b class="big">3</b><h3>Surprise: things got damaged</h3><p class="muted">${fmt(any["emergent:property_damage"] || 0)} comments say something at home was damaged, mostly during bathroom cleaning. We did not expect this. The AI found it. It makes people afraid to let a worker in again.</p></div>
+      <div class="card"><h3>After the job, the link is lost</h3><p class="muted">${oneTime} of ${one?.n_answered ?? "?"} people kept no contact of the worker. For their next job, ${local} called a local person they knew, and ${ucw} used Urban Company. Online comments almost never talk about this moment.</p></div>
+      <div class="card"><h3>People leave after a bad visit that isn't fixed</h3><p class="muted">Top complaints: ${top3.map(([k, v]) => `${esc(tl(k))} (${fmt(v)})`).join(", ")}. People who say they left usually had one bad visit, then poor help, and then went somewhere else.</p></div>
+      <div class="card"><h3>Surprise: things got damaged</h3><p class="muted">${fmt(any["emergent:property_damage"] || 0)} comments say something at home was damaged, mostly during bathroom cleaning. We did not expect this. The AI found it. It makes people afraid to let a worker in again.</p></div>
     </div>
   </div></section>`;
 };
@@ -248,10 +247,8 @@ SEC.method = () => {
   return `<section class="block" id="method"><div class="wrap">
     <p class="eyebrow">Pipeline</p>
     <h2>How we went from comments to ideas</h2>
-    <p class="lede">Tap a step. You'll see the AI's part and the person's part.</p>
     <div class="pipe" role="group" aria-label="Pipeline steps">${p.map((x, i) => `<button data-act="pipe" data-i="${i}" aria-pressed="${i === S.pipe}"><span class="n">0${i + 1}</span><span class="t">${x[0]}</span><span class="c">${x[1]}</span></button>`).join("")}</div>
     <div class="card pipe-detail"><div><h4>AI or code</h4><p>${cur[2]}</p></div><div><h4>Person</h4><p>${cur[3]}</p></div></div>
-    <p class="small" style="margin-top:14px">Where did the comments come from? <a href="#sources">See the sources</a>. Want to see it work? <a href="#lab">Try it with your own comments</a>.</p>
   </div></section>`;
 };
 
@@ -328,7 +325,7 @@ function QUESTIONS() {
 SEC.questions = () => `<section class="block" id="questions"><div class="wrap">
   <p class="eyebrow">Research questions</p>
   <h2>Our 8 research questions, with short answers</h2>
-  <p class="lede">Tap a question to open it. The dots show how much proof we have (5 = a lot). Survey numbers come from ${D.survey?.n_responses} people, so they are a small sample.</p>
+  <p class="lede">Proof is scored 1 to 5. Survey numbers come from ${D.survey?.n_responses} people, so they are a small sample.</p>
   <div class="grid">${QUESTIONS().map((x, i) => `<details class="qcard"><summary><span class="qn">${i + 1}</span><span><span class="qq">${esc(x.q)}</span><div class="qa">${strength(x.s)}${esc(x.a)}</div></span><span class="chev" aria-hidden="true">⌄</span></summary>
     <div class="qbody">${x.body}${x.ids.length ? `<h3 style="margin-top:18px;font-size:16px">Real comments</h3>${x.ids.map((id) => evCard(D.byId[id], { labels: false })).join("")}` : ""}</div></details>`).join("")}</div>
 </div></section>`;
@@ -342,7 +339,6 @@ SEC.journey = () => {
   return `<section class="block" id="journey"><div class="wrap">
     <p class="eyebrow">Customer journey</p>
     <h2>From booking to the next need: what goes right and wrong</h2>
-    <p class="lede">Choose a moment. Each bar is a topic people raise at that moment. Tap a bar to read the comments.</p>
     <div class="stages" role="group" aria-label="Journey stage">${STAGES.map(([id, l]) => `<button data-act="stage" data-v="${id}" aria-pressed="${S.stage === id}">${l}<span class="k">${c.filter((r) => r.journey_stage === id).length}</span></button>`).join("")}</div>
     <div class="row" style="justify-content:space-between"><div class="legend">${Object.entries(VLAB).map(([k, l]) => `<span><i style="background:${VCOL[k]}"></i>${l}</span>`).join("")}</div>
       <div class="seg" role="group" aria-label="Bias view"><button data-act="bias" data-v="collected" aria-pressed="${S.bias === "collected"}">Raw count</button><button data-act="bias" data-v="adjusted" aria-pressed="${S.bias === "adjusted"}" ${targetMix() ? "" : "disabled title='Needs the app store star mix (see Main points)'"}>Star fix</button></div></div>
@@ -369,7 +365,7 @@ SEC.segments = () => {
   return `<section class="block" id="segments"><div class="wrap">
     <p class="eyebrow">Segments</p>
     <h2>Compare groups of customers</h2>
-    <p class="lede">Pick two groups to compare. Most comments don't say if the person booked again. We never count silence as leaving.</p>
+    <p class="lede">Most comments don't say if the person booked again. We never count silence as leaving.</p>
     <div class="seg" role="group" aria-label="Segment" style="margin-bottom:18px">${Object.entries(groups).map(([k, v]) => `<button data-act="seg" data-v="${k}" aria-pressed="${S.seg === k}">${v.label}</button>`).join("")}</div>
     <div class="legend">${OUT.map((o, i) => `<span><i style="background:${OCOL[i]}"></i>${o}</span>`).join("")}</div>
     <div class="bars">${G.g.map(row).join("")}</div>
@@ -411,11 +407,11 @@ SEC.opportunities = () => {
       <div class="score num">${o.ws.score ?? "–"}<div class="tiny faint">${o.ws.complete ? "all scored" : `${o.ws.scored.length} of 5 scored`} · rank ${eqRank.indexOf(o.id) + 1} if all count the same</div></div></div>`).join("")}</div>
     <p class="tiny faint">Dropped because the case doesn't allow price changes: ${D.opportunities.items.filter((o) => o.rejected).map((o) => `${o.id} ${esc(o.hypothesis)} (${o.n_support} items). ${esc(o.rejected)}`).join(" ")}</p>`;
   else if (S.oppView === "mech") body = `<div class="grid g2">${ranked.map((o) => `<div class="card"><p class="eyebrow">${o.id} · ${esc(human(o.journey_stage))}</p><h3>${esc(o.hypothesis)}</h3><p class="muted">${esc(o.retention_mechanism)}</p><p class="small">${o.n_support} for, ${o.counter_ids.length} against. Did the supporters book again? ${esc(sorted(o.repeat_mix).map(([k, v]) => `${human(k)} ${v}`).join(", "))}.</p></div>`).join("")}</div>`;
-  else { const g = unmetGroups(pool()); body = `<p class="muted">Needs the AI found in the comments. Tap one to read them.</p>${bars(sorted(Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.length]))).map(([k, v]) => [k, v, k]), { act: "unmet-quotes" })}`; }
+  else { const g = unmetGroups(pool()); body = `<p class="muted">Needs the AI found in the comments.</p>${bars(sorted(Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.length]))).map(([k, v]) => [k, v, k]), { act: "unmet-quotes" })}`; }
   return `<section class="block" id="opportunities"><div class="wrap">
     <p class="eyebrow">Opportunities</p>
     <h2>Ideas that could bring people back</h2>
-    <p class="lede">Each idea is a guess to test, not a fact. "Proof" comes from the data. You can score the rest. The score only says what to look at first.</p>
+    <p class="lede">Each idea is a guess to test, not a fact. "Proof" comes from the data. The other scores are a person's ratings. The total only says what to look at first.</p>
     <div class="seg" role="group" aria-label="Opportunity view" style="margin-bottom:20px">${Object.entries(views).map(([k, v]) => `<button data-act="oppview" data-v="${k}" aria-pressed="${S.oppView === k}">${v}</button>`).join("")}</div>
     ${body}
   </div></section>`;
