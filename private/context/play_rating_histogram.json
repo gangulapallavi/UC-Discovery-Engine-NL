@@ -1,0 +1,15 @@
+{
+ "collected_at": "2026-12-09T20:51:15+00:00",
+ "app_id": "com.urbanclap.urbanclap",
+ "histogram_1_to_5": [
+  60816,
+  8729,
+  24299,
+  201836,
+  1864879
+ ],
+ "ratings": 2160563,
+ "score": 4.759372,
+ "installs": "10,000,000+",
+ "note": "Population of ALL star ratings; used to re-weight review mix for negativity bias."
+}

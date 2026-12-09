@@ -1,0 +1,8 @@
+{
+ "source_id": "S03_REDDIT",
+ "platform": "reddit",
+ "url": "https://www.reddit.com/search/?q=urban+company",
+ "access_method": "Reddit public JSON listing, logged out, 0.5 req/s",
+ "collected_at": "2026-12-09T20:52:10+00:00",
+ "items": []
+}
