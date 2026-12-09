@@ -1,0 +1,34 @@
+# Collects public feedback on GitHub's runners (logged-out public endpoints only) and saves the raw pulls
+# to the `collected-data` branch, so the build is reproducible and nothing private lands on main.
+name: Collect public feedback
+on:
+  workflow_dispatch:
+    inputs:
+      months: { description: "Look-back window in months", default: "18" }
+      play_max: { description: "Max Play Store reviews to page through", default: "4000" }
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Google Play (public reviews)
+        run: python scripts/collect_play.py --max ${{ inputs.play_max }} --months ${{ inputs.months }} || echo "PLAY_FAILED" >> private/collect_errors.txt
+      - name: App Store (official public RSS)
+        run: python scripts/collect_appstore.py || echo "APPSTORE_FAILED" >> private/collect_errors.txt
+      - name: Reddit (public JSON, logged out)
+        run: python scripts/collect_reddit.py || echo "REDDIT_FAILED" >> private/collect_errors.txt
+      - name: Save raw pulls to the collected-data branch
+        run: |
+          mkdir -p private && ls -la private private/raw private/context || true
+          git config user.name "uc-discovery-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan collected-data
+          git rm -rq --cached . 
+          git add -f private
+          git commit -m "Raw public feedback pull $(date -u +%Y-%m-%dT%H:%MZ) (run ${{ github.run_id }})"
+          git push -f origin collected-data

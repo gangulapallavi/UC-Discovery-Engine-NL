@@ -1,0 +1,374 @@
+[
+ {
+  "evidence_id": "E25B2E8F3",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-10-20"
+ },
+ {
+  "evidence_id": "EEB370596",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-02-17"
+ },
+ {
+  "evidence_id": "E27620AF9",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2020-07-01"
+ },
+ {
+  "evidence_id": "E5FB5E602",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-03-01"
+ },
+ {
+  "evidence_id": "EC35E148E",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-02-29"
+ },
+ {
+  "evidence_id": "E01A07535",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-09-05"
+ },
+ {
+  "evidence_id": "E56146AB5",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "too_short_low_information",
+  "published_at": "2026-07-01"
+ },
+ {
+  "evidence_id": "EFB4D16DB",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "too_short_low_information",
+  "published_at": "2026-06-01"
+ },
+ {
+  "evidence_id": "E0D966F24",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "too_short_low_information",
+  "published_at": "2026-07-19"
+ },
+ {
+  "evidence_id": "E281A5608",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2025-04-01"
+ },
+ {
+  "evidence_id": "ED969D3FF",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2025-04-01"
+ },
+ {
+  "evidence_id": "E4908A1A0",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2025-04-01"
+ },
+ {
+  "evidence_id": "E68BD9297",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2025-04-01"
+ },
+ {
+  "evidence_id": "EC20A8956",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2025-06-14"
+ },
+ {
+  "evidence_id": "E7991D30A",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-07-01"
+ },
+ {
+  "evidence_id": "EDB9BF8BB",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-07-01"
+ },
+ {
+  "evidence_id": "EC81CC4FA",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2025-02-08"
+ },
+ {
+  "evidence_id": "E6AA4D2C6",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-11-12"
+ },
+ {
+  "evidence_id": "E17D69D3B",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-11-12"
+ },
+ {
+  "evidence_id": "E52CA356F",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-05-10"
+ },
+ {
+  "evidence_id": "ED7752AF3",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-07-19"
+ },
+ {
+  "evidence_id": "E16082F01",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-07-10"
+ },
+ {
+  "evidence_id": "E0764A568",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-05-24"
+ },
+ {
+  "evidence_id": "E0804198B",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-04-11"
+ },
+ {
+  "evidence_id": "EBAC7BFC0",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-11-11"
+ },
+ {
+  "evidence_id": "E6770AF43",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-11-06"
+ },
+ {
+  "evidence_id": "E2662A30C",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2020-12-02"
+ },
+ {
+  "evidence_id": "E7CDF54EE",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-05-04"
+ },
+ {
+  "evidence_id": "E20B5AC87",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-05-10"
+ },
+ {
+  "evidence_id": "E594776DA",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-05-10"
+ },
+ {
+  "evidence_id": "E4485EBFA",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2017-09-18"
+ },
+ {
+  "evidence_id": "E70B2D15D",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "too_short_low_information",
+  "published_at": "2026-10-30"
+ },
+ {
+  "evidence_id": "EFDDACEC0",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "too_short_low_information",
+  "published_at": "2026-10-30"
+ },
+ {
+  "evidence_id": "E1858C80C",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-05-10"
+ },
+ {
+  "evidence_id": "E853237E1",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-05-10"
+ },
+ {
+  "evidence_id": "EAB711C0E",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-05-10"
+ },
+ {
+  "evidence_id": "E99100720",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-10-25"
+ },
+ {
+  "evidence_id": "ED7B19474",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-10-25"
+ },
+ {
+  "evidence_id": "EC98BD206",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-10-25"
+ },
+ {
+  "evidence_id": "EA85D462C",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-10-25"
+ },
+ {
+  "evidence_id": "EEBB45473",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-12-06"
+ },
+ {
+  "evidence_id": "EF9F97E71",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-12-06"
+ },
+ {
+  "evidence_id": "E29A750DA",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-08-31"
+ },
+ {
+  "evidence_id": "EA8BB9CD0",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-08-31"
+ },
+ {
+  "evidence_id": "E695C7D54",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-10-27"
+ },
+ {
+  "evidence_id": "E2B75B711",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-10-27"
+ },
+ {
+  "evidence_id": "EEEC9A227",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-10-27"
+ },
+ {
+  "evidence_id": "E171C175A",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-12-08"
+ },
+ {
+  "evidence_id": "EDD6A4A19",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2023-12-08"
+ },
+ {
+  "evidence_id": "ED505072B",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-12-08"
+ },
+ {
+  "evidence_id": "E382FC0A2",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2020-03-07"
+ },
+ {
+  "evidence_id": "EBF6D1AF5",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-02-23"
+ },
+ {
+  "evidence_id": "EBAA2A962",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2017-09-18"
+ },
+ {
+  "evidence_id": "E36F4730D",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2017-09-18"
+ },
+ {
+  "evidence_id": "E54363E81",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-03-27"
+ },
+ {
+  "evidence_id": "E09DB1A61",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-03-27"
+ },
+ {
+  "evidence_id": "E82C5DD30",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2021-11-21"
+ },
+ {
+  "evidence_id": "E51BB370A",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2021-07-28"
+ },
+ {
+  "evidence_id": "EE77C6EAD",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-06-11"
+ },
+ {
+  "evidence_id": "E3C201ADD",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2020-07-31"
+ },
+ {
+  "evidence_id": "E8B3D4096",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2022-10-21"
+ },
+ {
+  "evidence_id": "E9EE44D48",
+  "source_id": "S10_RESEARCHER_V5",
+  "reason": "outside_window",
+  "published_at": "2024-04-25"
+ }
+]

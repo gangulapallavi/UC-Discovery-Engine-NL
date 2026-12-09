@@ -1,0 +1,207 @@
+{
+ "config_version": "opp-v1.1",
+ "weights": {
+  "evidence_strength": 0.3,
+  "retention_relevance": 0.25,
+  "customer_value": 0.2,
+  "customer_control": 0.15,
+  "feasibility": 0.1
+ },
+ "anchors": {
+  "evidence_strength": "Computed from data: 1 = <5 supporting items or 1 source; 3 = 15+ items, 2+ sources, mixed explicitness; 5 = 40+ items, 3+ sources, mostly explicit, counter-evidence < 25% of support.",
+  "retention_relevance": "Analyst rating. 1 = no plausible path to a second completed booking in 90 days; 3 = indirect path; 5 = directly blocks or triggers the next booking.",
+  "customer_value": "Analyst rating. 1 = minor annoyance; 3 = real but occasional need; 5 = recurring, costly or stressful unmet need.",
+  "customer_control": "Analyst rating. 1 = needs pricing / pro pay / pro management changes (rejected); 3 = partly customer-side; 5 = fully addressable in the customer experience.",
+  "feasibility": "Analyst rating. 1 = major new capability; 3 = moderate build; 5 = can be prototyped and tested in days."
+ },
+ "opportunities": [
+  {
+   "id": "O1",
+   "theme": "unrecognised_need",
+   "hypothesis": "Customers do not notice their next home-service need until something fails, so the next booking never starts.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Earlier need recognition creates a reason to book within 90 days.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O2",
+   "theme": "interval_uncertainty",
+   "hypothesis": "Customers do not know when a service should be repeated, so the right moment passes.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Clear service intervals turn one-off jobs into planned repeats.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O3",
+   "theme": "no_continuity",
+   "hypothesis": "Nothing links one completed booking to the next (history, care advice, follow-up), so the relationship ends at completion.",
+   "journey_stage": "post_service",
+   "retention_mechanism": "A post-service thread keeps UC as the default for the next need.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O4",
+   "theme": "same_professional",
+   "hypothesis": "Customers who liked a professional want them again and leave (or take them off-app) when they cannot.",
+   "journey_stage": "booking",
+   "retention_mechanism": "Familiarity lowers the risk of booking again.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O5",
+   "theme": "local_preference",
+   "hypothesis": "For the next need, customers default to local providers, neighbours or WhatsApp contacts.",
+   "journey_stage": "consideration",
+   "retention_mechanism": "Winning the consideration moment keeps the next booking on UC.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O6",
+   "theme": "reactive_usage",
+   "hypothesis": "UC is used only for breakdowns, so bookings are rare and unpredictable.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Planned maintenance creates repeat occasions.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O7",
+   "theme": "choice_difficulty",
+   "hypothesis": "Customers struggle to pick the right service or package and stall or mis-book.",
+   "journey_stage": "consideration",
+   "retention_mechanism": "Easier choice converts recognised needs into bookings.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O8",
+   "theme": "maintenance_visibility",
+   "hypothesis": "Households lack a view of what needs care and when.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Visibility surfaces adjacent needs across categories.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O9",
+   "theme": "trust_inconsistency",
+   "hypothesis": "Variable quality between visits makes customers unsure the next booking will be as good.",
+   "journey_stage": "service_delivery",
+   "retention_mechanism": "Confidence in consistency makes rebooking low-risk.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   },
+   "constraint_note": "Fixes that change professional management are out of scope; only customer-side confidence levers qualify."
+  },
+  {
+   "id": "O10",
+   "theme": "support_resolution",
+   "hypothesis": "Poor complaint resolution after a bad visit ends the relationship.",
+   "journey_stage": "support",
+   "retention_mechanism": "Recovering a bad experience keeps the customer.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   }
+  },
+  {
+   "id": "O11",
+   "theme": "availability_cancellation",
+   "hypothesis": "No slots, delays and cancellations push customers to alternatives at the moment of need.",
+   "journey_stage": "booking",
+   "retention_mechanism": "Reliable booking captures the next need.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   },
+   "constraint_note": "Supply-side fixes are out of scope; customer-side expectation setting only."
+  },
+  {
+   "id": "O13",
+   "theme": "emergent:property_damage",
+   "hypothesis": "Fear of damage to fittings, floors or appliances during a service makes customers hesitant to let UC into the home again.",
+   "journey_stage": "service_delivery",
+   "retention_mechanism": "Lower perceived risk of the next visit makes rebooking safer.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   },
+   "emergent": true,
+   "constraint_note": "Changing how professionals work is out of scope; customer-side levers only (e.g. knowing what will be used on which surface)."
+  },
+  {
+   "id": "O14",
+   "theme": "emergent:diagnosis_distrust",
+   "hypothesis": "Customers doubt repair diagnoses and quotes, check with brand or local technicians, and take the next repair elsewhere.",
+   "journey_stage": "service_delivery",
+   "retention_mechanism": "Confidence in the diagnosis keeps the follow-up repair on UC.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null
+   },
+   "emergent": true
+  },
+  {
+   "id": "O12",
+   "theme": "price_perception",
+   "hypothesis": "Perceived high prices or add-on charges deter rebooking.",
+   "journey_stage": "booking",
+   "retention_mechanism": "n/a",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": 1,
+    "feasibility": null
+   },
+   "rejected": "Pricing, discounts and coupons are excluded by the case constraints. Shown for transparency only; customer-side price clarity could be explored separately."
+  }
+ ]
+}

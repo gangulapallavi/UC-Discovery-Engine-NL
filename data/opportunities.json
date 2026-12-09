@@ -1,0 +1,766 @@
+{
+ "built_at": "2026-12-09T19:24:59+00:00",
+ "config_version": "opp-v1.1",
+ "weights": {
+  "evidence_strength": 0.3,
+  "retention_relevance": 0.25,
+  "customer_value": 0.2,
+  "customer_control": 0.15,
+  "feasibility": 0.1
+ },
+ "anchors": {
+  "evidence_strength": "Computed from data: 1 = <5 supporting items or 1 source; 3 = 15+ items, 2+ sources, mixed explicitness; 5 = 40+ items, 3+ sources, mostly explicit, counter-evidence < 25% of support.",
+  "retention_relevance": "Analyst rating. 1 = no plausible path to a second completed booking in 90 days; 3 = indirect path; 5 = directly blocks or triggers the next booking.",
+  "customer_value": "Analyst rating. 1 = minor annoyance; 3 = real but occasional need; 5 = recurring, costly or stressful unmet need.",
+  "customer_control": "Analyst rating. 1 = needs pricing / pro pay / pro management changes (rejected); 3 = partly customer-side; 5 = fully addressable in the customer experience.",
+  "feasibility": "Analyst rating. 1 = major new capability; 3 = moderate build; 5 = can be prototyped and tested in days."
+ },
+ "items": [
+  {
+   "id": "O1",
+   "theme": "unrecognised_need",
+   "hypothesis": "Customers do not notice their next home-service need until something fails, so the next booking never starts.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Earlier need recognition creates a reason to book within 90 days.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": null
+   },
+   "supporting_ids": [],
+   "counter_ids": [],
+   "n_support": 0,
+   "n_eligible": 143,
+   "source_diversity": {},
+   "repeat_mix": {},
+   "evidence_detail": {},
+   "weighted_score": null,
+   "dimensions_scored": [],
+   "complete": false
+  },
+  {
+   "id": "O2",
+   "theme": "interval_uncertainty",
+   "hypothesis": "Customers do not know when a service should be repeated, so the right moment passes.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Clear service intervals turn one-off jobs into planned repeats.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 1
+   },
+   "supporting_ids": [
+    "E8BAE03BA"
+   ],
+   "counter_ids": [
+    "EDFE609F4",
+    "E12867D87"
+   ],
+   "n_support": 1,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 1
+   },
+   "repeat_mix": {
+    "intent_not_to_return": 1
+   },
+   "evidence_detail": {
+    "n_support": 1,
+    "n_sources": 1,
+    "share_explicit": 1.0,
+    "share_verbatim": 0.0,
+    "counter_ratio": 2.0
+   },
+   "weighted_score": 6.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O3",
+   "theme": "no_continuity",
+   "hypothesis": "Nothing links one completed booking to the next (history, care advice, follow-up), so the relationship ends at completion.",
+   "journey_stage": "post_service",
+   "retention_mechanism": "A post-service thread keeps UC as the default for the next need.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 1
+   },
+   "supporting_ids": [
+    "E05B69A6A",
+    "E0671D8A1",
+    "E9D95CB6E"
+   ],
+   "counter_ids": [],
+   "n_support": 3,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 2,
+    "justdial": 1
+   },
+   "repeat_mix": {
+    "unknown": 3
+   },
+   "evidence_detail": {
+    "n_support": 3,
+    "n_sources": 2,
+    "share_explicit": 1.0,
+    "share_verbatim": 0.33,
+    "counter_ratio": 0.0
+   },
+   "weighted_score": 6.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O4",
+   "theme": "same_professional",
+   "hypothesis": "Customers who liked a professional want them again and leave (or take them off-app) when they cannot.",
+   "journey_stage": "booking",
+   "retention_mechanism": "Familiarity lowers the risk of booking again.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 1
+   },
+   "supporting_ids": [
+    "EC877FEC1",
+    "E29B4F6CA",
+    "E4977D814"
+   ],
+   "counter_ids": [
+    "E4977D814"
+   ],
+   "n_support": 3,
+   "n_eligible": 143,
+   "source_diversity": {
+    "uc_company_hosted": 2,
+    "trustpilot": 1
+   },
+   "repeat_mix": {
+    "unknown": 2,
+    "completed_repeat": 1
+   },
+   "evidence_detail": {
+    "n_support": 3,
+    "n_sources": 2,
+    "share_explicit": 0.67,
+    "share_verbatim": 0.0,
+    "counter_ratio": 0.33
+   },
+   "weighted_score": 6.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O5",
+   "theme": "local_preference",
+   "hypothesis": "For the next need, customers default to local providers, neighbours or WhatsApp contacts.",
+   "journey_stage": "consideration",
+   "retention_mechanism": "Winning the consideration moment keeps the next booking on UC.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 1
+   },
+   "supporting_ids": [
+    "E0228C8A7",
+    "E5DABB50A",
+    "E5980B38E",
+    "E50E49653"
+   ],
+   "counter_ids": [
+    "E4CC02D3E"
+   ],
+   "n_support": 4,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 3,
+    "app_store": 1
+   },
+   "repeat_mix": {
+    "intent_not_to_return": 1,
+    "explicit_non_repeat": 2,
+    "unknown": 1
+   },
+   "evidence_detail": {
+    "n_support": 4,
+    "n_sources": 2,
+    "share_explicit": 1.0,
+    "share_verbatim": 0.0,
+    "counter_ratio": 0.25
+   },
+   "weighted_score": 6.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O6",
+   "theme": "reactive_usage",
+   "hypothesis": "UC is used only for breakdowns, so bookings are rare and unpredictable.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Planned maintenance creates repeat occasions.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": null
+   },
+   "supporting_ids": [],
+   "counter_ids": [
+    "E92CAF47C",
+    "EFC3C3A4E",
+    "E5F96E740"
+   ],
+   "n_support": 0,
+   "n_eligible": 143,
+   "source_diversity": {},
+   "repeat_mix": {},
+   "evidence_detail": {},
+   "weighted_score": null,
+   "dimensions_scored": [],
+   "complete": false
+  },
+  {
+   "id": "O7",
+   "theme": "choice_difficulty",
+   "hypothesis": "Customers struggle to pick the right service or package and stall or mis-book.",
+   "journey_stage": "consideration",
+   "retention_mechanism": "Easier choice converts recognised needs into bookings.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 2
+   },
+   "supporting_ids": [
+    "EF97B1A94",
+    "ED841C15E",
+    "E4409231C",
+    "E2651D06B",
+    "EB8286627",
+    "E00ACD359"
+   ],
+   "counter_ids": [],
+   "n_support": 6,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 2,
+    "reddit": 3,
+    "mouthshut": 1
+   },
+   "repeat_mix": {
+    "unknown": 5,
+    "completed_repeat": 1
+   },
+   "evidence_detail": {
+    "n_support": 6,
+    "n_sources": 3,
+    "share_explicit": 0.67,
+    "share_verbatim": 0.67,
+    "counter_ratio": 0.0
+   },
+   "weighted_score": 12.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O8",
+   "theme": "maintenance_visibility",
+   "hypothesis": "Households lack a view of what needs care and when.",
+   "journey_stage": "need_recognition",
+   "retention_mechanism": "Visibility surfaces adjacent needs across categories.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": null
+   },
+   "supporting_ids": [],
+   "counter_ids": [],
+   "n_support": 0,
+   "n_eligible": 143,
+   "source_diversity": {},
+   "repeat_mix": {},
+   "evidence_detail": {},
+   "weighted_score": null,
+   "dimensions_scored": [],
+   "complete": false
+  },
+  {
+   "id": "O9",
+   "theme": "trust_inconsistency",
+   "hypothesis": "Variable quality between visits makes customers unsure the next booking will be as good.",
+   "journey_stage": "service_delivery",
+   "retention_mechanism": "Confidence in consistency makes rebooking low-risk.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 5
+   },
+   "constraint_note": "Fixes that change professional management are out of scope; only customer-side confidence levers qualify.",
+   "supporting_ids": [
+    "E2A8052AD",
+    "E07496559",
+    "E8EFBB19A",
+    "E7F0BBC08",
+    "E4CF29C7C",
+    "E8768335F",
+    "E91CF4695",
+    "E2FEDCBA6",
+    "E41A2F26D",
+    "E3E3C4DA7",
+    "E03DCD827",
+    "E41A8D1EA",
+    "EB35D081D",
+    "EBEAA1C23",
+    "E39368FCB",
+    "E91F7D407",
+    "E2B2E8B88",
+    "E5448331A",
+    "E0671D8A1",
+    "EA035988A",
+    "E29B4F6CA",
+    "E683D05A9",
+    "E0C6DA579",
+    "E5FFF7E63",
+    "E5DABB50A",
+    "EA8D5F74F",
+    "E384EFE79",
+    "EB6697ECF",
+    "E9A48C66C",
+    "ED841C15E",
+    "E43910D3C",
+    "E002066CA",
+    "E5DF90FA5",
+    "E30048414",
+    "E17FCF07D",
+    "EC85985C8",
+    "E9A95FE0C",
+    "E787F6A22",
+    "EB2F7D34A",
+    "E59C6916A",
+    "E89562942",
+    "EA8E94C3E",
+    "E9120C2D2",
+    "E92CAF47C",
+    "E4A9A6B94",
+    "E5C4A3365",
+    "E8DDD2FBD",
+    "EF99FA535",
+    "E1F1C0D14",
+    "EE7F900F6",
+    "E1F109EE9",
+    "ED67213FB",
+    "EFC3C3A4E",
+    "E98F063A9",
+    "EA1637A81",
+    "E03CAC38F",
+    "E87511C74",
+    "E9D95CB6E",
+    "E41B5B895"
+   ],
+   "counter_ids": [],
+   "n_support": 59,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 39,
+    "uc_company_hosted": 2,
+    "reddit": 9,
+    "mouthshut": 5,
+    "social": 1,
+    "complaint_forum": 1,
+    "justdial": 2
+   },
+   "repeat_mix": {
+    "unknown": 50,
+    "intent_not_to_return": 4,
+    "explicit_non_repeat": 3,
+    "completed_repeat": 2
+   },
+   "evidence_detail": {
+    "n_support": 59,
+    "n_sources": 7,
+    "share_explicit": 0.95,
+    "share_verbatim": 0.31,
+    "counter_ratio": 0.0
+   },
+   "weighted_score": 30.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O10",
+   "theme": "support_resolution",
+   "hypothesis": "Poor complaint resolution after a bad visit ends the relationship.",
+   "journey_stage": "support",
+   "retention_mechanism": "Recovering a bad experience keeps the customer.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 5
+   },
+   "supporting_ids": [
+    "ED53913E3",
+    "E07496559",
+    "E8EFBB19A",
+    "EA1437D4A",
+    "EA2352D49",
+    "E1FDB876D",
+    "E7F0BBC08",
+    "E62BE2D89",
+    "ECFFD37A6",
+    "EF7B323BC",
+    "EB326BA45",
+    "E03DCD827",
+    "E30C880DC",
+    "EA88C03E2",
+    "EB35D081D",
+    "EBC8178AE",
+    "E05B69A6A",
+    "E5448331A",
+    "E0228C8A7",
+    "E90F51A26",
+    "E749D5CC1",
+    "E683D05A9",
+    "E9D2B7982",
+    "EF3F7D387",
+    "E0C6DA579",
+    "E1850F2DD",
+    "E0F89E718",
+    "EB6697ECF",
+    "EAABB4C99",
+    "EC3B1BEE7",
+    "E5980B38E",
+    "E8BAE03BA",
+    "E9D8259DE",
+    "E43910D3C",
+    "E4814641F",
+    "E17FCF07D",
+    "E787F6A22",
+    "EA2BFEAFE",
+    "E826F9C5C",
+    "E608F8EE6",
+    "E98F063A9",
+    "E12867D87",
+    "EEEEE8583",
+    "E6BEF742F",
+    "E9D95CB6E"
+   ],
+   "counter_ids": [
+    "E608F8EE6",
+    "E12867D87"
+   ],
+   "n_support": 45,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 36,
+    "complaint_forum": 4,
+    "google_play": 1,
+    "app_store": 1,
+    "mouthshut": 1,
+    "reddit": 1,
+    "justdial": 1
+   },
+   "repeat_mix": {
+    "intent_not_to_return": 6,
+    "unknown": 36,
+    "completed_repeat": 2,
+    "explicit_non_repeat": 1
+   },
+   "evidence_detail": {
+    "n_support": 45,
+    "n_sources": 7,
+    "share_explicit": 0.93,
+    "share_verbatim": 0.11,
+    "counter_ratio": 0.04
+   },
+   "weighted_score": 30.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O11",
+   "theme": "availability_cancellation",
+   "hypothesis": "No slots, delays and cancellations push customers to alternatives at the moment of need.",
+   "journey_stage": "booking",
+   "retention_mechanism": "Reliable booking captures the next need.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 4
+   },
+   "constraint_note": "Supply-side fixes are out of scope; customer-side expectation setting only.",
+   "supporting_ids": [
+    "ED53913E3",
+    "EA1437D4A",
+    "EA2352D49",
+    "EF5968B76",
+    "E62BE2D89",
+    "E259D5B22",
+    "E4BFCF2F4",
+    "ECFFD37A6",
+    "E0A33401D",
+    "EF7B323BC",
+    "EB326BA45",
+    "EA88C03E2",
+    "E2B2E8B88",
+    "ED1C4BB5A",
+    "E0228C8A7",
+    "EFBD9564D",
+    "EB48DC78F",
+    "E749D5CC1",
+    "E819A6336",
+    "E9D2B7982",
+    "EF3F7D387",
+    "E3BF75463",
+    "E1850F2DD",
+    "E271E028F",
+    "E23212EC7",
+    "E37A28115",
+    "EC3B1BEE7",
+    "E584D9D5F",
+    "E50159E89",
+    "E4814641F",
+    "E228613DA",
+    "EA2BFEAFE",
+    "EA4C8C0DC",
+    "E00ACD359",
+    "E49E47B78",
+    "E88FBFBDE",
+    "EEEEE8583",
+    "E5F96E740",
+    "EED58926B"
+   ],
+   "counter_ids": [],
+   "n_support": 39,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 31,
+    "complaint_forum": 5,
+    "mouthshut": 2,
+    "justdial": 1
+   },
+   "repeat_mix": {
+    "intent_not_to_return": 4,
+    "unknown": 34,
+    "explicit_non_repeat": 1
+   },
+   "evidence_detail": {
+    "n_support": 39,
+    "n_sources": 4,
+    "share_explicit": 0.92,
+    "share_verbatim": 0.18,
+    "counter_ratio": 0.0
+   },
+   "weighted_score": 24.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O13",
+   "theme": "emergent:property_damage",
+   "hypothesis": "Fear of damage to fittings, floors or appliances during a service makes customers hesitant to let UC into the home again.",
+   "journey_stage": "service_delivery",
+   "retention_mechanism": "Lower perceived risk of the next visit makes rebooking safer.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 2
+   },
+   "emergent": true,
+   "constraint_note": "Changing how professionals work is out of scope; customer-side levers only (e.g. knowing what will be used on which surface).",
+   "supporting_ids": [
+    "E41A8D1EA",
+    "EB35D081D",
+    "E0C6DA579",
+    "E5FFF7E63",
+    "E9A48C66C",
+    "E002066CA",
+    "E59C6916A",
+    "EA8E94C3E",
+    "E9120C2D2",
+    "E92CAF47C",
+    "E4A9A6B94",
+    "E8DDD2FBD",
+    "EF99FA535",
+    "E1F1C0D14"
+   ],
+   "counter_ids": [],
+   "n_support": 14,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 7,
+    "reddit": 7
+   },
+   "repeat_mix": {
+    "unknown": 12,
+    "completed_repeat": 1,
+    "explicit_non_repeat": 1
+   },
+   "evidence_detail": {
+    "n_support": 14,
+    "n_sources": 2,
+    "share_explicit": 1.0,
+    "share_verbatim": 0.5,
+    "counter_ratio": 0.0
+   },
+   "weighted_score": 12.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O14",
+   "theme": "emergent:diagnosis_distrust",
+   "hypothesis": "Customers doubt repair diagnoses and quotes, check with brand or local technicians, and take the next repair elsewhere.",
+   "journey_stage": "service_delivery",
+   "retention_mechanism": "Confidence in the diagnosis keeps the follow-up repair on UC.",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": null,
+    "feasibility": null,
+    "evidence_strength": 1
+   },
+   "emergent": true,
+   "supporting_ids": [
+    "E03CAC38F",
+    "E87511C74"
+   ],
+   "counter_ids": [],
+   "n_support": 2,
+   "n_eligible": 143,
+   "source_diversity": {
+    "reddit": 1,
+    "complaint_forum": 1
+   },
+   "repeat_mix": {
+    "unknown": 1,
+    "explicit_non_repeat": 1
+   },
+   "evidence_detail": {
+    "n_support": 2,
+    "n_sources": 2,
+    "share_explicit": 1.0,
+    "share_verbatim": 1.0,
+    "counter_ratio": 0.0
+   },
+   "weighted_score": 6.0,
+   "dimensions_scored": [
+    "evidence_strength"
+   ],
+   "complete": false
+  },
+  {
+   "id": "O12",
+   "theme": "price_perception",
+   "hypothesis": "Perceived high prices or add-on charges deter rebooking.",
+   "journey_stage": "booking",
+   "retention_mechanism": "n/a",
+   "ratings": {
+    "retention_relevance": null,
+    "customer_value": null,
+    "customer_control": 1,
+    "feasibility": null,
+    "evidence_strength": 4
+   },
+   "rejected": "Pricing, discounts and coupons are excluded by the case constraints. Shown for transparency only; customer-side price clarity could be explored separately.",
+   "supporting_ids": [
+    "ED53913E3",
+    "EA1437D4A",
+    "E4CF29C7C",
+    "E91CF4695",
+    "E72BBC589",
+    "E41A2F26D",
+    "EF97B1A94",
+    "E03DCD827",
+    "EBC8178AE",
+    "E7D0A086C",
+    "E749D5CC1",
+    "E819A6336",
+    "E9D2B7982",
+    "E3BF75463",
+    "E5FFF7E63",
+    "E5DABB50A",
+    "EB6697ECF",
+    "E584D9D5F",
+    "ED841C15E",
+    "E75BB1CAF",
+    "EC85985C8",
+    "E9A95FE0C",
+    "E50E49653",
+    "ED67213FB",
+    "E00ACD359",
+    "E88FBFBDE",
+    "EED58926B"
+   ],
+   "counter_ids": [],
+   "n_support": 27,
+   "n_eligible": 143,
+   "source_diversity": {
+    "trustpilot": 20,
+    "complaint_forum": 3,
+    "uc_company_hosted": 1,
+    "app_store": 1,
+    "mouthshut": 2
+   },
+   "repeat_mix": {
+    "intent_not_to_return": 1,
+    "unknown": 25,
+    "explicit_non_repeat": 1
+   },
+   "evidence_detail": {
+    "n_support": 27,
+    "n_sources": 5,
+    "share_explicit": 0.89,
+    "share_verbatim": 0.15,
+    "counter_ratio": 0.0
+   },
+   "weighted_score": null,
+   "dimensions_scored": [
+    "customer_control",
+    "evidence_strength"
+   ],
+   "complete": false
+  }
+ ]
+}

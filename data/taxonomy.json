@@ -1,0 +1,172 @@
+{
+ "taxonomy_version": "v1.1",
+ "created": "2026-12-09",
+ "note": "Initial hypotheses are listed as themes so they can be supported OR contradicted. Emergent themes are added in later versions; nothing here is a finding.",
+ "themes": [
+  {
+   "id": "unrecognised_need",
+   "label": "Unrecognised next need",
+   "hypothesis": true,
+   "desc": "Customer did not realise a service was due or possible until a problem appeared."
+  },
+  {
+   "id": "interval_uncertainty",
+   "label": "Unsure when to service again",
+   "hypothesis": true,
+   "desc": "Uncertainty about how often a service (AC, RO, pest, cleaning) should be repeated."
+  },
+  {
+   "id": "no_continuity",
+   "label": "No post-service continuity",
+   "hypothesis": true,
+   "desc": "Nothing connects one booking to the next: no follow-up, history, care advice or way to get the same professional."
+  },
+  {
+   "id": "same_professional",
+   "label": "Wants the same professional",
+   "hypothesis": false,
+   "desc": "Customer wants (or got / could not get) the same professional again."
+  },
+  {
+   "id": "local_preference",
+   "label": "Prefers local / off-app provider",
+   "hypothesis": true,
+   "desc": "Uses a local shop, neighbour referral, society group, WhatsApp contact or takes the pro off-app."
+  },
+  {
+   "id": "reactive_usage",
+   "label": "Only books when something breaks",
+   "hypothesis": true,
+   "desc": "Service usage is triggered by breakdowns rather than planned maintenance."
+  },
+  {
+   "id": "choice_difficulty",
+   "label": "Hard to choose the right service",
+   "hypothesis": true,
+   "desc": "Confusion about which package, service or add-on fits their need."
+  },
+  {
+   "id": "maintenance_visibility",
+   "label": "No view of home maintenance",
+   "hypothesis": true,
+   "desc": "No overview of what in the home needs care and when."
+  },
+  {
+   "id": "trust_inconsistency",
+   "label": "Trust / inconsistent quality",
+   "hypothesis": true,
+   "desc": "Quality varies between visits or professionals, damaging confidence to rebook."
+  },
+  {
+   "id": "convenience_value",
+   "label": "Convenience and reliability praised",
+   "hypothesis": true,
+   "desc": "Positive: easy booking, punctual, professional, hygienic. Reasons to come back."
+  },
+  {
+   "id": "price_perception",
+   "label": "Price / extra charges perception",
+   "hypothesis": false,
+   "desc": "Mentions of cost, add-on charges, spare-part rates. Observed only: pricing levers are out of scope."
+  },
+  {
+   "id": "support_resolution",
+   "label": "Support and complaint resolution",
+   "hypothesis": false,
+   "desc": "Experience with customer support, refunds, warranty, redo handling."
+  },
+  {
+   "id": "availability_cancellation",
+   "label": "Slots, delays and cancellations",
+   "hypothesis": false,
+   "desc": "No slots, late or no-show professionals, cancellations."
+  },
+  {
+   "id": "app_experience",
+   "label": "App and booking flow issues",
+   "hypothesis": false,
+   "desc": "App bugs, payment problems, confusing flows, account issues."
+  },
+  {
+   "id": "safety_privacy",
+   "label": "Safety, privacy and conduct",
+   "hypothesis": false,
+   "desc": "Concerns about strangers in the home, conduct, data or spam calls."
+  },
+  {
+   "id": "other_emergent",
+   "label": "Other / emergent",
+   "hypothesis": false,
+   "desc": "Does not fit any theme above. Reviewed for new themes."
+  }
+ ],
+ "repeat_status": [
+  "completed_repeat",
+  "explicit_non_repeat",
+  "intent_to_return",
+  "intent_not_to_return",
+  "unknown"
+ ],
+ "journey_stage": [
+  "service_completion",
+  "post_service",
+  "need_recognition",
+  "consideration",
+  "booking",
+  "service_delivery",
+  "support",
+  "unknown"
+ ],
+ "sentiment": [
+  "positive",
+  "neutral",
+  "mixed",
+  "negative",
+  "unknown"
+ ],
+ "need_trigger": [
+  "breakdown_or_problem",
+  "seasonal",
+  "periodic_maintenance",
+  "life_event_or_move",
+  "guests_or_festival",
+  "reminder_or_prompt",
+  "self_care_routine",
+  "unknown"
+ ],
+ "alternatives": [
+  "local_provider",
+  "neighbour_or_society_referral",
+  "family_or_friends",
+  "whatsapp_or_society_group",
+  "competitor_app",
+  "diy",
+  "same_pro_off_app",
+  "brand_service_centre"
+ ],
+ "categories": [
+  "ac_appliance_repair",
+  "cleaning",
+  "salon_beauty_spa",
+  "electrician_plumber_carpenter",
+  "pest_control",
+  "painting_waterproofing",
+  "water_purifier",
+  "instahelp",
+  "native_products",
+  "other",
+  "unknown"
+ ],
+ "evidence_type": [
+  "explicit",
+  "inferred",
+  "unknown"
+ ],
+ "core_category_exclusions": [
+  "instahelp",
+  "native_products"
+ ],
+ "changelog": [
+  "v1.1 (2026-12-09): merged salon_women and salon_spa_men into salon_beauty_spa, because most reviews do not say whose service it was; added contradicts_themes for counter-evidence."
+ ]
+}

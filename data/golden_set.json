@@ -1,0 +1,195 @@
+{
+ "built_at": "2026-12-09T19:24:59+00:00",
+ "seed": 20261209,
+ "taxonomy_version": "v1.1",
+ "fields_compared": [
+  "repeat_status",
+  "primary_theme",
+  "secondary_themes",
+  "sentiment",
+  "alternatives"
+ ],
+ "protocol": "Label every item yourself before revealing AI labels. Labels freeze on submit. The golden set is drawn from the same run that was labelled, so it measures this run, not unseen data.",
+ "items": [
+  {
+   "item_id": "G01",
+   "evidence_id": "E7F0BBC08",
+   "platform": "trustpilot",
+   "source_url": "https://www.trustpilot.com/review/www.urbancompany.com",
+   "text": "Second time in a row a professional did a surface clean rather than the deep clean (about Rs 800) that was paid for; support repeats 'next time'; customer plans to switch.",
+   "text_kind": "paraphrase",
+   "selection_reason": "explicit repeat or non-repeat"
+  },
+  {
+   "item_id": "G02",
+   "evidence_id": "E1884732E",
+   "platform": "trustpilot",
+   "source_url": "https://ca.trustpilot.com/review/www.urbancompany.com?page=3",
+   "text": "Three of four assigned cleaners cancelled, one on arrival citing a dog allergy; regular user who says service is good when someone turns up.",
+   "text_kind": "paraphrase",
+   "selection_reason": "explicit repeat or non-repeat"
+  },
+  {
+   "item_id": "G03",
+   "evidence_id": "EF6F84950",
+   "platform": "complaint_forum",
+   "source_url": "https://www.consumercomplaints.in/urban-company-warranty-amc-filter-price-increased-its-scam-c3545667",
+   "text": "Customer upset that annual maintenance contract price rose from Rs 4,500 paid two years ago; says agent was dismissive.",
+   "text_kind": "paraphrase",
+   "selection_reason": "explicit repeat or non-repeat"
+  },
+  {
+   "item_id": "G04",
+   "evidence_id": "ED53913E3",
+   "platform": "trustpilot",
+   "source_url": "https://www.trustpilot.com/review/www.urbancompany.com",
+   "text": "Customer says a cancellation penalty of Rs 759 was charged but only Rs 70 refunded; calls it unfair and plans to pursue it.",
+   "text_kind": "paraphrase",
+   "selection_reason": "explicit repeat or non-repeat"
+  },
+  {
+   "item_id": "G05",
+   "evidence_id": "E5DABB50A",
+   "platform": "trustpilot",
+   "source_url": "https://ca.trustpilot.com/review/www.urbancompany.com?page=3",
+   "text": "Quoted Rs 11K for a condenser and a motherboard; local technicians fixed with a Rs 300 capacitor and a fuse; now uses UC only for bathroom cleaning.",
+   "text_kind": "paraphrase",
+   "selection_reason": "explicit repeat or non-repeat"
+  },
+  {
+   "item_id": "G06",
+   "evidence_id": "E50E49653",
+   "platform": "app_store",
+   "source_url": "https://www.indusappstore.com/ratings-and-reviews/com.urbanclap.urbanclap/",
+   "text": "Customer says service cost is high, the repair staff add extra items to raise the bill, and they hand out a personal number to book the next visit outside the app.",
+   "text_kind": "paraphrase",
+   "selection_reason": "alternative provider mentioned"
+  },
+  {
+   "item_id": "G07",
+   "evidence_id": "E8DDD2FBD",
+   "platform": "reddit",
+   "source_url": "https://www.reddit.com/r/chennaicity/comments/1lxv1ky/urban_company_bathroom_intense_cleaning/",
+   "text": "I had the similar experience with urban company, switched to nobroker cleaning after a bad experience and the difference was the products they use.",
+   "text_kind": "verbatim",
+   "selection_reason": "alternative provider mentioned"
+  },
+  {
+   "item_id": "G08",
+   "evidence_id": "E1A096D22",
+   "platform": "trustpilot",
+   "source_url": "https://ca.trustpilot.com/review/www.urbancompany.com",
+   "text": "Paid-for 'Gold' professional failed to turn up twice in a week with no notice while the app kept showing her as late; customer says they would have used Snabbit had they known.",
+   "text_kind": "paraphrase",
+   "selection_reason": "alternative provider mentioned"
+  },
+  {
+   "item_id": "G09",
+   "evidence_id": "EE4C34DF7",
+   "platform": "uc_company_hosted",
+   "source_url": "https://www.urbancompany.com/bangalore-professional-home-cleaning-richards-town",
+   "text": "Customer says the service was very quick yet covered every corner.",
+   "text_kind": "paraphrase",
+   "selection_reason": "positive or mixed"
+  },
+  {
+   "item_id": "G10",
+   "evidence_id": "E7EF50631",
+   "platform": "uc_company_hosted",
+   "source_url": "https://www.urbancompany.com/bangalore-professional-home-cleaning-new-tippasandra",
+   "text": "Good behaviour and work by the team.",
+   "text_kind": "paraphrase",
+   "selection_reason": "positive or mixed"
+  },
+  {
+   "item_id": "G11",
+   "evidence_id": "ECA181600",
+   "platform": "social",
+   "source_url": "https://www.instagram.com/urbancompany/",
+   "text": "Tried Urban Company's Insta Help and here's my honest take. You can book for 1 hr / 1.5 hrs / 2 hrs — I chose 2 hrs (₹180).",
+   "text_kind": "verbatim",
+   "selection_reason": "positive or mixed"
+  },
+  {
+   "item_id": "G12",
+   "evidence_id": "EA1637A81",
+   "platform": "social",
+   "source_url": "https://www.facebook.com/UrbanCompany/reviews",
+   "text": "AC and Appliance Service Complaints in Bangalore. Multiple Bangalore customers say Urban Company's AC and washing machine repairs failed to resolve issues.",
+   "text_kind": "verbatim",
+   "selection_reason": "flagged for review / low confidence"
+  },
+  {
+   "item_id": "G13",
+   "evidence_id": "E228613DA",
+   "platform": "trustpilot",
+   "source_url": "https://ca.trustpilot.com/review/www.urbancompany.com?page=4",
+   "text": "Paid one month for three free bookings; both bookings were cancelled about 10 minutes before the slot.",
+   "text_kind": "paraphrase",
+   "selection_reason": "flagged for review / low confidence"
+  },
+  {
+   "item_id": "G14",
+   "evidence_id": "E9D95CB6E",
+   "platform": "justdial",
+   "source_url": "https://www.justdial.com/Bangalore/Urban-Company-Koramangala-6th-Block/080PXX80-XX80-150714154256-L2U3_BZDET/reviews",
+   "text": "I got tile grouting for my bathroom, was waiting for the seepage to dry , but it got worse and now they have stop responding",
+   "text_kind": "verbatim",
+   "selection_reason": "multi-label (2+ secondary themes)"
+  },
+  {
+   "item_id": "G15",
+   "evidence_id": "E9D2B7982",
+   "platform": "trustpilot",
+   "source_url": "https://ca.trustpilot.com/review/www.urbancompany.com?page=2",
+   "text": "Professional called twice within seconds, cancelled saying customer unreachable; help chat closed without understanding; Rs 200 deducted.",
+   "text_kind": "paraphrase",
+   "selection_reason": "multi-label (2+ secondary themes)"
+  },
+  {
+   "item_id": "G16",
+   "evidence_id": "E88FBFBDE",
+   "platform": "complaint_forum",
+   "source_url": "https://www.consumercomplaints.in/urban-company-bathroom-cleaning-c2790647",
+   "text": "I booked a service for bathroom cleaning at 9 am today (8/2/2026). I had to cancel this because the service professional did not arrive till 9.45 am and was not reachable... I was charged a cancellation fee of Rs. 200.",
+   "text_kind": "verbatim",
+   "selection_reason": "verbatim customer text"
+  },
+  {
+   "item_id": "G17",
+   "evidence_id": "EB7F77A37",
+   "platform": "complaint_forum",
+   "source_url": "https://www.consumercomplaints.in/urban-company-complete-house-deep-cleaning-c3541752",
+   "text": "On May 14th 2026, I has made Booking Payment of 1768/- to book Slot on May 19th 2026... Even after making the payment, unable to see in my Bookings.",
+   "text_kind": "verbatim",
+   "selection_reason": "verbatim customer text"
+  },
+  {
+   "item_id": "G18",
+   "evidence_id": "EEEEE8583",
+   "platform": "complaint_forum",
+   "source_url": "https://voxya.com/consumer-complaints/laptop-damaged/220084",
+   "text": "Urban company – My order was cancelled my the company and I didn t get the complete refund",
+   "text_kind": "verbatim",
+   "selection_reason": "verbatim customer text"
+  },
+  {
+   "item_id": "G19",
+   "evidence_id": "EE7F900F6",
+   "platform": "mouthshut",
+   "source_url": "https://www.mouthshut.com/product-reviews/urban-company-reviews-926055417-page-2",
+   "text": "I booked UC for bathroom cleaning, the person they sent was very rude and talked like anything.",
+   "text_kind": "verbatim",
+   "selection_reason": "any other platform not yet covered"
+  },
+  {
+   "item_id": "G20",
+   "evidence_id": "ED67213FB",
+   "platform": "mouthshut",
+   "source_url": "https://www.mouthshut.com/product-reviews/urban-company-reviews-926055417-page-11",
+   "text": "Urban company services are a ripoff. No value for money. We asked for a full home cleaning. The job was average for the price charged to just do a dusting job",
+   "text_kind": "verbatim",
+   "selection_reason": "any other platform not yet covered"
+  }
+ ]
+}

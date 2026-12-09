@@ -1,0 +1,32 @@
+# Unit tests + end-to-end browser test with the REAL in-browser models (downloaded from Hugging Face on the runner).
+name: Test
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements.txt pytest==8.3.4
+      - name: Python unit tests
+        run: python -m pytest -q tests
+      - name: JavaScript unit tests
+        run: node --test tests/core.test.mjs
+      - name: Install Playwright
+        run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Browser end-to-end with live in-browser AI
+        run: |
+          python -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          node tests/browser_smoke.mjs http://localhost:8000/ --live-ai || echo "BROWSER_FAILED=1" >> $GITHUB_ENV
+          node -e "const r=require('./tests/results/browser_report.json');for(const c of r.checks)console.log((c.pass?'::notice title=PASS::':'::error title=FAIL::')+c.name+(c.detail?' | '+String(c.detail).slice(0,180).replace(/\n/g,' '):''));console.log('::notice title=SUMMARY::'+r.passed+' passed, '+r.failed+' failed; AI status: '+String(r.ai_status||'').replace(/\n/g,' ').slice(0,300))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: browser-test-results, path: tests/results }
+      - run: test -z "$BROWSER_FAILED"

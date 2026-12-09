@@ -1,0 +1,44 @@
+[
+ {
+  "run_id": "R20261209191211",
+  "started_at": "2026-12-09T19:12:11+00:00",
+  "backend": "import",
+  "prompt_version": "classify-v1.0",
+  "n_attempted": 172,
+  "n_ok": 172,
+  "n_failed": 0,
+  "n_schema_problems": 5,
+  "n_quote_unverified": 0,
+  "failures": [],
+  "finished_at": "2026-12-09T19:12:11+00:00",
+  "model_version": "claude-opus-5-5 (Claude Code session, batch run 1)"
+ },
+ {
+  "run_id": "R20261209191359",
+  "started_at": "2026-12-09T19:13:59+00:00",
+  "backend": "import",
+  "prompt_version": "classify-v1.0",
+  "n_attempted": 172,
+  "n_ok": 172,
+  "n_failed": 0,
+  "n_schema_problems": 5,
+  "n_quote_unverified": 0,
+  "failures": [],
+  "finished_at": "2026-12-09T19:13:59+00:00",
+  "model_version": "claude-opus-5-5 (Claude Code session, batch run 1)"
+ },
+ {
+  "run_id": "R20261209192458",
+  "started_at": "2026-12-09T19:24:58+00:00",
+  "backend": "import",
+  "prompt_version": "classify-v1.0",
+  "n_attempted": 172,
+  "n_ok": 172,
+  "n_failed": 0,
+  "n_schema_problems": 5,
+  "n_quote_unverified": 0,
+  "failures": [],
+  "finished_at": "2026-12-09T19:24:58+00:00",
+  "model_version": "claude-opus-5-5 (Claude Code session, batch run 1)"
+ }
+]
