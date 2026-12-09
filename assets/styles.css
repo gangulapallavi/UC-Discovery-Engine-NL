@@ -204,3 +204,9 @@ pre{white-space:pre-wrap;font-size:12.5px;background:var(--tint);padding:10px;bo
 .desk-input input:focus{outline:2px solid var(--accent-2);outline-offset:1px}
 @media (max-width:640px){.desk{padding:14px}.msg.user .bubble{max-width:92%}}
 .table-wrap{overflow-x:auto}.card.sim{border-style:dashed}
+/* small phones: keep every block inside the screen, whatever fonts the device has */
+.pipe button{min-width:0;overflow-wrap:anywhere}
+@media (max-width:520px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.wrap,.card,.grid>*{min-width:0}
+.msg.desk,.desk-thread{overflow-wrap:anywhere}
+@media (max-width:640px){table{display:block;overflow-x:auto}}

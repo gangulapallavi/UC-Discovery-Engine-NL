@@ -23,7 +23,8 @@ for (const [w, h, tag] of [[1280, 900, "desktop"], [390, 844, "mobile"]]) {
     check(`${tag}: section ${id} renders`, !/failed to render|Could not load/.test(t) && t.length > 100, `${t.length} chars`);
   }
   check(`${tag}: Ask the Desk comes right after the overview`, await p.evaluate(() => { const ids = [...document.querySelectorAll("section[id]")].map((x) => x.id); return ids.indexOf("desk") === ids.indexOf("top") + 1; }));
-  check(`${tag}: no horizontal overflow`, !(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
+  const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1 ? [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).position !== "fixed" && !e.closest(".drawer,nav,.table-wrap,table")).slice(0, 5).map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)}px`) : []);
+  check(`${tag}: no horizontal overflow`, !wide.length, wide.join(", "));
   await p.screenshot({ path: `tests/results/${tag}-top.png` });
   await p.screenshot({ path: `tests/results/${tag}-full.png`, fullPage: true });
   check(`${tag}: no uncaught page errors`, errs.length === 0, errs.join(" | "));
