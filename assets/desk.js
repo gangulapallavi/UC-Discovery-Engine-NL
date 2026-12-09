@@ -392,5 +392,6 @@ export async function llmRewrite(a, modelId) {
   const ev = (a.evidence || []).slice(0, 8);
   const r = await AI.answerLLM(`${a.question}\n\nUse these computed facts (do not change any number): ${facts}`, ev, { note: "facts above were computed by code" });
   const ck = AI.checkAnswer(r.text, ev, { facts });
-  return { html: `<div class="answer">${esc(r.text)}</div><p class="small">${ck.badCites.length ? `<span class="pill bad">invented IDs: ${esc(ck.badCites.join(", "))}</span>` : `<span class="pill good">citations real</span>`}${ck.badNums.length ? `<span class="pill warn">numbers not in the facts: ${esc(ck.badNums.join(", "))}</span>` : `<span class="pill good">numbers traced</span>`} · ${esc(r.model)}</p>`, model: r.model };
+  const shown = esc(r.text.replace(/\s*\**\[(E[0-9A-F]{8})(,\s*E[0-9A-F]{8})*\]\**/g, "").replace(/[ \t]{2,}/g, " ")).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return { html: `<div class="answer">${shown}</div><p class="small">${ck.badCites.length ? `<span class="pill bad">invented IDs: ${esc(ck.badCites.join(", "))}</span>` : `<span class="pill good">citations real</span>`}${ck.badNums.length ? `<span class="pill warn">numbers not in the facts: ${esc(ck.badNums.join(", "))}</span>` : `<span class="pill good">numbers traced</span>`} · ${esc(r.model)}</p>`, model: r.model };
 }
