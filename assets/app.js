@@ -111,7 +111,6 @@ SEC.top = () => {
     <p class="eyebrow">Urban Company · what stops the next booking</p>
     <h1>People stop booking when a visit doesn't go as promised, and no one helps put it right.</h1>
     <p class="lede">Of ${u.length} unhappy comments, ${share("support_resolution")}% say no one solved their problem, ${share("trust_inconsistency")}% say the work was poor or uneven, and ${share("availability_cancellation")}% say the worker cancelled or didn't come. ${local ? `In our survey, the next job went to a local person they knew (${local}) about as often as to Urban Company (${ucw}).` : ""}</p>
-    <p class="small muted">AI read ${s.n_labelled} online comments and a ${D.survey?.n_responses ?? 0}-person survey. Every quote is checked against the real post. Price also comes up (${share("price_perception")}%), but changing price is outside this case.</p>
     <div class="controls"><span class="small muted">Show</span>
       <div class="seg" role="group" aria-label="Which reviews"><button data-act="scope" data-v="core" aria-pressed="${S.scope === "core"}">Main services</button><button data-act="scope" data-v="all" aria-pressed="${S.scope === "all"}">All reviews</button></div>
       <span class="tiny faint">Main services leave out InstaHelp and Native products.</span></div>

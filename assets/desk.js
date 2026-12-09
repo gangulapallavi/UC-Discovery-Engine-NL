@@ -292,7 +292,6 @@ A.overview = () => {
       `<strong>Where the next job goes:</strong> in the survey, a local person they knew (${local}) about as often as Urban Company (${ucw}). ${svChip("WHO")}`,
       `<strong>Booking again:</strong> ${g.yes} of ${g.base} survey people whose 90 days are over booked again. ${svChip("RETURN")} ${mChip("NOTE-WINDOW")}`,
       `<strong>What works:</strong> polite, on-time, skilled workers and easy booking. ${pubChip("WEB-HAPPY", "All happy comments", HAPPY())}`,
-      `Price comes up too (${rp((ranked.find(([t]) => t === "price_perception") || [0, 0])[1], u.length)}% of unhappy comments), but changing price is outside this case.`,
     ],
     confidence: conf("Medium", "Many comments and several websites agree on the top reasons. The survey is small, and online comments lean negative."), evidence: u,
   };
