@@ -105,10 +105,13 @@ const SEC = {};
 SEC.top = () => {
   const s = D.stats, c = pool(), months = Object.keys(s.by_month).filter((m) => m !== "undated").sort();
   const g = goldenSummary();
+  const u = c.filter((r) => r.sentiment === "negative" || r.sentiment === "mixed"), share = (t) => Math.round(pct(u.filter((r) => themesOf(r).includes(t)).length, u.length));
+  const who = sq(/who actually did the work/i), local = who?.counts?.["A local person I already knew"] ?? 0, ucw = who?.counts?.["Urban Company"] ?? 0;
   return `<section class="hero" id="top"><div class="wrap">
-    <p class="eyebrow">Urban Company · Part 1: finding the problem</p>
-    <h1>Why do some customers book again, and others don't?</h1>
-    <p class="lede">This tool reads what customers wrote online about Urban Company, plus a small survey. AI sorts each comment by topic. Every quote is checked against the real post.</p>
+    <p class="eyebrow">Urban Company · what stops the next booking</p>
+    <h1>People stop booking when a visit doesn't go as promised, and no one helps put it right.</h1>
+    <p class="lede">Of ${u.length} unhappy comments, ${share("support_resolution")}% say no one solved their problem, ${share("trust_inconsistency")}% say the work was poor or uneven, and ${share("availability_cancellation")}% say the worker cancelled or didn't come. ${local ? `In our survey, the next job went to a local person they knew (${local}) about as often as to Urban Company (${ucw}).` : ""}</p>
+    <p class="small muted">AI read ${s.n_labelled} online comments and a ${D.survey?.n_responses ?? 0}-person survey. Every quote is checked against the real post. Price also comes up (${share("price_perception")}%), but changing price is outside this case.</p>
     <div class="controls"><span class="small muted">Show</span>
       <div class="seg" role="group" aria-label="Which reviews"><button data-act="scope" data-v="core" aria-pressed="${S.scope === "core"}">Main services</button><button data-act="scope" data-v="all" aria-pressed="${S.scope === "all"}">All reviews</button></div>
       <span class="tiny faint">Main services leave out InstaHelp and Native products.</span></div>
