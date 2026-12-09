@@ -127,6 +127,7 @@ SEC.desk = () => `<section class="block desk-block" id="desk"><div class="wrap">
     <div id="desk-thread" class="desk-thread" aria-live="polite">${DESK.answers.length ? DESK.answers.map((a, i) => Desk.renderAnswer(a, i, DESK.extra[i])).join("") : `<div class="desk-empty"><p class="muted small">Pick a question below, or type your own.</p></div>`}</div>
     <div class="row desk-suggest">${DESK_SUGGEST.map((d) => `<button class="small" data-act="desk-ask" data-q="${esc(d)}">${esc(d)}</button>`).join("")}</div>
     <form class="desk-input" data-form="desk"><label for="desk-q" class="sr">Your question</label><input id="desk-q" autocomplete="off" placeholder="Type a question, e.g. why do people call a local person?" maxlength="300"><button class="primary" type="submit">Ask</button></form>
+    <p class="small" style="margin:10px 0 0">Have your own comments to test? <a href="#lab">Add your own data</a>.</p>
     <div class="row tiny faint" style="margin-top:8px"><label><input type="checkbox" id="desk-llm" ${AI.hasWebGPU() ? "" : "disabled"}> Also let an AI write the answer in its own words ${AI.hasWebGPU() ? "(big download, about 1 GB, only once)" : "(works only on a computer with Chrome or Edge)"}</label></div>
   </div>
 </div></section>`;
@@ -620,31 +621,41 @@ SEC.foot = () => `<footer class="foot"><div class="wrap">
 </div></footer>`;
 
 // ======================================================= render + events
-// Views: one tab at a time, so people switch instead of scrolling.
+// Views: 5 main tabs, each with a few sub-tabs. One view at a time, so people switch instead of scrolling.
 const TABS = [
-  ["summary", "Summary", ["top", "dash"], "c1"], ["desk", "Ask the Desk", ["desk"], "c5"], ["findings", "Main points", ["findings"], "c2"],
-  ["questions", "Key questions", ["questions"], "c4"], ["journey", "Journey", ["journey"], "c2"], ["segments", "Groups", ["segments"], "c3"],
-  ["opportunities", "Ideas", ["opportunities"], "c4"], ["validation", "AI check", ["validation"], "c5"], ["method", "Method", ["method"], "c3"],
-  ["caveats", "Limits", ["caveats"], "c1"], ["lab", "Try it", ["lab"], "c3"],
+  ["home", "Home", "c1", [["home", "Home", ["top", "dash"]]]],
+  ["ask", "Ask the Desk", "c5", [["desk", "Ask a question", ["desk"]], ["lab", "Add your own data", ["lab"]]]],
+  ["found", "What we found", "c2", [["findings", "Main points", ["findings"]], ["questions", "Key questions", ["questions"]], ["journey", "Journey", ["journey"]], ["segments", "Groups", ["segments"]]]],
+  ["ideas", "Ideas", "c4", [["opportunities", "Ideas", ["opportunities"]]]],
+  ["how", "How we know", "c3", [["method", "Method", ["method"]], ["validation", "AI check", ["validation"]], ["caveats", "Limits", ["caveats"]]]],
 ];
-const ALIAS = { overview: "summary", top: "summary", dash: "summary", bias: "caveats", limits: "caveats" };
-const ORDER = [...TABS.flatMap((t) => t[2]), "foot"];
-const tabOf = (id) => TABS.find((t) => t[0] === id || t[2].includes(id))?.[0];
+const SUBS = TABS.flatMap(([main, , col, subs]) => subs.map(([id, label, secs]) => ({ main, id, label, secs, col })));
+const ORDER = [...SUBS.flatMap((x) => x.secs), "foot"];
+const ALIAS = { overview: "home", summary: "home", top: "home", dash: "home", bias: "caveats", limits: "caveats", ask: "desk", found: "findings", ideas: "opportunities", how: "method" };
+const subOf = (id) => SUBS.find((x) => x.id === id || x.secs.includes(id));
 function render(only) {
   const page = $("#page");
   if (!only) {
-    page.innerHTML = TABS.map(([id, , secs, col]) => `<div class="view ${col}" data-view="${id}" role="tabpanel" hidden>${secs.map((k) => `<div data-sec="${k}">${safe(k)}</div>`).join("")}</div>`).join("") + `<div data-sec="foot">${safe("foot")}</div>`;
-    $("#nav").innerHTML = TABS.map(([id, label, , col]) => `<li><a href="#${id}" class="${col}" data-tab="${id}" role="tab">${label}</a></li>`).join("");
+    page.innerHTML = TABS.map(([main, , col, subs]) => `<div class="view ${col}" data-view="${main}" role="tabpanel" hidden>
+      ${subs.length > 1 ? `<div class="subtabs wrap" role="tablist" aria-label="Sub-sections">${subs.map(([id, label]) => `<a href="#${id}" data-sub="${id}" role="tab">${label}</a>`).join("")}</div>` : ""}
+      ${subs.map(([id, , secs]) => `<div class="subview" data-subview="${id}" hidden>${secs.map((k) => `<div data-sec="${k}">${safe(k)}</div>`).join("")}</div>`).join("")}</div>`).join("") + `<div data-sec="foot">${safe("foot")}</div>`;
+    $("#nav").innerHTML = TABS.map(([main, label, col, subs]) => `<li><a href="#${subs[0][0]}" class="${col}" data-tab="${main}" role="tab">${label}</a></li>`).join("");
     showTab(); return;
   }
   for (const k of [].concat(only)) { const el = page.querySelector(`[data-sec="${k}"]`); if (el) el.innerHTML = safe(k); }
 }
 function showTab(scroll = false) {
-  const h0 = decodeURIComponent(location.hash.slice(1)) || "summary", h = ALIAS[h0] || h0, id = tabOf(h) || (document.getElementById(h) ? tabOf(document.getElementById(h).closest("[data-view]")?.dataset.view) : null) || "summary";
+  const h0 = decodeURIComponent(location.hash.slice(1)) || "home", h = ALIAS[h0] || h0;
+  let sub = subOf(h);
+  if (!sub) { const el = document.getElementById(h); sub = el ? subOf(el.closest("[data-subview]")?.dataset.subview) : null; }
+  sub = sub || SUBS[0];
   if (["bias", "limits"].includes(h0) && S.cav !== h0) { S.cav = h0; render("caveats"); }
-  document.querySelectorAll("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== id));
-  document.querySelectorAll("#nav a").forEach((a) => { const on = a.dataset.tab === id; a.classList.toggle("active", on); a.setAttribute("aria-selected", on); if (on) a.scrollIntoView({ block: "nearest", inline: "nearest" }); });
-  if (scroll) { const target = document.getElementById(h); if (target && !TABS.some((t) => t[0] === h) && !TABS.find((t) => t[0] === id)[2].includes(h)) target.scrollIntoView(); else window.scrollTo(0, 0); }
+  document.querySelectorAll("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== sub.main));
+  document.querySelectorAll("[data-subview]").forEach((v) => (v.hidden = v.dataset.subview !== sub.id));
+  document.querySelectorAll("[data-sub]").forEach((a) => { const on = a.dataset.sub === sub.id; a.classList.toggle("active", on); a.setAttribute("aria-selected", on); });
+  document.querySelectorAll("#nav a").forEach((a) => { const on = a.dataset.tab === sub.main; a.classList.toggle("active", on); a.setAttribute("aria-selected", on); a.setAttribute("href", "#" + (on ? sub.id : TABS.find((t) => t[0] === a.dataset.tab)[3][0][0])); });
+  const target = document.getElementById(h), deep = target && !SUBS.some((x) => x.id === h) && !sub.secs.includes(h) && !TABS.some((t) => t[0] === h);
+  setTimeout(() => (deep ? target.scrollIntoView() : window.scrollTo(0, 0)), 0);
 }
 window.addEventListener("hashchange", () => showTab(true));
 function safe(k) { try { return SEC[k](); } catch (e) { console.error(e); return `<div class="wrap"><p class="pill bad">The ${k} section failed to render: ${esc(e.message)}</p></div>`; } }

@@ -22,7 +22,7 @@ for (const [w, h, tag] of [[1280, 900, "desktop"], [390, 844, "mobile"]]) {
     const t = await p.locator("#" + id).innerText().catch(() => "");
     check(`${tag}: section ${id} renders`, !/failed to render|Could not load/.test(t) && t.length > 100, `${t.length} chars`);
   }
-  check(`${tag}: Ask the Desk is the tab right after Summary`, (await p.$$eval("#nav a", (as) => as.map((a) => a.textContent))).slice(0, 2).join("|") === "Summary|Ask the Desk");
+  check(`${tag}: Ask the Desk is the tab right after Home`, (await p.$$eval("#nav a", (as) => as.map((a) => a.textContent))).slice(0, 2).join("|") === "Home|Ask the Desk");
   const tabs = await p.$$eval("#nav a", (as) => as.map((a) => a.dataset.tab));
   const bad = [];
   for (const t of tabs) {
@@ -33,6 +33,10 @@ for (const [w, h, tag] of [[1280, 900, "desktop"], [390, 844, "mobile"]]) {
     if (w.length) bad.push(`${t} overflows: ${w.join(",")}`);
     await p.screenshot({ path: `tests/results/${tag}-tab-${t}.png` });
   }
+  check(`${tag}: 5 main tabs`, tabs.length === 5, tabs.join(","));
+  const subs = await p.$$eval("[data-sub]", (as) => as.map((a) => a.dataset.sub)); const badSub = [];
+  for (const id of subs) { await p.goto(base + "#" + id); await p.waitForTimeout(60); const shown = await p.$$eval("[data-subview]", (vs) => vs.filter((v) => !v.hidden && !v.closest("[data-view]").hidden).map((v) => v.dataset.subview)); if (shown.join() !== id) badSub.push(`${id}: ${shown}`); }
+  check(`${tag}: each sub-tab shows only its own part`, subs.length >= 8 && !badSub.length, badSub.join(" | "));
   check(`${tag}: each tab shows exactly its own view, with no sideways scroll`, !bad.length, bad.join(" | "));
   await p.screenshot({ path: `tests/results/${tag}-top.png` });
   check(`${tag}: no uncaught page errors`, errs.length === 0, errs.join(" | "));
