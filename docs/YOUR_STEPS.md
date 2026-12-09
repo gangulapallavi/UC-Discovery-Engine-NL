@@ -17,7 +17,7 @@
 
 ## Step 3: Blind golden-set labelling (about 40 minutes)
 Do this on a laptop, after the site is live.
-1. Open the site and click **AI evidence log** in the top menu, then open **Label the 20 golden-set items yourself**.
+1. Open the site and click **AI check** in the top menu, then open **Label the 20 golden-set items yourself**.
 2. For each of the 20 items, choose *repeat status*, *primary theme* and *sentiment*, and tick any *secondary themes* and *alternatives* that apply. Use your own judgement. **Before you finish, don't open evidence drawers or Ask the Desk sources**, because they show the AI's labels.
 3. When all 20 are done, click **Freeze my labels and reveal the engine's**. Labels cannot be changed after this.
 4. Click **Download frozen labels (JSON)** and **Download comparison (CSV)**, then send both files in the project chat.
@@ -35,8 +35,9 @@ Labelling guide:
 
 ## Step 4: Testing checklist (about 15 minutes)
 Open the site in an **incognito window**. Tick each item and note anything odd.
-- [ ] Desktop: the coloured tabs at the top switch views (Overview, Ask the Desk, Key findings, How it works, 8 answers, Journey, Who's different, Opportunities, Bias, AI evidence log, Limits, Try it). Only one view shows at a time.
-- [ ] Overview: the dashboard tiles and panels show real counts. Each panel's link opens its tab, and a question chip opens Ask the Desk with an answer.
+- [ ] Desktop: the coloured tabs at the top switch views (Summary, Ask the Desk, Main points, Key questions, Journey, Groups, Ideas, AI check, Method, Limits, Try it). Only one view shows at a time.
+- [ ] Summary: the tiles show real counts. "Pick what you want to see" switches the chart, one at a time.
+- [ ] Old summary note: the dashboard tiles and panels show real counts. Each panel's link opens its tab, and a question chip opens Ask the Desk with an answer.
 - [ ] Phone: everything is readable, nothing spills off the side, and the tab row scrolls sideways.
 - [ ] Ask the Desk: click each suggestion. Every answer has a bold headline, purple source tags, a "Confidence" line and "See the full analysis".
 - [ ] Ask the Desk: click a tag such as **S-WHY**. A side panel opens with the survey question and counts. **View sources** lists the public posts behind the answer. **Copy answer** copies plain text.

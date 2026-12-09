@@ -9,7 +9,7 @@ fs.mkdirSync("tests/results", { recursive: true });
 const report = { base, live_ai: live, started: new Date().toISOString(), checks: [] };
 const check = (name, pass, detail = "") => { report.checks.push({ name, pass, detail }); console.log(pass ? "PASS" : "FAIL", name, detail); };
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ["--no-sandbox"] } : {});
-const SECTIONS = ["dash", "desk", "findings", "method", "questions", "journey", "segments", "opportunities", "bias", "validation", "limits", "lab"];
+const SECTIONS = ["dash", "desk", "findings", "method", "questions", "journey", "segments", "opportunities", "caveats", "validation", "lab"];
 const ev = JSON.parse(fs.readFileSync("data/evidence.json"));
 const items = Array.isArray(ev) ? ev : ev.items;
 
@@ -22,7 +22,7 @@ for (const [w, h, tag] of [[1280, 900, "desktop"], [390, 844, "mobile"]]) {
     const t = await p.locator("#" + id).innerText().catch(() => "");
     check(`${tag}: section ${id} renders`, !/failed to render|Could not load/.test(t) && t.length > 100, `${t.length} chars`);
   }
-  check(`${tag}: Ask the Desk is the tab right after Overview`, (await p.$$eval("#nav a", (as) => as.map((a) => a.textContent))).slice(0, 2).join("|") === "Overview|Ask the Desk");
+  check(`${tag}: Ask the Desk is the tab right after Summary`, (await p.$$eval("#nav a", (as) => as.map((a) => a.textContent))).slice(0, 2).join("|") === "Summary|Ask the Desk");
   const tabs = await p.$$eval("#nav a", (as) => as.map((a) => a.dataset.tab));
   const bad = [];
   for (const t of tabs) {
@@ -48,13 +48,12 @@ check("desk: suggestion chips shown", sugg.length >= 6, `${sugg.length}`);
 for (const q of sugg) await p.click(`[data-act=desk-ask][data-q="${q.replace(/"/g, '\\"')}"]`);
 const cards = await p.$$eval(".msg.desk", (as) => as.map((a) => a.innerText));
 check("desk: every suggestion gets an answer", cards.length === sugg.length, `${cards.length}`);
-check("desk: every answer states its confidence", cards.every((t) => /Confidence: (Low|Medium|High)/.test(t)));
-check("desk: every pre-built answer cites a source tag", cards.every((t) => /\b[SPM]-[A-Z0-9]+/.test(t)));
+check("desk: every answer states its confidence", cards.every((t) => /How sure: (Low|Medium|High)/.test(t)));
+check("desk: every pre-built answer cites a source tag", cards.every((t) => /\b(SURVEY|WEB|NOTE)-[A-Z0-9]+/.test(t)));
 await p.fill("#desk-q", "How many reviews mention late arrival?"); await p.press("#desk-q", "Enter");
-check("desk: typed question routes to the matching theme", (await p.locator(".msg.desk").last().innerText()).includes("Slots, delays and cancellations"));
+check("desk: typed question routes to the matching theme", (await p.locator(".msg.desk").last().innerText()).includes("Late, cancelled or no free slot"));
 await p.fill("#desk-q", "What did the interviews say?"); await p.press("#desk-q", "Enter");
 check("desk: says no interviews yet instead of inventing them", (await p.locator(".msg.desk").last().innerText()).includes("No interviews have been added yet"));
-check("interviews: listed as a source, empty until real interviews are imported", (await p.locator("#method").innerText()).includes("Interviews: none added yet"));
 await p.fill("#desk-q", "asdf qwerty zxcv"); await p.press("#desk-q", "Enter");
 check("desk: says so when the data doesn't cover a question", (await p.locator(".msg.desk").last().innerText()).includes("doesn't cover"));
 await p.fill("#desk-q", '<img src=x onerror="window.__xss=1"> why do people not come back?'); await p.press("#desk-q", "Enter");
@@ -68,16 +67,19 @@ check("desk: View sources lists the evidence", (await p.locator("#drawer-title")
 await p.keyboard.press("Escape");
 await p.screenshot({ path: "tests/results/desk.png" });
 await p.goto(base + "#overview"); await p.waitForSelector("#dash", { state: "visible" });
-check("dashboard: survey return panel uses the real survey count", (await p.locator("#dash").innerText()).includes(`n=${JSON.parse(fs.readFileSync("data/survey.json")).questions.find((q) => /within the following 90/i.test(q.question)).n_answered}`));
-await p.locator("[data-act=desk-go]").first().click(); await p.waitForTimeout(200);
-check("dashboard: a question chip opens Ask the Desk with an answer", (await p.$$eval("[data-view]", (vs) => vs.find((v) => !v.hidden)?.dataset.view)) === "desk" && (await p.locator(".msg.desk").count()) > sugg.length);
+check("dashboard: survey return panel uses the real survey count", (await p.locator("#dash").innerText()).includes(`survey of ${JSON.parse(fs.readFileSync("data/survey.json")).questions.find((q) => /within the following 90/i.test(q.question)).n_answered} people`));
+const views = await p.$$eval("[data-act=dview]", (bs) => bs.map((b) => b.dataset.v)); const heads = [];
+for (const v of views) { await p.click(`[data-act=dview][data-v="${v}"]`); heads.push(await p.locator(".panel.big h3").innerText()); }
+check("summary: each picker button shows its own chart, one at a time", new Set(heads).size === views.length && (await p.locator(".panel.big").count()) === 1, heads.join(" | "));
 
 // AI evidence log: real volume tiles, golden panels stay empty until a human labels
 const vt = await p.locator("#validation").innerText();
 const cs = JSON.parse(fs.readFileSync("data/cleaning_stats.json"));
 check("evidence log: volume tiles use the real counts", vt.includes(String(Object.values(cs.per_source).reduce((t, x) => t + x.raw_count, 0))) && vt.includes(String(items.length)));
 check("evidence log: no accuracy shown before human labels", (await p.locator(".gdot.empty").count()) === JSON.parse(fs.readFileSync("data/golden_set.json")).items.length && (await p.locator(".cm-c.empty").count()) === 9);
-check("evidence log: corrections list present", (await p.locator("ol.corr li").count()) >= 5);
+await p.goto(base + "#validation"); await p.click('[data-act="vview"][data-v="fixes"]');
+check("evidence log: list of fixes present", (await p.locator("ol.corr li").count()) >= 5);
+check("interviews: listed as a source, empty until real interviews are imported", (await (async () => { await p.goto(base + "#method"); await p.click('[data-act="mview"][data-v="data"]'); return p.locator("#method").innerText(); })()).includes("Interviews: none added yet"));
 
 // 3. Counts and keyboard
 const heroT = await p.locator("#dash").innerText();
@@ -92,9 +94,9 @@ await p.click('[data-act="lab-run"]');
 const labText = () => p.locator("#lab-out").innerText();
 const goStep = async (n) => { await p.evaluate((n) => { const out = document.querySelector("#lab-out"); for (let i = 0; i < 8; i++) out.querySelector('[data-act="lab-back"]:not([disabled])')?.click(); for (let i = 0; i < n; i++) out.querySelector('[data-act="lab-next"]:not([disabled])')?.click(); }, n); await p.waitForTimeout(100); return labText(); };
 if (live) {
-  await p.waitForFunction(() => /items tagged by|failed to load/.test(document.querySelector("#lab-out")?.innerText || ""), null, { timeout: 600000 });
+  await p.waitForFunction(() => /comments labelled by|did not load/.test(document.querySelector("#lab-out")?.innerText || ""), null, { timeout: 600000 });
   const out = await goStep(2);
-  check("live AI: zero-shot model tagged an unseen review", /1 of 1 items tagged by/.test(out), out.slice(0, 300));
+  check("live AI: zero-shot model tagged an unseen review", /1 of 1 comments labelled by/.test(out), out.slice(0, 300));
   check("security: injected HTML not executed", !(await p.evaluate(() => window.__xss2)));
   report.ai_status = await p.locator("#ai-status").innerText().catch(() => "");
   await p.$eval("#lab", (e) => e.scrollIntoView()); await p.screenshot({ path: "tests/results/live-ai.png" });

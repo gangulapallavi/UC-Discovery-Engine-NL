@@ -301,3 +301,18 @@ ol.corr details p{padding:0 20px 16px;margin:0}
 .panel .bars{gap:8px}
 .panel .bar{grid-template-columns:1fr auto;grid-template-areas:"l v" "t t";row-gap:4px;font-size:13.5px;padding:2px 0}
 .panel .bar>span:nth-child(1){grid-area:l}.panel .bar .track{grid-area:t;height:8px}.panel .bar .val{grid-area:v;font-size:12.5px;color:var(--ink-2)}
+.panel.big{padding:22px 24px;min-height:260px}
+.panel.big h3{font-size:20px;margin-bottom:6px}
+.takeaway{font-size:17px;margin:0 0 16px;color:var(--ink)}
+.dash .stages{margin-bottom:14px}
+/* tabs: one row on computers, all visible on phones */
+.tabbar .wrap{max-width:1240px}
+.tabbar ul{gap:5px}
+.tabbar a{padding:6px 12px;font-size:13.5px}
+@media (min-width:900px){.tabbar ul{flex-wrap:nowrap;justify-content:center;overflow:visible}}
+@media (max-width:899px){.tabbar ul{flex-wrap:wrap;overflow:visible}.masthead{position:static}.tabbar a{padding:5px 10px;font-size:13px}}
+/* shorter top area so the content is seen first */
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(28px,4vw,40px);margin:4px 0 10px}
+.hero .lede{font-size:17px;margin-bottom:12px}
+.dash.block,.view section.dash{padding-top:18px}
