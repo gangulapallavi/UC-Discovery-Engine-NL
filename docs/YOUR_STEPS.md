@@ -15,6 +15,22 @@
 4. On the right, click **Run workflow** → keep the defaults → click the green **Run workflow** button.
 5. When the run shows a green tick, tell Claude "collection done". Claude then cleans, labels and adds the new reviews to the site.
 
+## Step 2b: Add YouTube comments (optional, about 10 minutes)
+YouTube allows comment collection only through its official API. The key is free.
+1. Go to https://console.cloud.google.com and sign in with any Google account.
+2. At the top, click the project menu, then **New project**. Name it `uc-research` and click **Create**.
+3. In the search bar, type **YouTube Data API v3**, open it, and click **Enable**.
+4. In the left menu, click **Credentials**, then **Create credentials**, then **API key**. Copy the key.
+5. Optional but safer: click **Edit API key**. Under "API restrictions", pick **YouTube Data API v3**, then **Save**.
+6. In your GitHub repo, go to **Settings** → **Secrets and variables** → **Actions** → **New repository secret**. For **Name**, type `YT_API_KEY`. For **Secret**, paste the key. Click **Add secret**.
+7. Run the "Collect public feedback" workflow again (Step 2). YouTube comments are now included. The key stays secret and is never shown on the site.
+
+## Step 2c: Comments you copy by hand (Instagram, LinkedIn, X, Google Maps)
+These sites don't allow automatic collection without a login, or they charge for it. You can still copy public comments yourself.
+1. Download `templates/manual_comments_template.csv` from the repo.
+2. Add one row per comment: the platform, the link, the date, the star rating if there is one, and the comment exactly as written. Leave out the person's name.
+3. Send the file in the chat. Claude imports it with the source marked, and removes any names or numbers left in.
+
 ## Step 3: Blind golden-set labelling (about 40 minutes)
 Do this on a laptop, after the site is live.
 1. Open the site and click **AI check** in the top menu, then open **Label the 20 golden-set items yourself**.

@@ -23,6 +23,11 @@ jobs:
         run: python scripts/collect_appstore.py || echo "APPSTORE_FAILED" >> private/collect_errors.txt
       - name: Reddit (public JSON, logged out)
         run: python scripts/collect_reddit.py || echo "REDDIT_FAILED" >> private/collect_errors.txt
+      - name: YouTube comments (official API; skipped if no YT_API_KEY secret)
+        env: { YT_API_KEY: "${{ secrets.YT_API_KEY }}" }
+        run: python scripts/collect_youtube.py ${{ inputs.months }} || echo "YOUTUBE_FAILED" >> private/collect_errors.txt
+      - name: News headlines (GDELT, public)
+        run: python scripts/collect_news.py || echo "NEWS_FAILED" >> private/collect_errors.txt
       - name: Save raw pulls to the collected-data branch
         run: |
           mkdir -p private && ls -la private private/raw private/context || true

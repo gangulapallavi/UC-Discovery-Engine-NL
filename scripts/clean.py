@@ -50,7 +50,7 @@ def main():
         r = blank_record()
         r.update(evidence_id=eid, source_id=sid, platform=plat, source_url=it.get("url") or blob["url"], raw_text=clean,
                  rating=it.get("rating"), published_at=pub, collected_at=blob["collected_at"][:10],
-                 pii_redactions=n_red, undated=pub is None, context=it.get("subreddit") or it.get("source_label"),
+                 pii_redactions=n_red, undated=pub is None, context=it.get("subreddit") or it.get("video_title") or it.get("source_label"),
                  text_kind=it.get("text_kind", "verbatim"), prior_theme=it.get("prior_theme"), prior_sentiment=it.get("prior_sentiment"),
                  service_stated=it.get("service_stated"), city_stated=it.get("city_stated"))
         kept.append(r)
