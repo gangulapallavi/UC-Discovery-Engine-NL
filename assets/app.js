@@ -4,7 +4,7 @@ import * as Desk from "./desk.js";
 
 // =============================================================== data
 const D = {};
-const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels", "interview_prep"];
+const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels"];
 async function loadData() {
   await Promise.all(FILES.map(async (f) => { try { D[f] = await fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)); } catch { D[f] = null; } }));
   if (!D.golden_human_labels?.labels) D.golden_human_labels = null;
@@ -182,7 +182,7 @@ const PIPE = () => {
 SEC.method = () => {
   const p = PIPE(), cur = p[S.pipe];
   return `<section class="block" id="method"><div class="wrap">
-    <p class="eyebrow">Method</p>
+    <p class="eyebrow">How it works</p>
     <h2>Seven steps from raw comments to ranked opportunities</h2>
     <p class="lede">Click a step to see what the AI did and what a person checked.</p>
     <div class="pipe" role="group" aria-label="Pipeline steps">${p.map((x, i) => `<button data-act="pipe" data-i="${i}" aria-pressed="${i === S.pipe}"><span class="n">0${i + 1}</span><span class="t">${x[0]}</span><span class="c">${x[1]}</span></button>`).join("")}</div>
@@ -224,7 +224,7 @@ function QUESTIONS() {
   ];
 }
 SEC.questions = () => `<section class="block" id="questions"><div class="wrap">
-  <p class="eyebrow">Discovery questions</p>
+  <p class="eyebrow">8 answers</p>
   <h2>The eight discovery questions, answered</h2>
   <p class="lede">Each card gives a short answer and an evidence-strength rating. Open it for the full answer and the quotes behind it. Survey figures come from the researcher's ${D.survey?.n_responses}-person survey, a small self-reported sample.</p>
   <div class="grid">${QUESTIONS().map((x, i) => `<details class="qcard"><summary><span class="qn">${i + 1}</span><span><span class="qq">${esc(x.q)}</span><div class="qa">${strength(x.s)}${esc(x.a)}</div></span><span class="chev" aria-hidden="true">⌄</span></summary>
@@ -265,7 +265,7 @@ SEC.segments = () => {
   const row = ([name, items]) => { const oc = OUT.map((o) => items.filter((r) => outcome(r) === o).length); return `<div class="bar" title="${esc(name)}: ${OUT.map((o, i) => `${o} ${oc[i]}`).join(", ")}"><span>${esc(name)}</span><span class="track">${oc.map((v, i) => (v ? `<span class="fill" style="width:${(100 * v) / Math.max(1, items.length)}%;background:${OCOL[i]};border-radius:0"></span>` : "")).join("")}</span><span class="val">n=${items.length}</span></div>`; };
   const themeRows = [...new Set(G.g.flatMap(([, it]) => it.flatMap(themesOf)))].map((t) => [t, ...G.g.map(([, it]) => it.filter((r) => themesOf(r).includes(t)).length)]).sort((a, b) => b.slice(1).reduce((x, y) => x + y, 0) - a.slice(1).reduce((x, y) => x + y, 0)).slice(0, 8);
   return `<section class="block" id="segments"><div class="wrap">
-    <p class="eyebrow">Segments</p>
+    <p class="eyebrow">Who's different</p>
     <h2>Who's different?</h2>
     <p class="lede">Compare groups by what they say happened next. Most public items never say whether the person came back, so "Can't tell" is large on purpose. Silence is never counted as leaving.</p>
     <div class="seg" role="group" aria-label="Segment" style="margin-bottom:18px">${Object.entries(groups).map(([k, v]) => `<button data-act="seg" data-v="${k}" aria-pressed="${S.seg === k}">${v.label}</button>`).join("")}</div>
@@ -343,39 +343,104 @@ function gMetrics(labels) {
 }
 function goldenLabels() { return D.golden_human_labels?.labels || (gload().frozen ? gload().labels : null); }
 function goldenSummary() { const l = goldenLabels(), m = l && gMetrics(l); if (!m) return null; const t = Object.values(m.single).reduce((a, s) => [a[0] + s.matched, a[1] + s.evaluated], [0, 0]); return { headline: `${pct(t[0], t[1])}%`, m }; }
+// ---- AI evidence log
+const RS_GROUP = (v) => (["completed_repeat", "intent_to_return"].includes(v) ? "Came back" : ["explicit_non_repeat", "intent_not_to_return"].includes(v) ? "Stopped" : "Can't tell");
+const RS_CATS = ["Came back", "Stopped", "Can't tell"];
+const sameSet = (x, y) => { const A = [...new Set(x || [])].sort(), B = [...new Set(y || [])].sort(); return A.length === B.length && A.every((v, i) => v === B[i]); };
+const G_FIELDS = [["primary_theme", "Main reason", (h, a) => h.primary_theme === a.primary_theme], ["repeat_status", "Came back?", (h, a) => RS_GROUP(h.repeat_status) === RS_GROUP(a.repeat_status)], ["sentiment", "Sentiment", (h, a) => h.sentiment === a.sentiment], ["alternatives", "Alternative used", (h, a) => sameSet(h.alternatives, a.alternatives)]];
+function kappa(pairs, cats) {
+  const n = pairs.length; if (!n) return null;
+  const po = pairs.filter(([h, a]) => h === a).length / n;
+  const pe = cats.reduce((s, c) => s + (pairs.filter(([h]) => h === c).length / n) * (pairs.filter(([, a]) => a === c).length / n), 0);
+  return pe === 1 ? null : (po - pe) / (1 - pe);
+}
+function failCards(rows) {
+  const out = [];
+  const rs = rows.filter(({ h, a }) => RS_GROUP(h.repeat_status) !== RS_GROUP(a.repeat_status));
+  const over = rs.filter(({ h, a }) => RS_GROUP(a.repeat_status) !== "Can't tell" && RS_GROUP(h.repeat_status) === "Can't tell");
+  const under = rs.filter(({ h, a }) => RS_GROUP(a.repeat_status) === "Can't tell" && RS_GROUP(h.repeat_status) !== "Can't tell");
+  if (over.length) out.push([over.length, "Read a return or exit that you didn't see", `The engine called ${over.length} item${over.length > 1 ? "s" : ""} "came back" or "stopped" where you marked "can't tell".`, over[0]]);
+  if (under.length) out.push([under.length, "Missed a stated return or exit", `You saw a return or exit in ${under.length} item${under.length > 1 ? "s" : ""} that the engine left as "can't tell".`, under[0]]);
+  const th = rows.filter(({ h, a }) => h.primary_theme !== a.primary_theme);
+  if (th.length) { const inTags = th.filter(({ h, a }) => (a.secondary_themes || []).includes(h.primary_theme)).length; out.push([th.length, "Picked a different main reason", `${th.length} main-reason disagreements. In ${inTags} of them your reason was still among the engine's other tags.`, th[0]]); }
+  const al = rows.filter(({ h, a }) => !sameSet(h.alternatives, a.alternatives));
+  if (al.length) out.push([al.length, "Alternatives added or missed", `In ${al.length} item${al.length > 1 ? "s" : ""} the engine's list of alternatives (local person, other app and so on) differed from yours.`, al[0]]);
+  const used = new Set();
+  return out.slice(0, 3).map(([n, t, d, ex], i) => {
+    const pool = [over, under, th, al].find((arr) => arr.includes(ex)) || [ex];
+    const pick = pool.find((r) => !used.has(r.g.item_id)) || ex; used.add(pick.g.item_id); return [n, t, d, pick];
+  });
+}
 SEC.validation = () => {
   const g = gload(), labels = goldenLabels(), m = labels && gMetrics(labels), themeIds = D.taxonomy.themes.map((t) => t.id);
   const done = Object.values(g.labels).filter((l) => l.repeat_status && l.primary_theme && l.sentiment).length;
   const sel = (name, vals, cur, lab = human) => `<label class="field tiny">${cap(human(name))}<select data-g="${name}"><option value="">choose</option>${vals.map((v) => `<option value="${v}" ${cur === v ? "selected" : ""}>${esc(lab(v))}</option>`).join("")}</select></label>`;
   const multi = (name, vals, cur, lab = human) => `<details class="tiny" style="margin-top:6px"><summary>${cap(human(name))}${cur?.length ? `: ${cur.length} chosen` : ""}</summary>${vals.map((v) => `<label style="margin-right:12px"><input type="checkbox" data-g="${name}" value="${v}" ${(cur || []).includes(v) ? "checked" : ""}> ${esc(lab(v))}</label>`).join("")}</details>`;
   const guard = D.evidence.filter((r) => (r.label_problems || []).length);
-  let main;
-  if (m) {
-    const rows = gRows(labels).filter((x) => x.h.repeat_status).filter(({ h, a }) => !S.onlyDis || ["repeat_status", "primary_theme", "sentiment"].some((f) => h[f] !== a[f]));
-    const f = (x) => (x === null ? "n/a" : Math.round(x * 100) + "%");
-    main = `<div class="stats" style="margin:10px 0 24px">${Object.entries(m.single).map(([k, s]) => `<div class="stat"><b>${s.pct}%</b><span>${cap(human(k))}: ${s.matched}/${s.evaluated} agree (95% range ${Math.round(m.ci[k][0] * 100)}–${Math.round(m.ci[k][1] * 100)}%)</span></div>`).join("")}${Object.entries(m.multi).map(([k, s]) => `<div class="stat"><b>${f(s.f1)}</b><span>${cap(human(k))}: micro-F1, ${s.exact_set_match}/${s.n} exact sets</span></div>`).join("")}</div>
-    <div class="row" style="justify-content:space-between"><h3>Golden set: human vs engine</h3><label class="small"><input type="checkbox" data-act="only-dis" ${S.onlyDis ? "checked" : ""}> Only disagreements</label></div>
-    ${table(["Item", "Text", "Human", "Engine", ""], rows.map(({ g, h, a }) => { const d = ["repeat_status", "primary_theme", "sentiment"].filter((k) => h[k] !== a[k]); return [g.item_id, `<span class="small">${esc(g.text.slice(0, 150))}…</span>`, `<span class="small">${esc(human(h.repeat_status))} · ${esc(tl(h.primary_theme))} · ${esc(h.sentiment)}</span>`, `<span class="small">${esc(human(a.repeat_status))} · ${esc(tl(a.primary_theme))} · ${esc(a.sentiment)}</span>`, d.length ? `<span class="pill bad">${esc(d.map(human).join(", "))}</span>` : `<span class="pill good">match</span>`]; }))}
-    <p class="tiny faint">About 20 items gives wide ranges, so this accuracy should not be generalised to the whole dataset. <button class="link" data-act="g-csv">Download comparison CSV</button> · <button class="link" data-act="g-json">Download frozen labels</button></p>`;
-  } else {
-    main = `<div class="card"><h3>Label the golden set yourself, blind</h3><p class="muted small">${D.golden_set.items.length} real items, picked by rules (seed ${D.golden_set.seed}) to cover sources, positive and negative, explicit and unknown repeat status, alternatives and tricky cases. Label each one using your own judgement, without looking up the AI's labels. Then freeze, and the comparison appears. Progress saves in this browser: <strong>${done}/${D.golden_set.items.length}</strong> done.</p></div>
-    ${D.golden_set.items.map((it) => { const cur = g.labels[it.item_id] || {}; const ok = cur.repeat_status && cur.primary_theme && cur.sentiment; return `<div class="ev" data-item="${it.item_id}"><div class="meta">${it.item_id} · ${esc(human(it.platform))}${it.text_kind === "paraphrase" ? " · paraphrase" : ""} ${ok ? `<span class="pill good">labelled</span>` : ""}</div><p class="quote ${it.text_kind === "paraphrase" ? "para" : ""}">${esc(it.text)}</p>
-      <div class="row">${sel("repeat_status", D.taxonomy.repeat_status, cur.repeat_status)}${sel("primary_theme", themeIds, cur.primary_theme, tl)}${sel("sentiment", D.taxonomy.sentiment, cur.sentiment)}</div>
-      ${multi("secondary_themes", themeIds, cur.secondary_themes, tl)}${multi("alternatives", D.taxonomy.alternatives, cur.alternatives)}</div>`; }).join("")}
-    <div class="row" style="margin-top:18px"><button class="primary" data-act="freeze" ${done < D.golden_set.items.length ? "disabled" : ""}>Freeze my labels and reveal the engine's</button><button data-act="g-template">Download as a spreadsheet instead</button><button class="ghost" data-act="g-reset">Clear</button></div>`;
-  }
+  const cs = D.cleaning_stats || {}, read = Object.values(cs.per_source || {}).reduce((t, x) => t + (x.raw_count || 0), 0), st = D.stats;
+  const tagged = D.evidence.filter((r) => r.primary_theme).length, run = (D.run_log || []).slice(-1)[0];
+  const rows = m ? gRows(labels).filter((x) => x.h.repeat_status) : [];
+  const nG = D.golden_set.items.length;
+  // golden card
+  const dots = m ? rows.map(({ g: it, h, a }) => { const k = G_FIELDS.filter(([, , f]) => f(h, a)).length; return `<span class="gdot k${k}" title="${esc(it.item_id)}: ${k} of 4 fields matched">${k}</span>`; }).join("") : Array.from({ length: nG }, (_, i) => `<span class="gdot empty" title="Item ${i + 1}: waiting for your label">?</span>`).join("");
+  const fieldPct = G_FIELDS.map(([, lab, f]) => [lab, m ? Math.round((100 * rows.filter(({ h, a }) => f(h, a)).length) / rows.length) : null]);
+  const all = m ? Math.round((100 * rows.reduce((t, { h, a }) => t + G_FIELDS.filter(([, , f]) => f(h, a)).length, 0)) / (rows.length * 4)) : null;
+  const k = m ? kappa(rows.map(({ h, a }) => [RS_GROUP(h.repeat_status), RS_GROUP(a.repeat_status)]), RS_CATS) : null;
+  const hbar = (lab, v, strong) => `<div class="gbar ${strong ? "all" : ""}"><span>${strong ? `<strong>${lab}</strong>` : lab}</span><i><b style="width:${v ?? 0}%"></b></i><em>${v === null ? "–" : v + "%"}</em></div>`;
+  const golden = `<div class="card">
+    <h3>Golden set: human vs engine</h3>
+    <div class="gdots">${dots}</div>
+    <p class="small muted">${m ? `Each dot is one item. The number is how many of 4 fields the engine matched. The engine's labels were fixed on ${esc(D.golden_set.built_at.slice(0, 10))}, before you labelled.` : `Each dot will be one of the ${nG} items, showing how many of 4 fields the engine matched. <strong>Waiting for your blind labels</strong>, so nothing is shown yet. The engine's labels were fixed on ${esc(D.golden_set.built_at.slice(0, 10))}.`}</p>
+    ${fieldPct.map(([l, v]) => hbar(l, v)).join("")}${hbar("All fields", all, true)}
+    <p class="small muted" style="margin-top:10px">Kappa for "Came back?": <strong>${k === null ? "–" : k.toFixed(2)}</strong> (agreement after allowing for luck; above 0.6 is good).${m ? ` With ${rows.length} items the uncertainty is wide.` : ""}</p></div>`;
+  const cell = (h, a) => rows.filter((r) => RS_GROUP(r.h.repeat_status) === h && RS_GROUP(r.a.repeat_status) === a).length;
+  const matrix = `<div class="card">
+    <h3>Did they come back? Human vs engine</h3>
+    <div class="cm"><span class="cm-corner small">Human ↓ / Engine →</span>${RS_CATS.map((c) => `<span class="cm-h">${c}</span>`).join("")}
+    ${RS_CATS.map((h) => `<span class="cm-h row">${h}</span>${RS_CATS.map((a) => { const v = m ? cell(h, a) : null; return `<span class="cm-c ${v === null ? "empty" : h === a ? (v ? "agree" : "") : v ? "dis" : ""}">${v === null ? "–" : v}</span>`; }).join("")}`).join("")}</div>
+    <p class="small muted">${m ? "The diagonal is agreement. Off the diagonal, you and the engine disagreed." : "Fills in when you freeze your labels."} "Came back" includes stated plans to return; "Stopped" includes stated plans to leave.</p></div>`;
+  // where it failed
+  const fc = m ? failCards(rows) : [];
+  const failed = m ? (fc.length ? `<div class="grid g3">${fc.map(([n, t, d, ex]) => `<div class="card fail"><b class="big">${n}</b><h4>${esc(t)}</h4><p class="small muted">${esc(d)}</p><blockquote class="small">“${esc(ex.g.text.slice(0, 260))}${ex.g.text.length > 260 ? "…" : ""}”<span class="tiny faint">${esc(ex.g.item_id)} · ${esc(human(ex.g.platform))} · you: ${esc(human(ex.h.repeat_status))}, ${esc(tl(ex.h.primary_theme))} · engine: ${esc(human(ex.a.repeat_status))}, ${esc(tl(ex.a.primary_theme))}</span></blockquote></div>`).join("")}</div>` : `<p class="muted">No disagreements on the compared fields.</p>`) : `<div class="card empty-state"><p class="muted small">This fills in from your labels: the three biggest patterns of disagreement, each with a real example. Nothing is shown before then, so no failure is invented.</p></div>`;
+  // corrections (real only)
+  const corr = [
+    guard.length && [`Rejected: cities the reviews never named`, `In ${guard.length} items the AI copied a city from the source tag. The explicit-only rule reset them to "unknown".`, `Items ${guard.map((r) => r.evidence_id).join(", ")}. Stated and inferred locations are now kept apart, so city splits use only what customers wrote.`],
+    [`Rejected: ${cs.exclusion_reasons?.outside_window ?? 0} items outside the 18-month window`, `${read} rows read, ${st.n_items} kept. ${cs.exclusion_reasons?.too_short_low_information ?? 0} more were too short to label.`, `The window starts ${esc(cs.window_start || "")}. Old complaints would have overstated problems Urban Company may since have fixed.`],
+    [`Corrected: redaction hid ordinary words`, `The booking-ID rule turned "Booking cancelled" into "[booking-id]". IDs must now contain a digit.`, `A unit test guards the rule. Phone numbers, emails and real IDs are still removed.`],
+    [`Corrected: reviewer and professional names in the text`, `Some posts began with a name or named a professional. Name patterns and a private list now remove them.`, `A test scans everything published.`],
+    [`Corrected: survey answers containing commas were split apart`, `Multi-select answers such as "Pricing, billing or payment transparency" were counted as two options.`, `Split pieces are now joined back into the full option, so the survey counts are right.`],
+    [`Rejected: pricing as an opportunity`, `The engine's data supports a price theme (O12), but the case rules out price changes.`, `It stays visible for transparency and is excluded from the ranking.`],
+    [`Rejected: simulated interviews as evidence`, `An uploaded interview pack turned out to be simulated conversations.`, `Nothing from it is counted, quoted or shown. Real interview notes will be added once the interviews are run.`],
+    ...(D.corrections || []).map((c) => [`Human correction ${esc(c.correction_id)}: ${esc(c.reason)}`, `${esc(c.evidence_id)}: ${esc(JSON.stringify(c.original_ai_output))} → ${esc(JSON.stringify(c.human_correction))}`, esc(c.prompt_or_workflow_change || "")]),
+  ].filter(Boolean);
+  // labelling form or item table
+  const form = m ? `<details class="more"><summary>+ See all ${rows.length} golden-set items</summary>
+      <label class="small"><input type="checkbox" data-act="only-dis" ${S.onlyDis ? "checked" : ""}> Only disagreements</label>
+      ${table(["Item", "Text", "You", "Engine"], rows.filter(({ h, a }) => !S.onlyDis || G_FIELDS.some(([, , f]) => !f(h, a))).map(({ g: it, h, a }) => [it.item_id, `<span class="small">${esc(it.text.slice(0, 150))}…</span>`, `<span class="small">${esc(human(h.repeat_status))} · ${esc(tl(h.primary_theme))} · ${esc(h.sentiment)}</span>`, `<span class="small">${esc(human(a.repeat_status))} · ${esc(tl(a.primary_theme))} · ${esc(a.sentiment)}</span>`]))}
+      <p class="tiny faint"><button class="link" data-act="g-csv">Download comparison CSV</button> · <button class="link" data-act="g-json">Download frozen labels</button></p></details>`
+    : `<details class="more" ${done ? "open" : ""}><summary>+ Label the ${nG} golden-set items yourself, blind (${done}/${nG} done)</summary>
+      <p class="muted small">Picked by rules (seed ${D.golden_set.seed}) to cover sources, tone, repeat status, alternatives and tricky cases. Use your own judgement and don't open the engine's labels first. When all ${nG} are done, freeze to reveal the comparison.</p>
+      ${D.golden_set.items.map((it) => { const cur = g.labels[it.item_id] || {}; const ok = cur.repeat_status && cur.primary_theme && cur.sentiment; return `<div class="ev" data-item="${it.item_id}"><div class="meta">${it.item_id} · ${esc(human(it.platform))}${it.text_kind === "paraphrase" ? " · paraphrase" : ""} ${ok ? `<span class="pill good">labelled</span>` : ""}</div><p class="quote">${esc(it.text)}</p>
+        <div class="row">${sel("repeat_status", D.taxonomy.repeat_status, cur.repeat_status)}${sel("primary_theme", themeIds, cur.primary_theme, tl)}${sel("sentiment", D.taxonomy.sentiment, cur.sentiment)}</div>
+        ${multi("secondary_themes", themeIds, cur.secondary_themes, tl)}${multi("alternatives", D.taxonomy.alternatives, cur.alternatives)}</div>`; }).join("")}
+      <div class="row" style="margin-top:18px"><button class="primary" data-act="freeze" ${done < nG ? "disabled" : ""}>Freeze my labels and reveal the engine's</button><button data-act="g-template">Download as a spreadsheet instead</button><button class="ghost" data-act="g-reset">Clear</button></div></details>`;
   return `<section class="block" id="validation"><div class="wrap">
-    <p class="eyebrow">Validation</p>
+    <p class="eyebrow">AI evidence log</p>
     <h2>What the AI got right, and where it was wrong</h2>
-    <p class="lede">The engine is only useful if its labels can be trusted. A person labels a golden set blind and the two are compared field by field. Code also catches AI mistakes automatically, and every correction is logged.</p>
-    ${main}
-    <h3 style="margin-top:44px">Corrections</h3>
-    <div class="grid g2">
-      ${guard.length ? `<div class="card"><p class="eyebrow">Caught by code</p><h3>The AI put a city on reviews that never named one</h3><p class="muted small">In ${guard.length} items the model copied a city from the researcher's source tag. The explicit-only rule set it back to "unknown". <strong>Change:</strong> source-tag cities are now shown separately, so stated and inferred locations never mix.</p><p class="tiny faint">${guard.map((r) => r.evidence_id).join(", ")}</p></div>` : ""}
-      <div class="card"><p class="eyebrow">Caught by review</p><h3>Redaction hid ordinary words</h3><p class="muted small">The booking-ID rule turned "Booking cancelled at the last moment" into "[booking-id]". <strong>Change:</strong> an ID must contain a digit, and a unit test guards it. Real phone numbers, emails and IDs are still removed.</p></div>
-      <div class="card"><p class="eyebrow">Caught by review</p><h3>Reviewer and professional names in the text</h3><p class="muted small">Some posts began with the reviewer's name or named a professional. <strong>Change:</strong> name patterns plus a private list. A test scans everything published.</p></div>
-      ${(D.corrections || []).map((c) => `<div class="card"><p class="eyebrow">Human correction ${esc(c.correction_id)}</p><h3>${esc(c.reason)}</h3><p class="small muted">${esc(c.evidence_id)}: ${esc(JSON.stringify(c.original_ai_output))} → ${esc(JSON.stringify(c.human_correction))}. ${esc(c.prompt_or_workflow_change || "")}</p></div>`).join("")}
+    <p class="lede">Volume analysed, a blind ${nG}-item test against a human, and ${corr.length} times AI output or a pipeline step was rejected or corrected.</p>
+    <div class="tiles">
+      <div class="tile"><b>${read || st.n_items}</b><span>rows read</span></div>
+      <div class="tile"><b>${st.n_items}</b><span>kept after cleaning</span></div>
+      <div class="tile"><b>${tagged}</b><span>tagged by the AI${run ? ` (${esc(run.prompt_version)})` : ""}</span></div>
+      <div class="tile"><b>${st.n_quote_verified}/${st.n_core}</b><span>quotes re-found word for word</span></div>
     </div>
+    <div class="grid g2" style="margin-top:18px">${golden}${matrix}</div>
+    ${form}
+    <h3 style="margin-top:40px">Where it failed</h3>
+    ${failed}
+    <h3 style="margin-top:40px">${corr.length} times AI output or a pipeline step was rejected or corrected</h3>
+    <ol class="corr">${corr.map(([t, d, more]) => `<li><details><summary><span><strong>${t}</strong><span class="small muted">${d}</span></span><span class="det">Details →</span></summary><p class="small">${more}</p></details></li>`).join("")}</ol>
+    <p class="tiny faint">Full log with run IDs and prompt versions: <a href="${REPO}/blob/main/docs/EVIDENCE_LOG.md">EVIDENCE_LOG.md</a>.</p>
   </div></section>`;
 };
 
@@ -396,13 +461,6 @@ SEC.limits = () => `<section class="block" id="limits"><div class="wrap">
       <li>Ask: "Has a visit ever damaged something or not lasted? What did you do next time?"</li>
       <li>Record total bookings and whether the 90-day window has fully passed.</li></ul></div>
   </div>
-  ${D.interview_prep ? (() => { const ip = D.interview_prep; return `<div class="card sim" style="margin-top:22px">
-    <p class="eyebrow">Interview prep · <span class="pill warn">Simulated, not evidence</span></p>
-    <h3>Five profiles and the hypotheses they suggest</h3>
-    <p class="small muted">${esc(ip.notice)} ${esc(ip.privacy)}</p>
-    <div class="table-wrap"><table class="small"><thead><tr><th>Profile</th><th>Came back in 90 days</th><th>Bookings</th><th>Pattern</th><th>Hypothesis to test</th></tr></thead><tbody>${ip.profiles.map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.returned_90d)}</td><td>${esc(x.bookings)}</td><td>${esc(x.pattern)}</td><td>${esc(x.hypothesis)}</td></tr>`).join("")}</tbody></table></div>
-    <details style="margin-top:10px"><summary class="small">Cross-profile hypotheses and the question guide</summary><ol class="small">${ip.cross_hypotheses.map((h) => `<li>${esc(h)}</li>`).join("")}</ol><p class="small"><strong>Ask in real interviews:</strong></p><ul class="small">${ip.guide_questions.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></details>
-  </div>`; })() : ""}
 </div></section>`;
 
 // ---------------- lab
@@ -411,7 +469,7 @@ const LSTEPS = ["Read", "Clean", "Tag", "Verify", "Discover", "Compare", "Valida
 const ALIASES = { text: ["text", "review", "content", "comment", "feedback", "body", "raw_text", "raw text", "response", "summary (paraphrased)"], date: ["published_at", "date", "at", "created_at", "timestamp"], rating: ["rating", "score", "stars", "rating (1-5)"], url: ["url", "link", "source_url"], service: ["service", "category"] };
 const guess = (cols, n) => { const low = cols.map((c) => c.toLowerCase().trim()); for (const x of n) { const i = low.indexOf(x); if (i >= 0) return cols[i]; } return ""; };
 SEC.lab = () => `<section class="block" id="lab"><div class="wrap">
-  <p class="eyebrow">Lab</p>
+  <p class="eyebrow">Try it</p>
   <h2>Run the engine on your own reviews</h2>
   <p class="lede">Drop a CSV, Excel, JSON or plain-text file, or paste reviews one per line. Everything runs in this browser and nothing is uploaded. Results are marked <span class="pill ai">live</span> and kept apart from the published dataset.</p>
   <div class="grid g2">

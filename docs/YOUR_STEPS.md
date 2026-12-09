@@ -17,9 +17,9 @@
 
 ## Step 3: Blind golden-set labelling (about 40 minutes)
 Do this on a laptop, after the site is live.
-1. Open the site and click **Validation** in the top menu.
+1. Open the site and click **AI evidence log** in the top menu, then open **Label the 20 golden-set items yourself**.
 2. For each of the 20 items, choose *repeat status*, *primary theme* and *sentiment*, and tick any *secondary themes* and *alternatives* that apply. Use your own judgement. **Before you finish, don't open evidence drawers or Ask the Desk sources**, because they show the AI's labels.
-3. When all 20 are done, click **Freeze my labels and reveal AI**. Labels cannot be changed after this.
+3. When all 20 are done, click **Freeze my labels and reveal the engine's**. Labels cannot be changed after this.
 4. Click **Download frozen labels (JSON)** and **Download comparison (CSV)**, then send both files in the project chat.
 5. For every disagreement, tell Claude which answer you think is right and why. Those become the documented corrections.
 
@@ -30,7 +30,7 @@ Labelling guide:
 
 ## Step 4: Testing checklist (about 15 minutes)
 Open the site in an **incognito window**. Tick each item and note anything odd.
-- [ ] Desktop: the page scrolls as one story: overview, Ask the Desk, Findings, Method, Questions, Journey, Who's different, Opportunities, Bias, Validation, Limits, Lab. Each top-menu link jumps to its section.
+- [ ] Desktop: the page scrolls as one story: overview, Ask the Desk, Findings, How it works, 8 answers, Journey, Who's different, Opportunities, Bias, AI evidence log, Limits, Try it. Each top-menu link jumps to its section.
 - [ ] Phone: everything is readable, nothing spills off the side, and the top menu scrolls sideways.
 - [ ] Ask the Desk: click each suggestion. Every answer has a bold headline, purple source tags, a "Confidence" line and "See the full analysis".
 - [ ] Ask the Desk: click a tag such as **S-WHY**. A side panel opens with the survey question and counts. **View sources** lists the public posts behind the answer. **Copy answer** copies plain text.
@@ -39,8 +39,9 @@ Open the site in an **incognito window**. Tick each item and note anything odd.
 - [ ] Overview: switch **Core categories / All**. The numbers change.
 - [ ] Journey: click a bar. A panel opens with real quotes.
 - [ ] Opportunities: rate one opportunity and the score appears. Moving a weight slider re-ranks.
-- [ ] Lab: paste a review you write yourself (for example "My AC technician never came back for the follow-up, so I called the local guy") and click **Run the seven steps**. The model downloads (about 90 MB), then step 3 shows the review tagged and marked "live". Use Next to see each step.
-- [ ] Lab: upload a small CSV with a column named `review`. The columns are detected, and short or duplicate rows are removed.
+- [ ] Try it: paste a review you write yourself (for example "My AC technician never came back for the follow-up, so I called the local guy") and click **Run the seven steps**. The model downloads (about 90 MB), then step 3 shows the review tagged and marked "live". Use Next to see each step.
+- [ ] Try it: upload a small CSV with a column named `review`. The columns are detected, and short or duplicate rows are removed.
+- [ ] AI evidence log: before you label, the dots show "?" and the matrix shows dashes. After you freeze your labels, the dots, bars, kappa, matrix and "Where it failed" cards fill in from your answers.
 - [ ] Footer downloads: each file opens (CSV in Excel or Sheets, JSON or Markdown in any editor). The evidence log link opens.
 
 Automated tests also run on every push (Actions → *Test*): unit tests, plus a browser test that checks every section, asks the Desk every suggested question, and downloads the real in-browser model to tag an unseen review.

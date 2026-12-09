@@ -59,6 +59,13 @@ check("desk: View sources lists the evidence", (await p.locator("#drawer-title")
 await p.keyboard.press("Escape");
 await p.$eval("#desk", (e) => e.scrollIntoView()); await p.screenshot({ path: "tests/results/desk.png" });
 
+// AI evidence log: real volume tiles, golden panels stay empty until a human labels
+const vt = await p.locator("#validation").innerText();
+const cs = JSON.parse(fs.readFileSync("data/cleaning_stats.json"));
+check("evidence log: volume tiles use the real counts", vt.includes(String(Object.values(cs.per_source).reduce((t, x) => t + x.raw_count, 0))) && vt.includes(String(items.length)));
+check("evidence log: no accuracy shown before human labels", (await p.locator(".gdot.empty").count()) === JSON.parse(fs.readFileSync("data/golden_set.json")).items.length && (await p.locator(".cm-c.empty").count()) === 9);
+check("evidence log: corrections list present", (await p.locator("ol.corr li").count()) >= 5);
+
 // 3. Counts and keyboard
 const heroT = await p.locator("#top").innerText();
 check("overview: core count matches data", heroT.includes(String(items.filter((r) => r.core).length)));
