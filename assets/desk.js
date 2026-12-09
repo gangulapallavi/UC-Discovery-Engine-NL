@@ -194,13 +194,14 @@ A.bias = () => {
   };
 };
 A.interviews = () => {
-  const ip = C.interviews?.();
-  if (!ip) return { headline: "No interview data has been added yet.", lead: `The Desk answers from public feedback and the survey only. Real interview notes will be added once they are run. ${mChip("M-DATA")}`, bullets: [], confidence: conf("High", "No interview file is loaded."), evidence: [] };
+  const iv = C.interviews?.();
+  if (!iv) return { headline: "No interviews have been added yet.", lead: `The Desk answers from public feedback and the survey only. Real, consented interviews will appear in the Interviews tab once they're run. ${mChip("M-DATA")}`, bullets: [], confidence: conf("High", "No interview data is loaded."), evidence: [] };
+  const ids = [...new Set(iv.items.map((r) => r.interview_id))];
   return {
-    headline: "No real interviews have been run yet. The five interview profiles on file are simulated, so they are hypotheses, not evidence.",
-    lead: `The researcher's file of ${ip.profiles.length} simulated conversations was anonymised and kept out of every count, quote and accuracy figure. ${mChip("M-DATA")} The hypotheses it suggests:`,
-    bullets: ip.cross_hypotheses.map(esc).concat([`Next step: run 5 or 6 real interviews with the question guide in the Limits section, then replace each simulation with a dated, consented record.`]),
-    confidence: conf("Low", "Simulated material; nothing here was said by a real customer."), evidence: [],
+    headline: `${ids.length} real interview${ids.length === 1 ? "" : "s"} so far, with ${iv.items.length} quote${iv.items.length === 1 ? "" : "s"}.`,
+    lead: `Booked again within 90 days: ${Object.entries(iv.returned_90d || {}).map(([k, v]) => `${C.human(k)} ${v}`).join(", ")}. Themes raised: ${C.sorted(iv.themes || {}).slice(0, 4).map(([k, v]) => `${C.human(k)} (${v})`).join(", ")}.`,
+    bullets: iv.items.slice(0, 3).map((r) => `“${esc(r.quote.slice(0, 200))}” (${esc(r.interview_id)})`),
+    confidence: conf("Low", "A handful of interviews explains reasons; it can't size them."), evidence: [],
   };
 };
 A.data = () => ({

@@ -53,3 +53,15 @@ def test_no_private_names_published():
     blob = (root / "evidence.json").read_text() + (root / "survey.json").read_text()
     survey_name_q = "What is your name"
     assert survey_name_q not in blob
+
+def test_interview_import_rules(tmp_path, monkeypatch):
+    import import_interviews as ii
+    f = tmp_path / "iv.csv"  # test fixture only; never published
+    f.write_text("interview_id,consent,returned_90d,quote,researcher_note,themes\n"
+                 "T1,yes,No,I just call the guy I know on 9876543210,,local_alternative\n"
+                 "T2,no,yes,I booked again for AC service,,\n"
+                 "T3,yes,yes,(paste quote),,\n"
+                 "T4,yes,no,This is a simulated answer for practice,,\n")
+    items, rej = ii.load(f)
+    assert len(items) == 1 and "[phone]" in items[0]["quote"] and items[0]["returned_90d"] == "no"
+    assert [r[1] for r in rej] == ["no recorded consent", "no customer quote", "marked as simulated"]

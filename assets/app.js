@@ -4,7 +4,7 @@ import * as Desk from "./desk.js";
 
 // =============================================================== data
 const D = {};
-const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels"];
+const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels", "interviews"];
 async function loadData() {
   await Promise.all(FILES.map(async (f) => { try { D[f] = await fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)); } catch { D[f] = null; } }));
   if (!D.golden_human_labels?.labels) D.golden_human_labels = null;
@@ -187,6 +187,40 @@ SEC.dash = () => {
       <div class="panel ask"><h3>Have a question?</h3><p class="small">Ask the Desk answers from this data with source tags and a confidence level.</p>
         <div class="row" style="gap:6px">${DESK_SUGGEST.slice(0, 3).map((d) => `<button class="small chipq" data-act="desk-go" data-q="${esc(d)}">${esc(d)}</button>`).join("")}</div>${open("desk", "Open Ask the Desk")}</div>
     </div>
+  </div></section>`;
+};
+
+// ---------------- Interviews: a ready slot for real, consented interviews
+const IV_RET = { yes_same: ["Came back, same category", "var(--praise)"], yes_different: ["Came back, other category", "color-mix(in srgb,var(--praise) 60%,var(--paper))"], yes: ["Came back", "var(--praise)"], no: ["Did not come back", "var(--problem)"], not_yet: ["90 days not over", "var(--ink-3)"], unsure: ["Not sure", "var(--rule)"] };
+SEC.interviews = () => {
+  const iv = D.interviews || { items: [] }, items = iv.items || [];
+  const head = `<p class="eyebrow">Interviews</p><h2>What customers say in their own words</h2>`;
+  if (!items.length) return `<section class="block" id="interviews"><div class="wrap">${head}
+    <p class="lede">No interviews have been added yet. This space fills in automatically once real, consented interviews are imported. Nothing here is simulated, and the rest of the engine doesn't depend on it.</p>
+    <div class="grid g3">
+      <div class="card"><p class="eyebrow">Step 1</p><h3>Talk to 5 or 6 real customers</h3><p class="small muted">People who booked a core service in the last six months: some who booked again within 90 days and some who didn't, across more than one category. Note their total bookings and whether the 90 days have passed.</p></div>
+      <div class="card"><p class="eyebrow">Step 2</p><h3>Fill in the template</h3><p class="small muted">One row per quote, in the customer's exact words, with consent marked "yes". Keep your own interpretation in the note column. Don't write names.</p><p class="small"><a href="${REPO}/blob/main/templates/interviews_template.csv">Open the template (CSV)</a></p></div>
+      <div class="card"><p class="eyebrow">Step 3</p><h3>Send it over</h3><p class="small muted">The import removes names, phone numbers and emails, rejects rows without consent or a real quote, and publishes the result here and in Ask the Desk.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Questions to ask</h3><ol class="small">
+      <li>Take me back to your last Urban Company booking. What prompted it?</li>
+      <li>What did you expect once the professional had finished?</li>
+      <li>The next time something at home needed doing, who did you call, and why?</li>
+      <li>Did you keep anything from the visit, such as a number, receipt or name? Did you use it?</li>
+      <li>Have you ever been unsure which service a problem needed? What did you do?</li>
+      <li>If the service was fine, what could still make you hesitate next time?</li>
+      <li>Would reminders about upcoming home care help? What would make them annoying?</li></ol>
+      <p class="tiny faint">Ask about what happened, not what they would do. Separate quotes from your interpretation.</p></div>
+  </div></section>`;
+  const ids = [...new Set(items.map((r) => r.interview_id))], ret = iv.returned_90d || {}, nI = ids.length;
+  return `<section class="block" id="interviews"><div class="wrap">${head}
+    <p class="lede">${nI} real, consented interview${nI === 1 ? "" : "s"} and ${items.length} quote${items.length === 1 ? "" : "s"}, with names and contact details removed. Small samples show reasons, not rates.</p>
+    <div class="dgrid">
+      <div class="panel"><h3>Did they book again within 90 days?</h3>${stack(Object.entries(ret).map(([k, v]) => [IV_RET[k]?.[0] || k, v, IV_RET[k]?.[1] || "var(--neutral)"]), nI)}</div>
+      <div class="panel"><h3>Themes raised</h3>${bars(sorted(iv.themes || {}).map(([k, v]) => [k, v, D.themeLabel[k] || cap(human(k)), "var(--s5)"]), { denom: nI, unit: "mentions" })}</div>
+    </div>
+    <h3 style="margin-top:28px">In their words</h3>
+    <div class="grid g2">${items.map((r) => `<div class="card"><p class="meta tiny faint">${esc(r.interview_id)}${r.date ? " · " + esc(r.date) : ""} · ${esc(IV_RET[r.returned_90d]?.[0] || r.returned_90d)}${r.anchor_category ? " · " + esc(r.anchor_category) : ""}</p><p class="quote">“${esc(r.quote)}”</p>${r.researcher_note ? `<p class="small muted"><strong>Researcher note:</strong> ${esc(r.researcher_note)}</p>` : ""}${(r.themes || []).map((t) => `<span class="pill">${esc(D.themeLabel[t] || human(t))}</span>`).join("")}</div>`).join("")}</div>
   </div></section>`;
 };
 
@@ -615,7 +649,7 @@ SEC.foot = () => `<footer class="foot"><div class="wrap">
 // Views: one tab at a time, so people switch instead of scrolling.
 const TABS = [
   ["overview", "Overview", ["top", "dash"], "c1"], ["desk", "Ask the Desk", ["desk"], "c5"], ["findings", "Key findings", ["findings"], "c2"], ["method", "How it works", ["method"], "c3"],
-  ["questions", "8 answers", ["questions"], "c4"], ["journey", "Journey", ["journey"], "c2"], ["segments", "Who's different", ["segments"], "c3"],
+  ["questions", "8 answers", ["questions"], "c4"], ["journey", "Journey", ["journey"], "c2"], ["segments", "Who's different", ["segments"], "c3"], ["interviews", "Interviews", ["interviews"], "c5"],
   ["opportunities", "Opportunities", ["opportunities"], "c4"], ["bias", "Bias", ["bias"], "c2"], ["validation", "AI evidence log", ["validation"], "c5"],
   ["limits", "Limits", ["limits"], "c1"], ["lab", "Try it", ["lab"], "c3"],
 ];
@@ -703,6 +737,6 @@ document.addEventListener("dragleave", (e) => e.target.closest?.("#drop")?.class
 document.addEventListener("drop", (e) => { const d = e.target.closest?.("#drop"); if (d) { e.preventDefault(); d.classList.remove("over"); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); } });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 loadData().then(() => {
-  Desk.initDesk({ D, pool, tl, human, cap, sorted, evCard, bars, table, pct, unmetGroups, golden: goldenSummary, openDrawer, scopeLabel: () => (S.scope === "core" ? "core categories, India" : "all reviews"), interviews: () => D.interview_prep });
+  Desk.initDesk({ D, pool, tl, human, cap, sorted, evCard, bars, table, pct, unmetGroups, golden: goldenSummary, openDrawer, scopeLabel: () => (S.scope === "core" ? "core categories, India" : "all reviews"), interviews: () => (D.interviews?.items?.length ? D.interviews : null) });
   render(); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }).catch((e) => { $("#page").innerHTML = `<div class="wrap" style="padding:80px 0"><p class="pill bad">Could not load the evidence base: ${esc(e.message)}</p><p>If you opened index.html from disk, serve the folder instead (see README).</p></div>`; });
