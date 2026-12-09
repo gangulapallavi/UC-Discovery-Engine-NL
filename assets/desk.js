@@ -195,7 +195,7 @@ A.bias = () => {
 };
 A.interviews = () => {
   const ip = C.interviews?.();
-  if (!ip) return { headline: "No interview data has been added yet.", lead: `The Desk answers from public feedback and the survey only. ${mChip("M-DATA")}`, bullets: [], confidence: conf("High", "No interview file is loaded."), evidence: [] };
+  if (!ip) return { headline: "No interview data has been added yet.", lead: `The Desk answers from public feedback and the survey only. Real interview notes will be added once they are run. ${mChip("M-DATA")}`, bullets: [], confidence: conf("High", "No interview file is loaded."), evidence: [] };
   return {
     headline: "No real interviews have been run yet. The five interview profiles on file are simulated, so they are hypotheses, not evidence.",
     lead: `The researcher's file of ${ip.profiles.length} simulated conversations was anonymised and kept out of every count, quote and accuracy figure. ${mChip("M-DATA")} The hypotheses it suggests:`,

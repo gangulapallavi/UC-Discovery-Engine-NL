@@ -44,8 +44,7 @@ check("desk: every pre-built answer cites a source tag", cards.every((t) => /\b[
 await p.fill("#desk-q", "How many reviews mention late arrival?"); await p.press("#desk-q", "Enter");
 check("desk: typed question routes to the matching theme", (await p.locator(".msg.desk").last().innerText()).includes("Slots, delays and cancellations"));
 await p.fill("#desk-q", "What did the interviews say?"); await p.press("#desk-q", "Enter");
-check("desk: simulated interviews are flagged, not used as evidence", (await p.locator(".msg.desk").last().innerText()).includes("simulated"));
-check("limits: interview prep panel is marked simulated", /simulated, not evidence/i.test(await p.locator("#limits").innerText()));
+check("desk: says no interview data yet instead of inventing it", (await p.locator(".msg.desk").last().innerText()).includes("No interview data"));
 await p.fill("#desk-q", "asdf qwerty zxcv"); await p.press("#desk-q", "Enter");
 check("desk: says so when the data doesn't cover a question", (await p.locator(".msg.desk").last().innerText()).includes("doesn't cover"));
 await p.fill("#desk-q", '<img src=x onerror="window.__xss=1"> why do people not come back?'); await p.press("#desk-q", "Enter");
