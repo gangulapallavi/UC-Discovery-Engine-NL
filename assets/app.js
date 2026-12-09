@@ -72,9 +72,8 @@ function evCard(r, { labels = true } = {}) {
   const para = r.text_kind === "paraphrase";
   return `<article class="ev" id="ev-${r.evidence_id}">
     <div class="meta">${esc(PLATFORM_NAMES[r.platform] || human(r.platform))} · ${r.date_note ? `<span title="${esc(r.date_note)}">about ${esc(r.published_at)}</span>` : esc(r.published_at || "undated")}${r.rating ? ` · ${r.rating}★` : ""}${r.city_display && r.city_display !== "unknown" ? ` · ${esc(r.city_display)}` : ""}${r.source_url ? ` · <a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">source</a>` : ""}${para ? ` · <span title="The researcher's paraphrase of a public post, not the customer's own words">paraphrase</span>` : ""}${r.live ? ` · <span class="pill ai">live</span>` : ""}</div>
-    <p class="quote ${para ? "para" : ""}">${highlight(r.raw_text, r.quote_verified ? r.supporting_quote : "")}</p>${r.translation_en ? `<p class="small muted"><span class="pill">English (translated by AI)</span> ${esc(r.translation_en)}</p>` : ""}${r.platform === "youtube" && r.context ? `<p class="tiny faint">${esc(r.context)}</p>` : ""}
-    ${labels && r.ai_labelled ? `<div><span class="pill ai">${esc(tl(r.primary_theme))}</span>${(r.secondary_themes || []).map((t) => `<span class="pill">${esc(tl(t))}</span>`).join("")}${r.emergent_theme ? `<span class="pill ai">new: ${esc(human(r.emergent_theme))}</span>` : ""}<span class="pill">${esc(human(r.repeat_status))}</span>${(r.alternatives || []).map((a) => `<span class="pill">went to: ${esc(human(a))}</span>`).join("")}${(r.contradicts_themes || []).map((a) => `<span class="pill bad">counter to: ${esc(tl(a))}</span>`).join("")}${r.validation_status === "corrected" ? `<span class="pill good">human-corrected</span>` : ""}</div>
-    <p class="tiny faint" style="margin:4px 0 0">AI reading: ${esc(r.interpretation || "")} (${esc(r.evidence_type)}, ${esc(r.confidence)} confidence)</p>` : ""}</article>`;
+    <p class="quote ${para ? "para" : ""}">${highlight(r.raw_text, r.quote_verified ? r.supporting_quote : "")}</p>${r.translation_en ? `<p class="small muted"><span class="pill">English translation</span> ${esc(r.translation_en)}</p>` : ""}${r.platform === "youtube" && r.context ? `<p class="tiny faint">${esc(r.context)}</p>` : ""}
+    ${labels && r.ai_labelled ? `<div><span class="pill ai">${esc(tl(r.primary_theme))}</span>${(r.secondary_themes || []).map((t) => `<span class="pill">${esc(tl(t))}</span>`).join("")}${r.emergent_theme ? `<span class="pill ai">new: ${esc(human(r.emergent_theme))}</span>` : ""}<span class="pill">${esc(human(r.repeat_status))}</span>${(r.alternatives || []).map((a) => `<span class="pill">went to: ${esc(human(a))}</span>`).join("")}${(r.contradicts_themes || []).map((a) => `<span class="pill bad">counter to: ${esc(tl(a))}</span>`).join("")}${r.validation_status === "corrected" ? `<span class="pill good">human-corrected</span>` : ""}</div>` : ""}</article>`;
 }
 let lastFocus;
 function openDrawer(title, html) {
@@ -124,7 +123,7 @@ const DESK = { answers: [], extra: {} };
 SEC.desk = () => `<section class="block desk-block" id="desk"><div class="wrap">
   <p class="eyebrow">Research assistant</p>
   <h2>Evidence-backed answers to your research questions</h2>
-  <p class="lede">Answers use only our data: ${D.stats.n_relevant} online comments read by AI and ${D.survey?.n_responses} survey answers.</p>
+  <p class="lede">Answers come from ${D.stats.n_relevant} online comments and ${D.survey?.n_responses} survey answers.</p>
   <div class="desk">
     <div id="desk-thread" class="desk-thread" aria-live="polite">${DESK.answers.length ? DESK.answers.map((a, i) => Desk.renderAnswer(a, i, DESK.extra[i])).join("") : `<div class="desk-empty"></div>`}</div>
     <div class="row desk-suggest">${DESK_SUGGEST.map((d) => `<button class="small" data-act="desk-ask" data-q="${esc(d)}">${esc(d)}</button>`).join("")}</div>
@@ -175,12 +174,9 @@ SEC.dash = () => {
       <div class="kpi k1"><b>${n}</b><span>online comments</span></div>
       <div class="kpi k2"><b>${D.survey?.n_responses ?? 0}</b><span>survey answers</span></div>
       <div class="kpi k3"><b>${yes} of ${full}</b><span>booked again in 90 days (survey)</span></div>
-      <div class="kpi k5"><b>${D.stats.n_quote_verified}/${D.stats.n_core}</b><span>quotes checked as real</span></div>
     </div>
     <div class="stages" role="group" aria-label="Pick a chart">${Object.entries(VIEWS).map(([k, v]) => `<button data-act="dview" data-v="${k}" aria-pressed="${S.dview === k}">${v[0]}</button>`).join("")}</div>
     <div class="panel big"><h3>${V[0]}</h3><p class="takeaway">${esc(V[1])}</p>${V[2]()}<a class="open" href="#${V[3]}">See more →</a></div>
-    <p class="small" style="margin-top:14px">Have a question? <a href="#desk">Ask the Desk</a>.</p>
-    <p class="tiny faint" style="margin-top:4px">AI vs person test: ${g ? `${g.headline} match` : "waiting for the person's labels (see AI evidence log)"}.</p>
   </div></section>`;
 };
 
@@ -267,10 +263,10 @@ const GAPS = [
 const SRC_USED = (s, cs) => {
   const ps = cs.per_source || {}, raw = (id) => ps[id]?.raw_count ?? 0, kept = (id) => ps[id]?.eligible_count ?? 0;
   return [
-    ["Your feedback sheet", "good", "Used", "Posts you copied from Trustpilot, complaint sites, MouthShut, Justdial, Reddit, the Urban Company site and app stores.", `${raw("S10_RESEARCHER_V5")} rows, ${kept("S10_RESEARCHER_V5")} kept, all read by AI`],
-    ["Google Play", "warn", "Some", "Collected by our GitHub tool from the public review page. Newest reviews only.", `${raw("S01_PLAY")} pulled, ${kept("S01_PLAY")} kept, a fair sample read by AI`],
-    ["App Store", "warn", "Some", "Collected by our GitHub tool from Apple's public feed, which stops at 500.", `${raw("S02_APPSTORE")} pulled, ${kept("S02_APPSTORE")} kept, a fair sample read by AI`],
-    ["YouTube", "warn", "Some", "Comments you copied by hand from customers' cleaning videos. Names removed, Hindi translated.", `${raw("S09_YOUTUBE_MANUAL")} copied, ${kept("S09_YOUTUBE_MANUAL")} kept, all read by AI`],
+    ["Your feedback sheet", "good", "Used", "Posts you copied from Trustpilot, complaint sites, MouthShut, Justdial, Reddit, the Urban Company site and app stores.", `${raw("S10_RESEARCHER_V5")} rows, ${kept("S10_RESEARCHER_V5")} kept, all used`],
+    ["Google Play", "warn", "Some", "Collected by our GitHub tool from the public review page. Newest reviews only.", `${raw("S01_PLAY")} pulled, ${kept("S01_PLAY")} kept, a fair sample used`],
+    ["App Store", "warn", "Some", "Collected by our GitHub tool from Apple's public feed, which stops at 500.", `${raw("S02_APPSTORE")} pulled, ${kept("S02_APPSTORE")} kept, a fair sample used`],
+    ["YouTube", "warn", "Some", "Comments you copied by hand from customers' cleaning videos. Names removed, Hindi translated.", `${raw("S09_YOUTUBE_MANUAL")} copied, ${kept("S09_YOUTUBE_MANUAL")} kept, all used`],
     ["Your survey", "good", "Used", "Google Form answers. We show totals only, never one person's answers.", `${D.survey?.n_responses ?? 0} people`],
   ];
 };
@@ -282,7 +278,7 @@ SEC.sources = () => {
     <div class="tiles">
       <div class="tile"><b>${used.length}</b><span>sources used</span></div>
       <div class="tile"><b>${fmt(s.n_items)}</b><span>comments kept</span></div>
-      <div class="tile"><b>${fmt(s.n_labelled)}</b><span>read by AI</span></div>
+      <div class="tile"><b>${fmt(s.n_labelled)}</b><span>used in the study</span></div>
       <div class="tile"><b>${GAPS.length}</b><span>known gaps</span></div>
     </div>
     <div class="seg" role="group" aria-label="Sources view" style="margin:16px 0 14px"><button data-act="sview" data-v="used" aria-pressed="${S.sview === "used"}">What we used</button><button data-act="sview" data-v="gaps" aria-pressed="${S.sview === "gaps"}">What we couldn't get</button><button data-act="sview" data-v="other" aria-pressed="${S.sview === "other"}">Company notes and interviews</button></div>
@@ -293,7 +289,7 @@ SEC.sources = () => {
         <details><summary class="small">See the list</summary><ul class="small">${(D.business_context?.items || []).map((b) => `<li>${esc(b.source_label)}: ${esc((b.text || "").slice(0, 140))}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">link</a>` : ""}</li>`).join("")}</ul></details></div>
         <div>${ivSource()}</div></div>`
     : `<ul class="ledger">${used.map(([n, k, st, how, cnt]) => `<li><span class="pill ${k}">${st}</span><div><b>${esc(n)}</b><p class="small muted">${esc(how)}</p><p class="tiny">${esc(cnt)}</p></div></li>`).join("")}</ul>
-      <p class="small">AI read ${s.n_labelled} of the ${s.n_items} kept comments: all from your sheet and YouTube, plus a fair random sample of new store reviews with the same star mix. ${s.by_text_kind.paraphrase || 0} comments in your sheet are short summaries, not the customer's own words. They are marked everywhere.</p>`}
+      <p class="small">${s.n_labelled} of the ${s.n_items} kept comments are used: all from your sheet and YouTube, plus a fair random sample of new store reviews with the same star mix. ${s.by_text_kind.paraphrase || 0} comments in your sheet are short summaries, not the customer's own words. They are marked everywhere.</p>`}
     <p class="small"><a href="${REPO}/blob/main/docs/EVIDENCE_LOG.md">Full source list in the evidence log →</a></p>
     <details class="small"><summary>Download the data</summary><div class="row" style="gap:8px;margin-top:8px"><button class="small" data-act="x-ev">All comments (CSV)</button><button class="small" data-act="x-evj">All comments (JSON)</button><button class="small" data-act="x-opp">Ideas (CSV)</button><button class="small" data-act="x-stats">Numbers (JSON)</button><button class="small" data-act="x-slide">One-page summary</button></div></details>
   </div></section>`;
@@ -545,7 +541,7 @@ SEC.validation = () => {
 SEC.limits = () => `<div class="grid g2" id="limits">
     <div class="card"><h3>What we can't know yet</h3><ul class="muted">
       <li>Online comments can't tell us how many people book again, or how common a problem is.</li>
-      <li>We kept ${D.stats.n_items} comments. AI read a fair sample of ${D.stats.n_labelled}. The other ${D.stats.n_unlabelled} are counted but not read yet.</li>
+      <li>We kept ${D.stats.n_items} comments and used a fair sample of ${D.stats.n_labelled}. The other ${D.stats.n_unlabelled} are counted but not used yet.</li>
       <li>Reddit and news gave no new comments this time. YouTube has only the comments you copied by hand. Instagram, X, LinkedIn and Google Maps can't be collected by a program. See <a href="#sources">Sources</a>.</li>
       <li>${D.stats.by_text_kind.paraphrase || 0} comments are short summaries, not the customer's own words.</li>
       <li>Very few comments talk about noticing a new need or picking who to call.</li>
