@@ -54,5 +54,19 @@
   "failures": [],
   "finished_at": "2026-12-09T21:04:16+00:00",
   "model_version": "claude-opus-5-5 (Claude Code session, batch run 2: stratified sample of store reviews)"
+ },
+ {
+  "run_id": "R20261209212112",
+  "started_at": "2026-12-09T21:21:12+00:00",
+  "backend": "import",
+  "prompt_version": "classify-v1.0",
+  "n_attempted": 12,
+  "n_ok": 12,
+  "n_failed": 0,
+  "n_schema_problems": 0,
+  "n_quote_unverified": 0,
+  "failures": [],
+  "finished_at": "2026-12-09T21:21:12+00:00",
+  "model_version": "claude-opus-5-5 (Claude Code session, run 3: hand-copied YouTube comments)"
  }
 ]

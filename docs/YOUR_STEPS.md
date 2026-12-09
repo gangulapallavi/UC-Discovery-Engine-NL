@@ -25,11 +25,12 @@ YouTube allows comment collection only through its official API. The key is free
 6. In your GitHub repo, go to **Settings** → **Secrets and variables** → **Actions** → **New repository secret**. For **Name**, type `YT_API_KEY`. For **Secret**, paste the key. Click **Add secret**.
 7. Run the "Collect public feedback" workflow again (Step 2). YouTube comments are now included. The key stays secret and is never shown on the site.
 
-## Step 2c: Comments you copy by hand (Instagram, LinkedIn, X, Google Maps)
+## Step 2c: Comments you copy by hand (YouTube, Instagram, LinkedIn, X, Google Maps)
 These sites don't allow automatic collection without a login, or they charge for it. You can still copy public comments yourself.
 1. Download `templates/manual_comments_template.csv` from the repo.
 2. Add one row per comment: the platform, the link, the date, the star rating if there is one, and the comment exactly as written. Leave out the person's name.
-3. Send the file in the chat. Claude imports it with the source marked, and removes any names or numbers left in.
+3. If there is no date, put what the site shows (like `2 months ago`) in the `age` column. Comments in Hindi or another language can stay as written.
+4. Send the file in the chat, or paste the comments. Claude imports it with `scripts/import_manual_comments.py`, removes names and @handles, adds an English translation, and drops comments older than 18 months.
 
 ## Step 3: Blind golden-set labelling (about 40 minutes)
 Do this on a laptop, after the site is live.

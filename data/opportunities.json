@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T21:04:16+00:00",
+ "built_at": "2026-12-09T21:21:13+00:00",
  "config_version": "opp-v1.1",
  "weights": {
   "evidence_strength": 0.3,
@@ -32,7 +32,7 @@
    "supporting_ids": [],
    "counter_ids": [],
    "n_support": 0,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {},
    "repeat_mix": {},
    "evidence_detail": {},
@@ -61,7 +61,7 @@
     "E12867D87"
    ],
    "n_support": 1,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {
     "trustpilot": 1
    },
@@ -102,7 +102,7 @@
    ],
    "counter_ids": [],
    "n_support": 4,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {
     "google_play": 1,
     "trustpilot": 2,
@@ -150,7 +150,7 @@
     "E4977D814"
    ],
    "n_support": 6,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {
     "google_play": 3,
     "uc_company_hosted": 2,
@@ -216,7 +216,7 @@
     "E4CC02D3E"
    ],
    "n_support": 17,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {
     "app_store": 2,
     "google_play": 12,
@@ -260,7 +260,7 @@
     "E5F96E740"
    ],
    "n_support": 0,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {},
    "repeat_mix": {},
    "evidence_detail": {},
@@ -283,6 +283,13 @@
    },
    "supporting_ids": [
     "EB3D96EAD",
+    "E2C9C2FFB",
+    "E92CF1BD2",
+    "E6C3A9AF0",
+    "E835AD2FB",
+    "EA3D452F1",
+    "E0C1ADE7E",
+    "E68B246E3",
     "E156DD857",
     "EC88B04B9",
     "EF97E6C0E",
@@ -299,26 +306,27 @@
     "E00ACD359"
    ],
    "counter_ids": [],
-   "n_support": 15,
-   "n_eligible": 635,
+   "n_support": 22,
+   "n_eligible": 647,
    "source_diversity": {
     "app_store": 1,
+    "youtube": 7,
     "google_play": 8,
     "trustpilot": 2,
     "reddit": 3,
     "mouthshut": 1
    },
    "repeat_mix": {
-    "unknown": 12,
+    "unknown": 19,
     "intent_not_to_return": 1,
     "explicit_non_repeat": 1,
     "completed_repeat": 1
    },
    "evidence_detail": {
-    "n_support": 15,
-    "n_sources": 5,
-    "share_explicit": 0.87,
-    "share_verbatim": 0.87,
+    "n_support": 22,
+    "n_sources": 6,
+    "share_explicit": 0.91,
+    "share_verbatim": 0.91,
     "counter_ratio": 0.0
    },
    "weighted_score": 18.0,
@@ -345,7 +353,7 @@
    ],
    "counter_ids": [],
    "n_support": 1,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {
     "google_play": 1
    },
@@ -389,6 +397,12 @@
     "EB5C1622B",
     "E9E0E97F3",
     "E00D8C0A3",
+    "E2C9C2FFB",
+    "EAF569A87",
+    "E285BB2AF",
+    "E026DE5C3",
+    "ED03DDD02",
+    "E0B49DE77",
     "E39A10710",
     "E937A2DD1",
     "ED47E7063",
@@ -531,10 +545,11 @@
     "E244AF795",
     "E4967030B"
    ],
-   "n_support": 128,
-   "n_eligible": 635,
+   "n_support": 134,
+   "n_eligible": 647,
    "source_diversity": {
     "app_store": 9,
+    "youtube": 6,
     "google_play": 60,
     "trustpilot": 39,
     "uc_company_hosted": 2,
@@ -545,17 +560,17 @@
     "justdial": 2
    },
    "repeat_mix": {
-    "unknown": 96,
-    "intent_not_to_return": 19,
+    "unknown": 101,
+    "intent_not_to_return": 20,
     "completed_repeat": 6,
     "explicit_non_repeat": 7
    },
    "evidence_detail": {
-    "n_support": 128,
-    "n_sources": 9,
+    "n_support": 134,
+    "n_sources": 10,
     "share_explicit": 0.96,
-    "share_verbatim": 0.68,
-    "counter_ratio": 0.16
+    "share_verbatim": 0.69,
+    "counter_ratio": 0.15
    },
    "weighted_score": 30.0,
    "dimensions_scored": [
@@ -599,6 +614,7 @@
     "E9E0E97F3",
     "E00D8C0A3",
     "E9AF4D223",
+    "E026DE5C3",
     "EDB820323",
     "E8AB61AEE",
     "E3D78664C",
@@ -746,10 +762,11 @@
     "E608F8EE6",
     "E12867D87"
    ],
-   "n_support": 161,
-   "n_eligible": 635,
+   "n_support": 162,
+   "n_eligible": 647,
    "source_diversity": {
     "app_store": 23,
+    "youtube": 1,
     "google_play": 95,
     "trustpilot": 36,
     "complaint_forum": 4,
@@ -758,14 +775,14 @@
     "justdial": 1
    },
    "repeat_mix": {
-    "unknown": 122,
+    "unknown": 123,
     "completed_repeat": 8,
     "intent_not_to_return": 22,
     "explicit_non_repeat": 9
    },
    "evidence_detail": {
-    "n_support": 161,
-    "n_sources": 7,
+    "n_support": 162,
+    "n_sources": 8,
     "share_explicit": 0.97,
     "share_verbatim": 0.75,
     "counter_ratio": 0.03
@@ -915,7 +932,7 @@
    ],
    "counter_ids": [],
    "n_support": 121,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {
     "app_store": 14,
     "google_play": 68,
@@ -954,11 +971,14 @@
     "customer_value": null,
     "customer_control": null,
     "feasibility": null,
-    "evidence_strength": 2
+    "evidence_strength": 3
    },
    "emergent": true,
    "constraint_note": "Changing how professionals work is out of scope; customer-side levers only (e.g. knowing what will be used on which surface).",
    "supporting_ids": [
+    "EAF569A87",
+    "E285BB2AF",
+    "E0B49DE77",
     "E41A8D1EA",
     "EB35D081D",
     "E0C6DA579",
@@ -975,25 +995,26 @@
     "E1F1C0D14"
    ],
    "counter_ids": [],
-   "n_support": 14,
-   "n_eligible": 635,
+   "n_support": 17,
+   "n_eligible": 647,
    "source_diversity": {
+    "youtube": 3,
     "trustpilot": 7,
     "reddit": 7
    },
    "repeat_mix": {
-    "unknown": 12,
+    "unknown": 15,
     "completed_repeat": 1,
     "explicit_non_repeat": 1
    },
    "evidence_detail": {
-    "n_support": 14,
-    "n_sources": 2,
+    "n_support": 17,
+    "n_sources": 3,
     "share_explicit": 1.0,
-    "share_verbatim": 0.5,
+    "share_verbatim": 0.59,
     "counter_ratio": 0.0
    },
-   "weighted_score": 12.0,
+   "weighted_score": 18.0,
    "dimensions_scored": [
     "evidence_strength"
    ],
@@ -1019,7 +1040,7 @@
    ],
    "counter_ids": [],
    "n_support": 2,
-   "n_eligible": 635,
+   "n_eligible": 647,
    "source_diversity": {
     "reddit": 1,
     "complaint_forum": 1
@@ -1071,6 +1092,11 @@
     "E6A0616B8",
     "E9A5B9760",
     "EA595C53B",
+    "E92CF1BD2",
+    "E6C3A9AF0",
+    "E835AD2FB",
+    "EA3D452F1",
+    "E0C1ADE7E",
     "E3CD82025",
     "E057A31A2",
     "E5F23D8AA",
@@ -1208,10 +1234,11 @@
     "E1D21CEA4",
     "E371476A9"
    ],
-   "n_support": 140,
-   "n_eligible": 635,
+   "n_support": 145,
+   "n_eligible": 647,
    "source_diversity": {
     "app_store": 16,
+    "youtube": 5,
     "google_play": 98,
     "trustpilot": 20,
     "complaint_forum": 3,
@@ -1219,14 +1246,14 @@
     "mouthshut": 2
    },
    "repeat_mix": {
-    "unknown": 109,
+    "unknown": 114,
     "intent_not_to_return": 18,
     "completed_repeat": 7,
     "explicit_non_repeat": 6
    },
    "evidence_detail": {
-    "n_support": 140,
-    "n_sources": 6,
+    "n_support": 145,
+    "n_sources": 7,
     "share_explicit": 0.97,
     "share_verbatim": 0.84,
     "counter_ratio": 0.06

@@ -83,7 +83,9 @@ check("evidence log: volume tiles use the real counts", vt.includes(String(Objec
 check("evidence log: no accuracy shown before human labels", (await p.locator(".gdot.empty").count()) === JSON.parse(fs.readFileSync("data/golden_set.json")).items.length && (await p.locator(".cm-c.empty").count()) === 9);
 await p.goto(base + "#validation"); await p.click('[data-act="vview"][data-v="fixes"]');
 check("evidence log: list of fixes present", (await p.locator("ol.corr li").count()) >= 5);
-check("interviews: listed as a source, empty until real interviews are imported", (await (async () => { await p.goto(base + "#method"); await p.click('[data-act="mview"][data-v="data"]'); return p.locator("#method").innerText(); })()).includes("Interviews: none added yet"));
+check("interviews: listed as a source, empty until real interviews are imported", (await (async () => { await p.goto(base + "#sources"); await p.click('[data-act="sview"][data-v="other"]'); return p.locator("#sources").innerText(); })()).includes("Interviews: none added yet"));
+check("sources: known gaps listed with reasons", (await (async () => { await p.goto(base + "#sources"); await p.click('[data-act="sview"][data-v="gaps"]'); return p.locator("#sources .ledger li").count(); })()) >= 8 && (await p.locator("#sources").innerText()).includes("Google Maps"));
+check("sources: hand-copied YouTube comments shown with English translation", (await (async () => { await p.goto(base + "#sources"); await p.click('[data-act="sview"][data-v="used"]'); return p.locator("#sources").innerText(); })()).includes("YouTube") && items.some((r) => r.platform === "youtube" && r.translation_en) && !JSON.stringify(items.filter((r) => r.platform === "youtube")).match(/@\w|Amitali/));
 
 // 3. Counts and keyboard
 const heroT = await p.locator("#dash").innerText();

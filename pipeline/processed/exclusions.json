@@ -1086,6 +1086,12 @@
   "published_at": "2026-12-03"
  },
  {
+  "evidence_id": "E35E0D1C6",
+  "source_id": "S01_PLAY",
+  "reason": "exact_duplicate",
+  "published_at": "2026-12-03"
+ },
+ {
   "evidence_id": "EF41CD730",
   "source_id": "S01_PLAY",
   "reason": "too_short_low_information",

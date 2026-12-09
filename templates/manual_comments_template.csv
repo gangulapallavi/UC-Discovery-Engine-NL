@@ -1,2 +1,2 @@
-platform,url,date,rating,comment
-instagram,https://www.instagram.com/p/EXAMPLE/,2026-11-02,,"(paste the public comment exactly as written, without the person's name)"
+platform,url,date,rating,comment,age,translation_en,context
+instagram,https://www.instagram.com/p/EXAMPLE/,2026-11-02,,"(paste the public comment exactly as written, without the person's name or @handle)",,"(English, if the comment is in another language)","(what the post or video was about, no names)"

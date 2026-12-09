@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-09T21:04:16+00:00",
+ "run_at": "2026-12-09T21:20:58+00:00",
  "window_start": "2025-06-17",
  "per_source": {
   "S02_APPSTORE": {
@@ -7,11 +7,15 @@
    "eligible_count": 432,
    "other_exclusions": 68
   },
+  "S09_YOUTUBE_MANUAL": {
+   "raw_count": 12,
+   "eligible_count": 12
+  },
   "S01_PLAY": {
    "raw_count": 4000,
    "other_exclusions": 1833,
-   "eligible_count": 2163,
-   "duplicate_count": 4
+   "eligible_count": 2162,
+   "duplicate_count": 5
   },
   "S10_RESEARCHER_V5": {
    "raw_count": 234,
@@ -21,7 +25,7 @@
  },
  "exclusion_reasons": {
   "too_short_low_information": 1905,
-  "exact_duplicate": 3,
+  "exact_duplicate": 4,
   "near_duplicate_of": 1,
   "removed_harmful_content": 1,
   "outside_window": 57
