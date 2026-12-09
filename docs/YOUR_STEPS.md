@@ -31,11 +31,11 @@ Labelling guide:
 ## Step 3b: Real interviews (later, when you have them)
 1. Interview 5 or 6 real customers who booked in the last six months. Include some who booked again within 90 days and some who didn't.
 2. Download `templates/interviews_template.csv` from the repo. Add one row per quote, using the customer's exact words, and set `consent` to `yes`. Write no names.
-3. Send the filled file in the chat. Claude runs `scripts/import_interviews.py`, which removes names, phone numbers and emails and rejects rows without consent or a real quote. The Interviews tab and Ask the Desk then update.
+3. Send the filled file in the chat. Claude runs `scripts/import_interviews.py`, which removes names, phone numbers and emails and rejects rows without consent or a real quote. They then appear under How it works → Survey and interviews, and in Ask the Desk.
 
 ## Step 4: Testing checklist (about 15 minutes)
 Open the site in an **incognito window**. Tick each item and note anything odd.
-- [ ] Desktop: the coloured tabs at the top switch views (Overview, Ask the Desk, Key findings, How it works, 8 answers, Journey, Who's different, Interviews, Opportunities, Bias, AI evidence log, Limits, Try it). Only one view shows at a time.
+- [ ] Desktop: the coloured tabs at the top switch views (Overview, Ask the Desk, Key findings, How it works, 8 answers, Journey, Who's different, Opportunities, Bias, AI evidence log, Limits, Try it). Only one view shows at a time.
 - [ ] Overview: the dashboard tiles and panels show real counts. Each panel's link opens its tab, and a question chip opens Ask the Desk with an answer.
 - [ ] Phone: everything is readable, nothing spills off the side, and the tab row scrolls sideways.
 - [ ] Ask the Desk: click each suggestion. Every answer has a bold headline, purple source tags, a "Confidence" line and "See the full analysis".
@@ -48,7 +48,7 @@ Open the site in an **incognito window**. Tick each item and note anything odd.
 - [ ] Try it: paste a review you write yourself (for example "My AC technician never came back for the follow-up, so I called the local guy") and click **Run the seven steps**. The model downloads (about 90 MB), then step 3 shows the review tagged and marked "live". Use Next to see each step.
 - [ ] Try it: upload a small CSV with a column named `review`. The columns are detected, and short or duplicate rows are removed.
 - [ ] AI evidence log: before you label, the dots show "?" and the matrix shows dashes. After you freeze your labels, the dots, bars, kappa, matrix and "Where it failed" cards fill in from your answers.
-- [ ] Interviews: says no interviews have been added yet, with the 3 steps and a template link.
+- [ ] How it works: under "Survey and interviews" it says no interviews yet, with a template link.
 - [ ] Footer downloads: each file opens (CSV in Excel or Sheets, JSON or Markdown in any editor). The evidence log link opens.
 
 Automated tests also run on every push (Actions → *Test*): unit tests, plus a browser test that checks every section, asks the Desk every suggested question, and downloads the real in-browser model to tag an unseen review.

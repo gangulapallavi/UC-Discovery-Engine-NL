@@ -195,7 +195,7 @@ A.bias = () => {
 };
 A.interviews = () => {
   const iv = C.interviews?.();
-  if (!iv) return { headline: "No interviews have been added yet.", lead: `The Desk answers from public feedback and the survey only. Real, consented interviews will appear in the Interviews tab once they're run. ${mChip("M-DATA")}`, bullets: [], confidence: conf("High", "No interview data is loaded."), evidence: [] };
+  if (!iv) return { headline: "No interviews have been added yet.", lead: `The Desk answers from public feedback and the survey only. Real, consented interviews will be added as another source (How it works) once they're run. ${mChip("M-DATA")}`, bullets: [], confidence: conf("High", "No interview data is loaded."), evidence: [] };
   const ids = [...new Set(iv.items.map((r) => r.interview_id))];
   return {
     headline: `${ids.length} real interview${ids.length === 1 ? "" : "s"} so far, with ${iv.items.length} quote${iv.items.length === 1 ? "" : "s"}.`,

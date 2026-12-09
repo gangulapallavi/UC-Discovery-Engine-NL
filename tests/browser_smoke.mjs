@@ -54,7 +54,7 @@ await p.fill("#desk-q", "How many reviews mention late arrival?"); await p.press
 check("desk: typed question routes to the matching theme", (await p.locator(".msg.desk").last().innerText()).includes("Slots, delays and cancellations"));
 await p.fill("#desk-q", "What did the interviews say?"); await p.press("#desk-q", "Enter");
 check("desk: says no interviews yet instead of inventing them", (await p.locator(".msg.desk").last().innerText()).includes("No interviews have been added yet"));
-check("interviews tab: empty slot until real interviews are imported", (await p.locator("#interviews").innerText()).includes("No interviews have been added yet"));
+check("interviews: listed as a source, empty until real interviews are imported", (await p.locator("#method").innerText()).includes("Interviews: none added yet"));
 await p.fill("#desk-q", "asdf qwerty zxcv"); await p.press("#desk-q", "Enter");
 check("desk: says so when the data doesn't cover a question", (await p.locator(".msg.desk").last().innerText()).includes("doesn't cover"));
 await p.fill("#desk-q", '<img src=x onerror="window.__xss=1"> why do people not come back?'); await p.press("#desk-q", "Enter");
