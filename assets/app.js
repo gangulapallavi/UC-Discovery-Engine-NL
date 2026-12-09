@@ -182,7 +182,7 @@ SEC.dash = () => {
     <div class="stages" role="group" aria-label="Pick a chart">${Object.entries(VIEWS).map(([k, v]) => `<button data-act="dview" data-v="${k}" aria-pressed="${S.dview === k}">${v[0]}</button>`).join("")}</div>
     <div class="panel big"><h3>${V[0]}</h3><p class="takeaway">${esc(V[1])}</p>${V[2]()}<a class="open" href="#${V[3]}">See more →</a></div>
     <p class="small" style="margin-top:14px">Have a question? <a href="#desk">Ask the Desk</a>.</p>
-    <p class="tiny faint" style="margin-top:4px">AI vs person test: ${g ? `${g.headline} match` : "waiting for the person's labels (see AI check)"}.</p>
+    <p class="tiny faint" style="margin-top:4px">AI vs person test: ${g ? `${g.headline} match` : "waiting for the person's labels (see AI evidence log)"}.</p>
   </div></section>`;
 };
 
@@ -299,6 +299,7 @@ SEC.sources = () => {
     : `<ul class="ledger">${used.map(([n, k, st, how, cnt]) => `<li><span class="pill ${k}">${st}</span><div><b>${esc(n)}</b><p class="small muted">${esc(how)}</p><p class="tiny">${esc(cnt)}</p></div></li>`).join("")}</ul>
       <p class="small">AI read ${s.n_labelled} of the ${s.n_items} kept comments: all from your sheet and YouTube, plus a fair random sample of new store reviews with the same star mix. ${s.by_text_kind.paraphrase || 0} comments in your sheet are short summaries, not the customer's own words. They are marked everywhere.</p>`}
     <p class="small"><a href="${REPO}/blob/main/docs/EVIDENCE_LOG.md">Full source list in the evidence log →</a></p>
+    <details class="small"><summary>Download the data</summary><div class="row" style="gap:8px;margin-top:8px"><button class="small" data-act="x-ev">All comments (CSV)</button><button class="small" data-act="x-evj">All comments (JSON)</button><button class="small" data-act="x-opp">Ideas (CSV)</button><button class="small" data-act="x-stats">Numbers (JSON)</button><button class="small" data-act="x-slide">One-page summary</button></div></details>
   </div></section>`;
 };
 
@@ -530,7 +531,7 @@ SEC.validation = () => {
         ${multi("secondary_themes", themeIds, cur.secondary_themes, tl)}${multi("alternatives", D.taxonomy.alternatives, cur.alternatives)}</div>`; }).join("")}
       <div class="row" style="margin-top:18px"><button class="primary" data-act="freeze" ${done < nG ? "disabled" : ""}>Lock my labels and show the AI's</button><button data-act="g-template">Use a spreadsheet instead</button><button class="ghost" data-act="g-reset">Clear</button></div></details>`;
   return `<section class="block" id="validation"><div class="wrap">
-    <p class="eyebrow">AI check (AI evidence log)</p>
+    <p class="eyebrow">AI evidence log</p>
     <h2>Can we trust the AI? Our checks</h2>
     <div class="tiles">
       <div class="tile"><b>${read || st.n_items}</b><span>rows read</span></div>
@@ -538,7 +539,7 @@ SEC.validation = () => {
       <div class="tile"><b>${tagged}</b><span>labelled by AI${run ? ` (${esc(run.prompt_version)})` : ""}</span></div>
       <div class="tile"><b>${st.n_quote_verified}/${st.n_core}</b><span>quotes found in the real comment</span></div>
     </div>
-    <div class="seg" role="group" aria-label="AI check view" style="margin:20px 0 16px"><button data-act="vview" data-v="score" aria-pressed="${S.vview === "score"}">Person vs AI test</button><button data-act="vview" data-v="fails" aria-pressed="${S.vview === "fails"}">Where the AI went wrong</button><button data-act="vview" data-v="fixes" aria-pressed="${S.vview === "fixes"}">Fixes we made (${corr.length})</button></div>
+    <div class="seg" role="group" aria-label="AI evidence log view" style="margin:20px 0 16px"><button data-act="vview" data-v="score" aria-pressed="${S.vview === "score"}">Person vs AI test</button><button data-act="vview" data-v="fails" aria-pressed="${S.vview === "fails"}">Where the AI went wrong</button><button data-act="vview" data-v="fixes" aria-pressed="${S.vview === "fixes"}">Fixes we made (${corr.length})</button></div>
     ${S.vview === "score" ? `<div class="grid g2">${golden}${matrix}</div>${form}` : S.vview === "fails" ? failed : `
     <ol class="corr">${corr.map(([t, d, more]) => `<li><details><summary><span><strong>${t}</strong><span class="small muted">${d}</span></span><span class="det">More →</span></summary><p class="small">${more}</p></details></li>`).join("")}</ol>
     `}
@@ -653,11 +654,7 @@ function renderLab() {
     <div class="card">${panels[LAB.view]()}<div class="row" style="margin-top:16px;justify-content:space-between"><button data-act="lab-back" ${LAB.view === 0 ? "disabled" : ""}>← Back</button><button class="primary" data-act="lab-next" ${LAB.view >= last ? "disabled" : ""}>Next →</button></div></div>`;
 }
 
-SEC.foot = () => `<footer class="foot"><div class="wrap">
-  <div class="row" style="gap:8px;margin-bottom:14px"><strong style="margin-right:8px">Download</strong>
-    <button class="small" data-act="x-ev">All comments (CSV)</button><button class="small" data-act="x-evj">All comments (JSON)</button><button class="small" data-act="x-opp">Ideas (CSV)</button><button class="small" data-act="x-stats">Numbers (JSON)</button><button class="small" data-act="x-slide">One-page summary</button></div>
-  <p>A student project for a NextLeap case study. Not linked to Urban Company. We used only public pages, never pages that need a login. Names and contact details are hidden. Survey answers are shown only as totals. <a href="${REPO}/blob/main/docs/EVIDENCE_LOG.md">AI evidence log</a> · <a href="${REPO}">Code</a></p>
-</div></footer>`;
+
 
 // ======================================================= render + events
 // Views: 5 main tabs, each with a few sub-tabs. One view at a time, so people switch instead of scrolling.
@@ -666,10 +663,10 @@ const TABS = [
   ["ask", "Ask the Desk", "c5", [["desk", "Ask a question", ["desk"]], ["lab", "Add your own data", ["lab"]]]],
   ["found", "What we found", "c2", [["findings", "Main points", ["findings"]], ["questions", "Key questions", ["questions"]], ["journey", "Journey", ["journey"]], ["segments", "Groups", ["segments"]]]],
   ["ideas", "Ideas", "c4", [["opportunities", "Ideas", ["opportunities"]]]],
-  ["how", "How we know", "c3", [["method", "Method", ["method"]], ["sources", "Sources", ["sources"]], ["validation", "AI check", ["validation"]], ["caveats", "Limits", ["caveats"]]]],
+  ["how", "How we know", "c3", [["method", "Method", ["method"]], ["sources", "Sources", ["sources"]], ["validation", "AI evidence log", ["validation"]], ["caveats", "Limits", ["caveats"]]]],
 ];
 const SUBS = TABS.flatMap(([main, , col, subs]) => subs.map(([id, label, secs]) => ({ main, id, label, secs, col })));
-const ORDER = [...SUBS.flatMap((x) => x.secs), "foot"];
+const ORDER = [...SUBS.flatMap((x) => x.secs)];
 const ALIAS = { overview: "home", summary: "home", top: "home", dash: "home", bias: "caveats", limits: "caveats", ask: "desk", found: "findings", ideas: "opportunities", how: "method" };
 const subOf = (id) => SUBS.find((x) => x.id === id || x.secs.includes(id));
 function render(only) {
@@ -677,7 +674,7 @@ function render(only) {
   if (!only) {
     page.innerHTML = TABS.map(([main, , col, subs]) => `<div class="view ${col}" data-view="${main}" role="tabpanel" hidden>
       ${subs.length > 1 ? `<div class="subtabs wrap" role="tablist" aria-label="Sub-sections">${subs.map(([id, label]) => `<a href="#${id}" data-sub="${id}" role="tab">${label}</a>`).join("")}</div>` : ""}
-      ${subs.map(([id, , secs]) => `<div class="subview" data-subview="${id}" hidden>${secs.map((k) => `<div data-sec="${k}">${safe(k)}</div>`).join("")}</div>`).join("")}</div>`).join("") + `<div data-sec="foot">${safe("foot")}</div>`;
+      ${subs.map(([id, , secs]) => `<div class="subview" data-subview="${id}" hidden>${secs.map((k) => `<div data-sec="${k}">${safe(k)}</div>`).join("")}</div>`).join("")}</div>`).join("");
     $("#nav").innerHTML = TABS.map(([main, label, col, subs]) => `<li><a href="#${subs[0][0]}" class="${col}" data-tab="${main}" role="tab">${label}</a></li>`).join("");
     showTab(); return;
   }

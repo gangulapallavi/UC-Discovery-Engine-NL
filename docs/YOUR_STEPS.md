@@ -34,7 +34,7 @@ These sites don't allow automatic collection without a login, or they charge for
 
 ## Step 3: Blind golden-set labelling (about 40 minutes)
 Do this on a laptop, after the site is live.
-1. Open the site and click **How we know** in the top menu, then the **AI check** sub-tab, then open **Label the 20 golden-set items yourself**.
+1. Open the site and click **How we know** in the top menu, then the **AI evidence log** sub-tab, then open **Label the 20 golden-set items yourself**.
 2. For each of the 20 items, choose *repeat status*, *primary theme* and *sentiment*, and tick any *secondary themes* and *alternatives* that apply. Use your own judgement. **Before you finish, don't open evidence drawers or Ask the Desk sources**, because they show the AI's labels.
 3. When all 20 are done, click **Freeze my labels and reveal the engine's**. Labels cannot be changed after this.
 4. Click **Download frozen labels (JSON)** and **Download comparison (CSV)**, then send both files in the project chat.
