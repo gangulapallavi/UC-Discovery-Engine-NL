@@ -23,7 +23,7 @@ anchor booking.** Part 1 of a NextLeap Product Management case. Independent stud
 ## AI: everything runs on GitHub Pages
 No server, no API keys. Models download from the public Hugging Face hub and run in the visitor's browser:
 - `Xenova/nli-deberta-v3-xsmall` (zero-shot classification, CPU) and `Xenova/all-MiniLM-L6-v2` (embeddings), via Transformers.js 4.3.2.
-- `Qwen2.5-1.5B-Instruct` or `Llama-3.2-1B-Instruct` via WebLLM 0.2.89. This needs WebGPU (desktop Chrome or Edge). Without it, the assistant runs in a clearly labelled evidence-only mode.
+- `Qwen2.5-1.5B-Instruct` or `Llama-3.2-1B-Instruct` via WebLLM 0.2.89. This needs WebGPU (desktop Chrome or Edge). Ask the Desk always answers from computed evidence; the model only rewrites that answer when WebGPU is available.
 - The batch labels in `data/evidence.json` were produced by Claude (claude-opus-5-5) in a logged session under `prompts/classify_v1.md`, then validated by `scripts/classify.py`. See `data/run_log.json`.
 
 ## Run locally

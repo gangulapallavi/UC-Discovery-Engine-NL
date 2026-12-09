@@ -40,8 +40,13 @@ def main():
             for v in vals:
                 for part in (split_multi(v) if multi else [v]): cnt[part.strip()] += 1
             q["type"] = "multi_select" if multi else "single_select"; q["counts"] = dict(cnt.most_common())
-            if c != ret_col and not multi and vals.nunique() <= 8:
-                q["by_return_status"] = {str(k): dict(collections.Counter(g[c].dropna().astype(str).str.strip())) for k, g in df.groupby(ret_col)}
+            if c != ret_col and vals.nunique() <= 40:
+                q["by_return_status"] = {}
+                for k, g in df.groupby(ret_col):
+                    cc = collections.Counter()
+                    for v in g[c].dropna().astype(str).str.strip():
+                        for part in (split_multi(v) if multi else [v]): cc[part.strip()] += 1
+                    q["by_return_status"][str(k)] = {"n": int(len(g)), "counts": dict(cc.most_common())}
         questions.append(q)
     write_json(SITE_DATA / "survey.json", {"source_id": "S20_SURVEY", "label": "Researcher screening survey (Google Form)", "n_responses": int(len(df)),
                "built_at": now_iso(), "privacy": "Names and timestamps removed; aggregate counts only.",

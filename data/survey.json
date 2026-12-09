@@ -2,7 +2,7 @@
  "source_id": "S20_SURVEY",
  "label": "Researcher screening survey (Google Form)",
  "n_responses": 28,
- "built_at": "2026-12-09T19:25:06+00:00",
+ "built_at": "2026-12-09T19:41:53+00:00",
  "privacy": "Names and timestamps removed; aggregate counts only.",
  "caveat": "Small convenience sample, self-reported. Use to shape interviews and hypotheses, not to estimate the 90-day rate.",
  "return_question": "After this booking, did you complete another Urban Company booking within the following 90 days?",
@@ -19,27 +19,42 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "28–32 years": 2,
-     "23–27 years": 2
+     "n": 4,
+     "counts": {
+      "28–32 years": 2,
+      "23–27 years": 2
+     }
     },
     "No": {
-     "23–27 years": 3,
-     "28–32 years": 4,
-     "33–40 years": 2
+     "n": 9,
+     "counts": {
+      "28–32 years": 4,
+      "23–27 years": 3,
+      "33–40 years": 2
+     }
     },
     "The full 90 days have not passed yet": {
-     "28–32 years": 2,
-     "33–40 years": 1,
-     "23–27 years": 2
+     "n": 5,
+     "counts": {
+      "28–32 years": 2,
+      "23–27 years": 2,
+      "33–40 years": 1
+     }
     },
     "Yes — a different core service category": {
-     "28–32 years": 5,
-     "23–27 years": 1,
-     "33–40 years": 1
+     "n": 7,
+     "counts": {
+      "28–32 years": 5,
+      "23–27 years": 1,
+      "33–40 years": 1
+     }
     },
     "Yes — same service category": {
-     "28–32 years": 2,
-     "33–40 years": 1
+     "n": 3,
+     "counts": {
+      "28–32 years": 2,
+      "33–40 years": 1
+     }
     }
    }
   },
@@ -54,21 +69,36 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "Yes": 3,
-     "No": 1
+     "n": 4,
+     "counts": {
+      "Yes": 3,
+      "No": 1
+     }
     },
     "No": {
-     "Yes": 7,
-     "No": 2
+     "n": 9,
+     "counts": {
+      "Yes": 7,
+      "No": 2
+     }
     },
     "The full 90 days have not passed yet": {
-     "Yes": 5
+     "n": 5,
+     "counts": {
+      "Yes": 5
+     }
     },
     "Yes — a different core service category": {
-     "Yes": 7
+     "n": 7,
+     "counts": {
+      "Yes": 7
+     }
     },
     "Yes — same service category": {
-     "Yes": 3
+     "n": 3,
+     "counts": {
+      "Yes": 3
+     }
     }
    }
   },
@@ -84,28 +114,43 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "1–3 months ago": 2,
-     "3–6 months ago": 1,
-     "Within the last 30 days": 1
+     "n": 4,
+     "counts": {
+      "1–3 months ago": 2,
+      "3–6 months ago": 1,
+      "Within the last 30 days": 1
+     }
     },
     "No": {
-     "3–6 months ago": 7,
-     "Within the last 30 days": 1,
-     "1–3 months ago": 1
+     "n": 9,
+     "counts": {
+      "3–6 months ago": 7,
+      "Within the last 30 days": 1,
+      "1–3 months ago": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "1–3 months ago": 2,
-     "Within the last 30 days": 3
+     "n": 5,
+     "counts": {
+      "Within the last 30 days": 3,
+      "1–3 months ago": 2
+     }
     },
     "Yes — a different core service category": {
-     "Within the last 30 days": 4,
-     "1–3 months ago": 2,
-     "3–6 months ago": 1
+     "n": 7,
+     "counts": {
+      "Within the last 30 days": 4,
+      "1–3 months ago": 2,
+      "3–6 months ago": 1
+     }
     },
     "Yes — same service category": {
-     "Within the last 30 days": 1,
-     "1–3 months ago": 1,
-     "3–6 months ago": 1
+     "n": 3,
+     "counts": {
+      "Within the last 30 days": 1,
+      "1–3 months ago": 1,
+      "3–6 months ago": 1
+     }
     }
    }
   },
@@ -125,26 +170,41 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "Deep cleaning / bathroom or kitchen cleaning": 4
+     "n": 4,
+     "counts": {
+      "Deep cleaning / bathroom or kitchen cleaning": 4
+     }
     },
     "No": {
-     "Deep cleaning / bathroom or kitchen cleaning": 7,
-     "Other core service": 1,
-     "Appliance repair": 1
+     "n": 9,
+     "counts": {
+      "Deep cleaning / bathroom or kitchen cleaning": 7,
+      "Other core service": 1,
+      "Appliance repair": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "Deep cleaning / bathroom or kitchen cleaning": 4,
-     "Salon / beauty at home": 1
+     "n": 5,
+     "counts": {
+      "Deep cleaning / bathroom or kitchen cleaning": 4,
+      "Salon / beauty at home": 1
+     }
     },
     "Yes — a different core service category": {
-     "Plumbing": 2,
-     "Salon / beauty at home": 1,
-     "AC servicing or repair": 1,
-     "Deep cleaning / bathroom or kitchen cleaning": 2,
-     "Electrical work": 1
+     "n": 7,
+     "counts": {
+      "Plumbing": 2,
+      "Deep cleaning / bathroom or kitchen cleaning": 2,
+      "Salon / beauty at home": 1,
+      "AC servicing or repair": 1,
+      "Electrical work": 1
+     }
     },
     "Yes — same service category": {
-     "Deep cleaning / bathroom or kitchen cleaning": 3
+     "n": 3,
+     "counts": {
+      "Deep cleaning / bathroom or kitchen cleaning": 3
+     }
     }
    }
   },
@@ -161,29 +221,44 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "2–3": 1,
-     "1": 1,
-     "7 or more": 1,
-     "4–6": 1
+     "n": 4,
+     "counts": {
+      "2–3": 1,
+      "1": 1,
+      "7 or more": 1,
+      "4–6": 1
+     }
     },
     "No": {
-     "1": 3,
-     "2–3": 4,
-     "7 or more": 2
+     "n": 9,
+     "counts": {
+      "2–3": 4,
+      "1": 3,
+      "7 or more": 2
+     }
     },
     "The full 90 days have not passed yet": {
-     "4–6": 1,
-     "2–3": 2,
-     "7 or more": 2
+     "n": 5,
+     "counts": {
+      "2–3": 2,
+      "7 or more": 2,
+      "4–6": 1
+     }
     },
     "Yes — a different core service category": {
-     "4–6": 1,
-     "7 or more": 3,
-     "2–3": 3
+     "n": 7,
+     "counts": {
+      "7 or more": 3,
+      "2–3": 3,
+      "4–6": 1
+     }
     },
     "Yes — same service category": {
-     "7 or more": 2,
-     "2–3": 1
+     "n": 3,
+     "counts": {
+      "7 or more": 2,
+      "2–3": 1
+     }
     }
    }
   },
@@ -216,26 +291,41 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "Bengaluru": 3,
-     "Noida": 1
+     "n": 4,
+     "counts": {
+      "Bengaluru": 3,
+      "Noida": 1
+     }
     },
     "No": {
-     "Bengaluru": 7,
-     "Pune": 1,
-     "Greater Noida": 1
+     "n": 9,
+     "counts": {
+      "Bengaluru": 7,
+      "Pune": 1,
+      "Greater Noida": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "Gurugram": 1,
-     "Bengaluru": 2,
-     "Hyderabad": 1,
-     "Mumbai": 1
+     "n": 5,
+     "counts": {
+      "Bengaluru": 2,
+      "Gurugram": 1,
+      "Hyderabad": 1,
+      "Mumbai": 1
+     }
     },
     "Yes — a different core service category": {
-     "Bengaluru": 5,
-     "Hyderabad": 2
+     "n": 7,
+     "counts": {
+      "Bengaluru": 5,
+      "Hyderabad": 2
+     }
     },
     "Yes — same service category": {
-     "Bengaluru": 3
+     "n": 3,
+     "counts": {
+      "Bengaluru": 3
+     }
     }
    }
   },
@@ -254,32 +344,47 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "I live with my partner / spouse": 2,
-     "Family with elders": 2
+     "n": 4,
+     "counts": {
+      "I live with my partner / spouse": 2,
+      "Family with elders": 2
+     }
     },
     "No": {
-     "I live with my partner / spouse": 2,
-     "Shared flat / roommates": 1,
-     "Family with elders": 4,
-     "I live alone": 1,
-     "Family with children": 1
+     "n": 9,
+     "counts": {
+      "Family with elders": 4,
+      "I live with my partner / spouse": 2,
+      "Shared flat / roommates": 1,
+      "I live alone": 1,
+      "Family with children": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "I live with my partner / spouse": 2,
-     "Family with children": 1,
-     "Family with elders": 2
+     "n": 5,
+     "counts": {
+      "I live with my partner / spouse": 2,
+      "Family with elders": 2,
+      "Family with children": 1
+     }
     },
     "Yes — a different core service category": {
-     "I live alone": 1,
-     "Shared flat / roommates": 1,
-     "Other": 1,
-     "Family with elders": 3,
-     "Family with children": 1
+     "n": 7,
+     "counts": {
+      "Family with elders": 3,
+      "I live alone": 1,
+      "Shared flat / roommates": 1,
+      "Other": 1,
+      "Family with children": 1
+     }
     },
     "Yes — same service category": {
-     "I live alone": 1,
-     "Family with elders": 1,
-     "Family with children": 1
+     "n": 3,
+     "counts": {
+      "I live alone": 1,
+      "Family with elders": 1,
+      "Family with children": 1
+     }
     }
    }
   },
@@ -293,6 +398,50 @@
     "Yes, one other need": 8,
     "I’m not sure / can’t remember": 6,
     "Yes, two or more needs": 5
+   },
+   "by_return_status": {
+    "I’m not sure / can’t remember": {
+     "n": 4,
+     "counts": {
+      "No other need came up": 1,
+      "Yes, one other need": 1,
+      "Yes, two or more needs": 1,
+      "I’m not sure / can’t remember": 1
+     }
+    },
+    "No": {
+     "n": 9,
+     "counts": {
+      "No other need came up": 5,
+      "Yes, one other need": 2,
+      "I’m not sure / can’t remember": 2
+     }
+    },
+    "The full 90 days have not passed yet": {
+     "n": 5,
+     "counts": {
+      "Yes, one other need": 2,
+      "No other need came up": 2,
+      "I’m not sure / can’t remember": 1
+     }
+    },
+    "Yes — a different core service category": {
+     "n": 7,
+     "counts": {
+      "Yes, two or more needs": 3,
+      "Yes, one other need": 2,
+      "I’m not sure / can’t remember": 1,
+      "No other need came up": 1
+     }
+    },
+    "Yes — same service category": {
+     "n": 3,
+     "counts": {
+      "Yes, one other need": 1,
+      "Yes, two or more needs": 1,
+      "I’m not sure / can’t remember": 1
+     }
+    }
    }
   },
   {
@@ -309,27 +458,42 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "Did it myself / household handled it": 2,
-     "Booked Urban Company again": 1,
-     "Used another app / platform": 1
+     "n": 4,
+     "counts": {
+      "Did it myself / household handled it": 2,
+      "Booked Urban Company again": 1,
+      "Used another app / platform": 1
+     }
     },
     "No": {
-     "Did it myself / household handled it": 3,
-     "Postponed it / did not get it done": 2,
-     "Booked Urban Company again": 2,
-     "Used a local technician / regular provider / maid": 2
+     "n": 9,
+     "counts": {
+      "Did it myself / household handled it": 3,
+      "Postponed it / did not get it done": 2,
+      "Booked Urban Company again": 2,
+      "Used a local technician / regular provider / maid": 2
+     }
     },
     "The full 90 days have not passed yet": {
-     "Booked Urban Company again": 3,
-     "Used a local technician / regular provider / maid": 1,
-     "Did it myself / household handled it": 1
+     "n": 5,
+     "counts": {
+      "Booked Urban Company again": 3,
+      "Used a local technician / regular provider / maid": 1,
+      "Did it myself / household handled it": 1
+     }
     },
     "Yes — a different core service category": {
-     "Booked Urban Company again": 6,
-     "Used a local technician / regular provider / maid": 1
+     "n": 7,
+     "counts": {
+      "Booked Urban Company again": 6,
+      "Used a local technician / regular provider / maid": 1
+     }
     },
     "Yes — same service category": {
-     "Booked Urban Company again": 3
+     "n": 3,
+     "counts": {
+      "Booked Urban Company again": 3
+     }
     }
    }
   },
@@ -347,30 +511,45 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "We decide together": 2,
-     "I identify the need and arrange the service": 1,
-     "My spouse / partner usually decides and arranges it": 1
+     "n": 4,
+     "counts": {
+      "We decide together": 2,
+      "I identify the need and arrange the service": 1,
+      "My spouse / partner usually decides and arranges it": 1
+     }
     },
     "No": {
-     "We decide together": 1,
-     "I identify the need and arrange the service": 5,
-     "My parents / elders usually decide and arrange it": 2,
-     "Someone else identifies the need, but I arrange it": 1
+     "n": 9,
+     "counts": {
+      "I identify the need and arrange the service": 5,
+      "My parents / elders usually decide and arrange it": 2,
+      "We decide together": 1,
+      "Someone else identifies the need, but I arrange it": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "I identify the need and arrange the service": 3,
-     "We decide together": 1,
-     "My parents / elders usually decide and arrange it": 1
+     "n": 5,
+     "counts": {
+      "I identify the need and arrange the service": 3,
+      "We decide together": 1,
+      "My parents / elders usually decide and arrange it": 1
+     }
     },
     "Yes — a different core service category": {
-     "I identify the need and arrange the service": 2,
-     "We decide together": 2,
-     "My parents / elders usually decide and arrange it": 2,
-     "Someone else identifies the need, but I arrange it": 1
+     "n": 7,
+     "counts": {
+      "I identify the need and arrange the service": 2,
+      "We decide together": 2,
+      "My parents / elders usually decide and arrange it": 2,
+      "Someone else identifies the need, but I arrange it": 1
+     }
     },
     "Yes — same service category": {
-     "I identify the need and arrange the service": 2,
-     "My spouse / partner usually decides and arranges it": 1
+     "n": 3,
+     "counts": {
+      "I identify the need and arrange the service": 2,
+      "My spouse / partner usually decides and arranges it": 1
+     }
     }
    }
   },
@@ -391,6 +570,70 @@
     "Other": 3,
     "Painting": 1,
     "No other service needs": 1
+   },
+   "by_return_status": {
+    "I’m not sure / can’t remember": {
+     "n": 4,
+     "counts": {
+      "Deep cleaning": 4,
+      "Bathroom / kitchen cleaning": 3,
+      "AC service or repair": 2,
+      "Other": 1,
+      "Salon / beauty at home": 1
+     }
+    },
+    "No": {
+     "n": 9,
+     "counts": {
+      "Deep cleaning": 5,
+      "Appliance repair (washing machine, fridge, RO, etc.)": 5,
+      "Bathroom / kitchen cleaning": 4,
+      "Plumbing": 2,
+      "Electrical work": 2,
+      "Carpentry": 2,
+      "Salon / beauty at home": 2,
+      "Painting": 1,
+      "AC service or repair": 1,
+      "No other service needs": 1
+     }
+    },
+    "The full 90 days have not passed yet": {
+     "n": 5,
+     "counts": {
+      "Deep cleaning": 4,
+      "Bathroom / kitchen cleaning": 4,
+      "Salon / beauty at home": 2,
+      "AC service or repair": 1,
+      "Electrical work": 1,
+      "Plumbing": 1
+     }
+    },
+    "Yes — a different core service category": {
+     "n": 7,
+     "counts": {
+      "Bathroom / kitchen cleaning": 7,
+      "Deep cleaning": 5,
+      "Plumbing": 4,
+      "Electrical work": 4,
+      "AC service or repair": 4,
+      "Salon / beauty at home": 4,
+      "Appliance repair (washing machine, fridge, RO, etc.)": 1,
+      "Other": 1
+     }
+    },
+    "Yes — same service category": {
+     "n": 3,
+     "counts": {
+      "Bathroom / kitchen cleaning": 3,
+      "Deep cleaning": 2,
+      "Plumbing": 2,
+      "Electrical work": 1,
+      "Appliance repair (washing machine, fridge, RO, etc.)": 1,
+      "Carpentry": 1,
+      "Other": 1,
+      "AC service or repair": 1
+     }
+    }
    }
   },
   {
@@ -408,32 +651,47 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "I did it myself": 1,
-     "A local person I already knew": 1,
-     "Urban Company": 1,
-     "Another app / online platform": 1
+     "n": 4,
+     "counts": {
+      "I did it myself": 1,
+      "A local person I already knew": 1,
+      "Urban Company": 1,
+      "Another app / online platform": 1
+     }
     },
     "No": {
-     "Not applicable — no other need": 2,
-     "Urban Company": 2,
-     "Another app / online platform": 1,
-     "A local person I already knew": 4
+     "n": 9,
+     "counts": {
+      "A local person I already knew": 4,
+      "Not applicable — no other need": 2,
+      "Urban Company": 2,
+      "Another app / online platform": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "Society / building staff arranged someone": 1,
-     "A local person I already knew": 1,
-     "Another app / online platform": 1,
-     "Urban Company": 1,
-     "I did it myself": 1
+     "n": 5,
+     "counts": {
+      "Society / building staff arranged someone": 1,
+      "A local person I already knew": 1,
+      "Another app / online platform": 1,
+      "Urban Company": 1,
+      "I did it myself": 1
+     }
     },
     "Yes — a different core service category": {
-     "A local person I already knew": 3,
-     "Urban Company": 2,
-     "Not applicable — no other need": 2
+     "n": 7,
+     "counts": {
+      "A local person I already knew": 3,
+      "Urban Company": 2,
+      "Not applicable — no other need": 2
+     }
     },
     "Yes — same service category": {
-     "Urban Company": 2,
-     "I did it myself": 1
+     "n": 3,
+     "counts": {
+      "Urban Company": 2,
+      "I did it myself": 1
+     }
     }
    }
   },
@@ -452,6 +710,57 @@
     "App reliability, service coverage or access": 3,
     "Materials, products or property damage": 2,
     "Support / communication / issue resolution": 1
+   },
+   "by_return_status": {
+    "I’m not sure / can’t remember": {
+     "n": 4,
+     "counts": {
+      "No issues faced": 2,
+      "Trust, safety or professional conduct": 1,
+      "Other": 1,
+      "Booking reliability or scheduling": 1
+     }
+    },
+    "No": {
+     "n": 9,
+     "counts": {
+      "No issues faced": 6,
+      "Other": 2,
+      "Service quality or incomplete work": 1,
+      "App reliability, service coverage or access": 1,
+      "Pricing, billing or payment transparency": 1
+     }
+    },
+    "The full 90 days have not passed yet": {
+     "n": 5,
+     "counts": {
+      "No issues faced": 3,
+      "Pricing, billing or payment transparency": 1,
+      "App reliability, service coverage or access": 1,
+      "Support / communication / issue resolution": 1,
+      "Booking reliability or scheduling": 1
+     }
+    },
+    "Yes — a different core service category": {
+     "n": 7,
+     "counts": {
+      "Pricing, billing or payment transparency": 3,
+      "Booking reliability or scheduling": 3,
+      "Service quality or incomplete work": 2,
+      "Trust, safety or professional conduct": 2,
+      "Materials, products or property damage": 2,
+      "No issues faced": 1
+     }
+    },
+    "Yes — same service category": {
+     "n": 3,
+     "counts": {
+      "No issues faced": 2,
+      "Booking reliability or scheduling": 1,
+      "Trust, safety or professional conduct": 1,
+      "App reliability, service coverage or access": 1
+     }
+    }
    }
   },
   {
@@ -468,6 +777,60 @@
     "Materials, products or property damage": 3,
     "App reliability, service coverage or access": 2,
     "Booking reliability or scheduling": 2
+   },
+   "by_return_status": {
+    "I’m not sure / can’t remember": {
+     "n": 4,
+     "counts": {
+      "None of these": 2,
+      "Trust, safety or professional conduct": 1,
+      "Pricing, billing or payment transparency": 1,
+      "Booking reliability or scheduling": 1
+     }
+    },
+    "No": {
+     "n": 9,
+     "counts": {
+      "Pricing, billing or payment transparency": 4,
+      "None of these": 3,
+      "Trust, safety or professional conduct": 3,
+      "Booking reliability or scheduling": 1,
+      "Service quality or incomplete work": 1,
+      "App reliability, service coverage or access": 1,
+      "Materials, products or property damage": 1
+     }
+    },
+    "The full 90 days have not passed yet": {
+     "n": 5,
+     "counts": {
+      "Support / communication / issue resolution": 3,
+      "Trust, safety or professional conduct": 3,
+      "Pricing, billing or payment transparency": 2,
+      "Service quality or incomplete work": 1,
+      "None of these": 1
+     }
+    },
+    "Yes — a different core service category": {
+     "n": 7,
+     "counts": {
+      "Service quality or incomplete work": 5,
+      "Pricing, billing or payment transparency": 4,
+      "Trust, safety or professional conduct": 3,
+      "Materials, products or property damage": 2,
+      "None of these": 1,
+      "Support / communication / issue resolution": 1
+     }
+    },
+    "Yes — same service category": {
+     "n": 3,
+     "counts": {
+      "Trust, safety or professional conduct": 2,
+      "Service quality or incomplete work": 1,
+      "Support / communication / issue resolution": 1,
+      "App reliability, service coverage or access": 1,
+      "None of these": 1
+     }
+    }
    }
   },
   {
@@ -482,26 +845,41 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "5": 3,
-     "4": 1
+     "n": 4,
+     "counts": {
+      "5": 3,
+      "4": 1
+     }
     },
     "No": {
-     "4": 3,
-     "3": 4,
-     "5": 2
+     "n": 9,
+     "counts": {
+      "3": 4,
+      "4": 3,
+      "5": 2
+     }
     },
     "The full 90 days have not passed yet": {
-     "4": 2,
-     "3": 2,
-     "5": 1
+     "n": 5,
+     "counts": {
+      "4": 2,
+      "3": 2,
+      "5": 1
+     }
     },
     "Yes — a different core service category": {
-     "4": 6,
-     "3": 1
+     "n": 7,
+     "counts": {
+      "4": 6,
+      "3": 1
+     }
     },
     "Yes — same service category": {
-     "5": 2,
-     "4": 1
+     "n": 3,
+     "counts": {
+      "5": 2,
+      "4": 1
+     }
     }
    }
   },
@@ -550,29 +928,44 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "I don’t remember / not applicable": 2,
-     "They were a one-time provider; I did not keep their details": 1,
-     "I saved their number but have not contacted them": 1
+     "n": 4,
+     "counts": {
+      "I don’t remember / not applicable": 2,
+      "They were a one-time provider; I did not keep their details": 1,
+      "I saved their number but have not contacted them": 1
+     }
     },
     "No": {
-     "They were a one-time provider; I did not keep their details": 5,
-     "I saved their number but have not contacted them": 1,
-     "I contacted them directly for another job": 1,
-     "I don’t remember / not applicable": 2
+     "n": 9,
+     "counts": {
+      "They were a one-time provider; I did not keep their details": 5,
+      "I don’t remember / not applicable": 2,
+      "I saved their number but have not contacted them": 1,
+      "I contacted them directly for another job": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "I saved their number but have not contacted them": 1,
-     "They were a one-time provider; I did not keep their details": 2,
-     "I wanted the same professional again but could not reach / rebook them": 1,
-     "I don’t remember / not applicable": 1
+     "n": 5,
+     "counts": {
+      "They were a one-time provider; I did not keep their details": 2,
+      "I saved their number but have not contacted them": 1,
+      "I wanted the same professional again but could not reach / rebook them": 1,
+      "I don’t remember / not applicable": 1
+     }
     },
     "Yes — a different core service category": {
-     "I saved their number but have not contacted them": 3,
-     "They were a one-time provider; I did not keep their details": 2,
-     "I don’t remember / not applicable": 2
+     "n": 7,
+     "counts": {
+      "I saved their number but have not contacted them": 3,
+      "They were a one-time provider; I did not keep their details": 2,
+      "I don’t remember / not applicable": 2
+     }
     },
     "Yes — same service category": {
-     "They were a one-time provider; I did not keep their details": 3
+     "n": 3,
+     "counts": {
+      "They were a one-time provider; I did not keep their details": 3
+     }
     }
    }
   },
@@ -591,26 +984,41 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "Deep cleaning": 4
+     "n": 4,
+     "counts": {
+      "Deep cleaning": 4
+     }
     },
     "No": {
-     "Deep cleaning": 5,
-     "Plumbing": 1,
-     "AC service / repair": 2,
-     "Appliance repair": 1
+     "n": 9,
+     "counts": {
+      "Deep cleaning": 5,
+      "AC service / repair": 2,
+      "Plumbing": 1,
+      "Appliance repair": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "Deep cleaning": 4,
-     "AC service / repair": 1
+     "n": 5,
+     "counts": {
+      "Deep cleaning": 4,
+      "AC service / repair": 1
+     }
     },
     "Yes — a different core service category": {
-     "Electrical work": 1,
-     "Salon / beauty at home": 3,
-     "Deep cleaning": 2,
-     "Appliance repair": 1
+     "n": 7,
+     "counts": {
+      "Salon / beauty at home": 3,
+      "Deep cleaning": 2,
+      "Electrical work": 1,
+      "Appliance repair": 1
+     }
     },
     "Yes — same service category": {
-     "Deep cleaning": 3
+     "n": 3,
+     "counts": {
+      "Deep cleaning": 3
+     }
     }
    }
   },
@@ -630,6 +1038,54 @@
     "I already trusted another provider": 2,
     "I did not know UC offered it": 1,
     "App booking felt like extra effort": 1
+   },
+   "by_return_status": {
+    "I’m not sure / can’t remember": {
+     "n": 4,
+     "counts": {
+      "The job felt too small / informal": 1,
+      "Other": 1,
+      "App booking felt like extra effort": 1,
+      "I wanted to compare options": 1
+     }
+    },
+    "No": {
+     "n": 9,
+     "counts": {
+      "I wanted to compare options": 2,
+      "Price / value influenced my choice": 2,
+      "I did not think of Urban Company": 2,
+      "No such need / have not chosen another provider": 1,
+      "I did not know UC offered it": 1,
+      "The job felt too small / informal": 1
+     }
+    },
+    "The full 90 days have not passed yet": {
+     "n": 5,
+     "counts": {
+      "No such need / have not chosen another provider": 2,
+      "I already trusted another provider": 2,
+      "Price / value influenced my choice": 1
+     }
+    },
+    "Yes — a different core service category": {
+     "n": 7,
+     "counts": {
+      "Someone recommended another provider": 2,
+      "No such need / have not chosen another provider": 1,
+      "Price / value influenced my choice": 1,
+      "I wanted to compare options": 1,
+      "Other": 1,
+      "I did not think of Urban Company": 1
+     }
+    },
+    "Yes — same service category": {
+     "n": 3,
+     "counts": {
+      "No such need / have not chosen another provider": 2,
+      "The job felt too small / informal": 1
+     }
+    }
    }
   },
   {
@@ -649,34 +1105,49 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "I know what quality to expect": 1,
-     "They understand my home's specific needs": 1,
-     "They have worked in my home before": 1,
-     "I can compare providers before deciding": 1
+     "n": 4,
+     "counts": {
+      "I know what quality to expect": 1,
+      "They understand my home's specific needs": 1,
+      "They have worked in my home before": 1,
+      "I can compare providers before deciding": 1
+     }
     },
     "No": {
-     "They have worked in my home before": 1,
-     "I know what quality to expect": 3,
-     "I can compare providers before deciding": 3,
-     "They are easy to reach if something goes wrong": 1,
-     "They are available when I need them": 1
+     "n": 9,
+     "counts": {
+      "I know what quality to expect": 3,
+      "I can compare providers before deciding": 3,
+      "They have worked in my home before": 1,
+      "They are easy to reach if something goes wrong": 1,
+      "They are available when I need them": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "They have worked in my home before": 4,
-     "I know what quality to expect": 1
+     "n": 5,
+     "counts": {
+      "They have worked in my home before": 4,
+      "I know what quality to expect": 1
+     }
     },
     "Yes — a different core service category": {
-     "A person I trust recommended them": 1,
-     "I can compare providers before deciding": 1,
-     "They are easy to reach if something goes wrong": 1,
-     "I know what quality to expect": 1,
-     "They are available when I need them": 2,
-     "I can judge their ratings and reviews": 1
+     "n": 7,
+     "counts": {
+      "They are available when I need them": 2,
+      "A person I trust recommended them": 1,
+      "I can compare providers before deciding": 1,
+      "They are easy to reach if something goes wrong": 1,
+      "I know what quality to expect": 1,
+      "I can judge their ratings and reviews": 1
+     }
     },
     "Yes — same service category": {
-     "They are easy to reach if something goes wrong": 1,
-     "I can compare providers before deciding": 1,
-     "A person I trust recommended them": 1
+     "n": 3,
+     "counts": {
+      "They are easy to reach if something goes wrong": 1,
+      "I can compare providers before deciding": 1,
+      "A person I trust recommended them": 1
+     }
     }
    }
   },
@@ -696,34 +1167,49 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "None of these would change my behaviour": 1,
-     "Timely reminders when a home-care task is actually due": 1,
-     "Other": 1,
-     "Easier rebooking of a professional I already trust": 1
+     "n": 4,
+     "counts": {
+      "None of these would change my behaviour": 1,
+      "Timely reminders when a home-care task is actually due": 1,
+      "Other": 1,
+      "Easier rebooking of a professional I already trust": 1
+     }
     },
     "No": {
-     "Guided diagnosis to help identify the right service": 1,
-     "A clear post-visit record of work done, parts used and warranty coverage": 3,
-     "None of these would change my behaviour": 1,
-     "Other": 3,
-     "Easier rebooking of a professional I already trust": 1
+     "n": 9,
+     "counts": {
+      "A clear post-visit record of work done, parts used and warranty coverage": 3,
+      "Other": 3,
+      "Guided diagnosis to help identify the right service": 1,
+      "None of these would change my behaviour": 1,
+      "Easier rebooking of a professional I already trust": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "Guided diagnosis to help identify the right service": 2,
-     "Easier rebooking of a professional I already trust": 1,
-     "A clear post-visit record of work done, parts used and warranty coverage": 1,
-     "None of these would change my behaviour": 1
+     "n": 5,
+     "counts": {
+      "Guided diagnosis to help identify the right service": 2,
+      "Easier rebooking of a professional I already trust": 1,
+      "A clear post-visit record of work done, parts used and warranty coverage": 1,
+      "None of these would change my behaviour": 1
+     }
     },
     "Yes — a different core service category": {
-     "Guided diagnosis to help identify the right service": 3,
-     "None of these would change my behaviour": 2,
-     "Other": 1,
-     "Easier rebooking of a professional I already trust": 1
+     "n": 7,
+     "counts": {
+      "Guided diagnosis to help identify the right service": 3,
+      "None of these would change my behaviour": 2,
+      "Other": 1,
+      "Easier rebooking of a professional I already trust": 1
+     }
     },
     "Yes — same service category": {
-     "Easier rebooking of a professional I already trust": 1,
-     "A clear post-visit record of work done, parts used and warranty coverage": 1,
-     "Faster access to a human if something goes wrong": 1
+     "n": 3,
+     "counts": {
+      "Easier rebooking of a professional I already trust": 1,
+      "A clear post-visit record of work done, parts used and warranty coverage": 1,
+      "Faster access to a human if something goes wrong": 1
+     }
     }
    }
   },
@@ -743,32 +1229,47 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "Nothing in particular": 1,
-     "It might send too many reminders": 1,
-     "I would be concerned about sharing information about my home": 1,
-     "It might prioritise the company's interests over mine": 1
+     "n": 4,
+     "counts": {
+      "Nothing in particular": 1,
+      "It might send too many reminders": 1,
+      "I would be concerned about sharing information about my home": 1,
+      "It might prioritise the company's interests over mine": 1
+     }
     },
     "No": {
-     "It might prioritise the company's interests over mine": 1,
-     "Nothing in particular": 3,
-     "I would not find this kind of tool useful": 2,
-     "It might send too many reminders": 2,
-     "It might recommend services I do not actually need": 1
+     "n": 9,
+     "counts": {
+      "Nothing in particular": 3,
+      "I would not find this kind of tool useful": 2,
+      "It might send too many reminders": 2,
+      "It might prioritise the company's interests over mine": 1,
+      "It might recommend services I do not actually need": 1
+     }
     },
     "The full 90 days have not passed yet": {
-     "Nothing in particular": 1,
-     "It might prioritise the company's interests over mine": 3,
-     "It might recommend services I do not actually need": 1
+     "n": 5,
+     "counts": {
+      "It might prioritise the company's interests over mine": 3,
+      "Nothing in particular": 1,
+      "It might recommend services I do not actually need": 1
+     }
     },
     "Yes — a different core service category": {
-     "It might prioritise the company's interests over mine": 4,
-     "I would be concerned about sharing information about my home": 1,
-     "Nothing in particular": 2
+     "n": 7,
+     "counts": {
+      "It might prioritise the company's interests over mine": 4,
+      "Nothing in particular": 2,
+      "I would be concerned about sharing information about my home": 1
+     }
     },
     "Yes — same service category": {
-     "It might recommend services I do not actually need": 1,
-     "It might give incorrect advice about what is due": 1,
-     "It might prioritise the company's interests over mine": 1
+     "n": 3,
+     "counts": {
+      "It might recommend services I do not actually need": 1,
+      "It might give incorrect advice about what is due": 1,
+      "It might prioritise the company's interests over mine": 1
+     }
     }
    }
   },

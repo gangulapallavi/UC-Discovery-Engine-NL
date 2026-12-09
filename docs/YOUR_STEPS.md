@@ -17,8 +17,8 @@
 
 ## Step 3: Blind golden-set labelling (about 40 minutes)
 Do this on a laptop, after the site is live.
-1. Open the site → **Validation**.
-2. For each of the 20 items, choose *repeat status*, *primary theme* and *sentiment*, and tick any *secondary themes* and *alternatives* that apply. Use your own judgement. **Do not open the Evidence page for these items before you finish**, because it shows the AI's labels.
+1. Open the site and click **Validation** in the top menu.
+2. For each of the 20 items, choose *repeat status*, *primary theme* and *sentiment*, and tick any *secondary themes* and *alternatives* that apply. Use your own judgement. **Before you finish, don't open evidence drawers or Ask the Desk sources**, because they show the AI's labels.
 3. When all 20 are done, click **Freeze my labels and reveal AI**. Labels cannot be changed after this.
 4. Click **Download frozen labels (JSON)** and **Download comparison (CSV)**, then send both files in the project chat.
 5. For every disagreement, tell Claude which answer you think is right and why. Those become the documented corrections.
@@ -30,15 +30,17 @@ Labelling guide:
 
 ## Step 4: Testing checklist (about 15 minutes)
 Open the site in an **incognito window**. Tick each item and note anything odd.
-- [ ] Desktop: every tab loads (Overview, Evidence, Journey, Who's different, Opportunities, Ask the engine, AI lab, Validation, Evidence log, Export).
-- [ ] Phone: the site is readable and the tabs scroll sideways.
-- [ ] Evidence: search "damage" and the list shrinks. Filter Theme = "Wants the same professional" and the counts change. "Clear" resets them.
-- [ ] Opportunities: rate one opportunity's four judgement columns and the score appears. Moving a weight slider re-ranks.
-- [ ] AI lab: paste a new review you write yourself (for example "My AC technician never came back for the follow-up, so I called the local guy"), choose **Zero-shot classifier**, click **Analyse**. The models load with a progress bar, then a result appears marked "live" with "quote verified".
-- [ ] AI lab: upload a small CSV with a column named `review`. The rows are previewed and duplicates are rejected.
-- [ ] Ask the engine (Chrome or Edge on a laptop): choose **Qwen2.5 1.5B**, ask "Why do people switch to local providers?". After the one-time download, the answer cites [E…] IDs and the checks show green.
-- [ ] Ask the engine on a phone: evidence-only mode works and says no generative AI was used.
-- [ ] Export: each download opens (CSV in Excel or Sheets, Markdown in any editor).
-- [ ] Evidence log: the link to docs/EVIDENCE_LOG.md opens.
+- [ ] Desktop: the page scrolls as one story: overview, Ask the Desk, Findings, Method, Questions, Journey, Who's different, Opportunities, Bias, Validation, Limits, Lab. Each top-menu link jumps to its section.
+- [ ] Phone: everything is readable, nothing spills off the side, and the top menu scrolls sideways.
+- [ ] Ask the Desk: click each suggestion. Every answer has a bold headline, purple source tags, a "Confidence" line and "See the full analysis".
+- [ ] Ask the Desk: click a tag such as **S-WHY**. A side panel opens with the survey question and counts. **View sources** lists the public posts behind the answer. **Copy answer** copies plain text.
+- [ ] Ask the Desk: type your own question, for example "how many reviews mention late arrival?". Then type nonsense such as "asdf". The Desk should say the data doesn't cover it rather than invent an answer.
+- [ ] Ask the Desk on a laptop with Chrome or Edge: tick **Also write the answer with an in-browser AI model** and ask again. After a one-time download (about 1 GB) an AI-written version appears under the evidence answer. On a phone the box is greyed out, which is expected.
+- [ ] Overview: switch **Core categories / All**. The numbers change.
+- [ ] Journey: click a bar. A panel opens with real quotes.
+- [ ] Opportunities: rate one opportunity and the score appears. Moving a weight slider re-ranks.
+- [ ] Lab: paste a review you write yourself (for example "My AC technician never came back for the follow-up, so I called the local guy") and click **Run the seven steps**. The model downloads (about 90 MB), then step 3 shows the review tagged and marked "live". Use Next to see each step.
+- [ ] Lab: upload a small CSV with a column named `review`. The columns are detected, and short or duplicate rows are removed.
+- [ ] Footer downloads: each file opens (CSV in Excel or Sheets, JSON or Markdown in any editor). The evidence log link opens.
 
-Automated tests also run on every push (Actions → *Test*): unit tests, plus a browser test that downloads the real in-browser models and classifies an unseen review.
+Automated tests also run on every push (Actions → *Test*): unit tests, plus a browser test that checks every section, asks the Desk every suggested question, and downloads the real in-browser model to tag an unseen review.
