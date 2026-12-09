@@ -123,8 +123,8 @@ SEC.top = () => {
 const DESK_SUGGEST = ["Why do people not book a second time?", "Why do happy customers not come back?", "Who do people call instead of Urban Company?", "What makes people need a service again?", "How are AC repair and cleaning different?", "Do people keep the same worker?", "Which ideas have the most proof?", "Can we trust this data?"];
 const DESK = { answers: [], extra: {} };
 SEC.desk = () => `<section class="block desk-block" id="desk"><div class="wrap">
-  <p class="eyebrow">Ask the Desk</p>
-  <h2>Ask a question, get an answer from the data</h2>
+  <p class="eyebrow">Research assistant</p>
+  <h2>Evidence-backed answers to your research questions</h2>
   <p class="lede">Answers use only our data: ${D.stats.n_relevant} online comments read by AI and ${D.survey?.n_responses} survey answers. Click a purple tag to see where a number came from.</p>
   <div class="desk">
     <div id="desk-thread" class="desk-thread" aria-live="polite">${DESK.answers.length ? DESK.answers.map((a, i) => Desk.renderAnswer(a, i, DESK.extra[i])).join("") : `<div class="desk-empty"><p class="muted small">Pick a question below, or type your own.</p></div>`}</div>
