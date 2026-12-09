@@ -102,13 +102,6 @@ SEC.top = () => {
     <div class="controls"><span class="small muted">Reviews in view</span>
       <div class="seg" role="group" aria-label="Scope"><button data-act="scope" data-v="core" aria-pressed="${S.scope === "core"}">Core categories</button><button data-act="scope" data-v="all" aria-pressed="${S.scope === "all"}">All reviews</button></div>
       <span class="tiny faint">Core = India, excluding InstaHelp and Native products</span></div>
-    <div class="stats">
-      <div class="stat"><b class="num">${c.length}</b><span>public feedback items in view</span></div>
-      <div class="stat"><b class="num">${D.survey?.n_responses ?? 0}</b><span>survey responses (researcher)</span></div>
-      <div class="stat"><b class="num">${Object.keys(s.by_platform).length}</b><span>public platforms · ${months.length ? months[0] + " to " + months.at(-1) : ""}</span></div>
-      <div class="stat"><b class="num">${pct(c.filter((r) => r.quote_verified).length, c.length)}%</b><span>AI quotes verified word for word</span></div>
-      <div class="stat"><b class="num">${g ? g.headline : "–"}</b><span>${g ? "agreement with a human, golden set" : "golden set awaiting human labels"}</span></div>
-    </div>
     <p class="small faint" style="margin-top:14px">The metric: of customers whose first completed booking in a month is in a core category (InstaHelp excluded), the share who complete another booking in any category within 90 days. Redos, warranty and refunded bookings do not count. Public feedback cannot measure this rate. It shows the reasons behind it.</p>
   </div></section>`;
 };
@@ -138,6 +131,64 @@ async function deskAsk(qtext) {
     catch (e) { el.querySelector("[data-llm-wait]").outerHTML = `<p class="tiny"><span class="pill bad">AI model unavailable: ${esc(e.message)}</span> The evidence view below is complete.</p>`; }
   }
 }
+
+// ---------------- Overview dashboard: everything at a glance, each panel opens its tab
+const PLATFORM_NAMES = { uc_company_hosted: "Urban Company website", trustpilot: "Trustpilot", reddit: "Reddit", complaint_forum: "Complaint forums", mouthshut: "MouthShut", justdial: "Justdial", app_store: "App Store", google_play: "Google Play", social: "Social media" };
+function stack(parts, total) {
+  return `<div class="stack" role="img" aria-label="${esc(parts.map(([l, v]) => `${l} ${v}`).join(", "))}">${parts.filter(([, v]) => v).map(([l, v, c]) => `<span style="flex:${v};background:${c}" title="${esc(l)}: ${v} of ${total}">${pct(v, total) >= 9 ? v : ""}</span>`).join("")}</div>
+  <div class="legend">${parts.map(([l, v, c]) => `<span><i style="background:${c}"></i>${esc(l)} <b>${v}</b></span>`).join("")}</div>`;
+}
+SEC.dash = () => {
+  const c = pool(), n = c.length, sent = wcount(c, (r) => r.sentiment), sTot = Object.values(sent).reduce((a, b) => a + b, 0);
+  const ret = sq(/another Urban Company booking within the following 90/i)?.counts || {}, rN = Object.values(ret).reduce((a, b) => a + b, 0);
+  const yes = (ret["Yes — a different core service category"] || 0) + (ret["Yes — same service category"] || 0);
+  const who = sq(/who actually did the work/i), any = wcount(c, themesOf);
+  const imp = sq(/which ONE improvement/i);
+  const opps = D.opportunities.items.filter((o) => !o.rejected).sort((a, b) => (b.ratings.evidence_strength || 0) - (a.ratings.evidence_strength || 0) || b.n_support - a.n_support).slice(0, 3);
+  const g = goldenSummary(), rs = wcount(c, (r) => RS_GROUP(r.repeat_status));
+  const open = (tab, label) => `<a class="open" href="#${tab}">${label} →</a>`;
+  return `<section class="block dash" id="dash"><div class="wrap">
+    <p class="eyebrow">Dashboard</p>
+    <h2>Everything at a glance</h2>
+    <p class="lede">Real counts from the ${n} public items in view and the ${D.survey?.n_responses ?? 0}-person survey. Click any panel's link to open the full view.</p>
+    <div class="kpis">
+      <a class="kpi k1" href="#questions"><b>${n}</b><span>public feedback items</span></a>
+      <a class="kpi k2" href="#segments"><b>${D.survey?.n_responses ?? 0}</b><span>survey responses</span></a>
+      <a class="kpi k3" href="#segments"><b>${yes}/${rN - (ret["The full 90 days have not passed yet"] || 0)}</b><span>surveyed customers with a full 90 days who booked again</span></a>
+      <a class="kpi k4" href="#bias"><b>${pct(sent.negative || 0, sTot)}%</b><span>of public items are negative</span></a>
+      <a class="kpi k5" href="#validation"><b>${D.stats.n_quote_verified}/${D.stats.n_core}</b><span>AI quotes found word for word</span></a>
+      <a class="kpi k6" href="#validation"><b>${g ? g.headline : "Pending"}</b><span>${g ? "AI agrees with a human" : "AI vs human test: waiting for your labels"}</span></a>
+    </div>
+    <div class="dgrid">
+      <div class="panel"><h3>Did surveyed customers book again within 90 days?</h3>
+        ${stack([["Yes, different category", ret["Yes — a different core service category"] || 0, "var(--praise)"], ["Yes, same category", ret["Yes — same service category"] || 0, "color-mix(in srgb,var(--praise) 55%,var(--paper))"], ["No", ret["No"] || 0, "var(--problem)"], ["90 days not over", ret["The full 90 days have not passed yet"] || 0, "var(--ink-3)"], ["Not sure", ret["I’m not sure / can’t remember"] || 0, "var(--rule)"]], rN)}
+        <p class="tiny faint">Self-reported, n=${rN}. Not a measured repeat rate.</p>${open("segments", "Who's different")}</div>
+      <div class="panel"><h3>Who did the next job?</h3>
+        ${who ? bars(sorted(who.counts).filter(([k]) => !/Not applicable/.test(k)).slice(0, 5).map(([k, v]) => [k, v, k, k === "Urban Company" ? "var(--praise)" : /local/i.test(k) ? "var(--problem)" : "var(--neutral)"]), { denom: who.n_answered, unit: "people" }) : ""}
+        ${open("journey", "Journey")}</div>
+      <div class="panel"><h3>What public feedback talks about most</h3>
+        ${bars(sorted(any).slice(0, 6).map(([k, v]) => [k, v, tl(k), VCOL[VAL(k)]]), { denom: n })}
+        <div class="legend">${Object.entries(VLAB).map(([k, l]) => `<span><i style="background:${VCOL[k]}"></i>${l}</span>`).join("")}</div>${open("journey", "Journey")}</div>
+      <div class="panel"><h3>Tone and repeat signals in public posts</h3>
+        <p class="small muted" style="margin:0 0 4px">Tone</p>
+        ${stack([["Negative", Math.round(sent.negative || 0), "var(--problem)"], ["Mixed or neutral", Math.round((sent.mixed || 0) + (sent.neutral || 0) + (sent.unknown || 0)), "var(--s4)"], ["Positive", Math.round(sent.positive || 0), "var(--praise)"]], Math.round(sTot))}
+        <p class="small muted" style="margin:14px 0 4px">Does the writer say they booked again?</p>
+        ${stack([["Came back", Math.round(rs["Came back"] || 0), "var(--praise)"], ["Stopped", Math.round(rs["Stopped"] || 0), "var(--problem)"], ["Can't tell", Math.round(rs["Can't tell"] || 0), "var(--rule)"]], n)}
+        <p class="tiny faint">Most posts don't say, which is why the survey matters.</p>${open("bias", "Bias")}</div>
+      <div class="panel"><h3>What customers say would help</h3>
+        ${imp ? bars(sorted(imp.counts).filter(([k]) => !/^Other$/.test(k)).slice(0, 5).map(([k, v]) => [k, v, k, /None/.test(k) ? "var(--ink-3)" : "var(--s5)"]), { denom: imp.n_answered, unit: "people" }) : ""}
+        <p class="tiny faint">Survey; prices and discounts were excluded from the options.</p>${open("opportunities", "Opportunities")}</div>
+      <div class="panel"><h3>Strongest-evidence opportunities</h3>
+        <ol class="olist">${opps.map((o) => `<li><span class="oid">${esc(o.id)}</span> ${esc(o.hypothesis)} <span class="tiny faint">${o.n_support} items · strength ${o.ratings.evidence_strength}/5</span></li>`).join("")}</ol>
+        ${open("opportunities", "All opportunities")}</div>
+      <div class="panel"><h3>Where the feedback comes from</h3>
+        ${bars(sorted(c.reduce((m, r) => ((m[r.platform] = (m[r.platform] || 0) + 1), m), {})).slice(0, 6).map(([k, v], i) => [k, v, PLATFORM_NAMES[k] || cap(human(k)), ["var(--s5)", "var(--neutral)", "var(--praise)", "var(--s4)", "var(--problem)", "var(--ink-3)"][i]]), { denom: n })}
+        ${open("method", "How it works")}</div>
+      <div class="panel ask"><h3>Have a question?</h3><p class="small">Ask the Desk answers from this data with source tags and a confidence level.</p>
+        <div class="row" style="gap:6px">${DESK_SUGGEST.slice(0, 3).map((d) => `<button class="small chipq" data-act="desk-go" data-q="${esc(d)}">${esc(d)}</button>`).join("")}</div>${open("desk", "Open Ask the Desk")}</div>
+    </div>
+  </div></section>`;
+};
 
 SEC.findings = () => {
   const c = pool(), w = weights(c);
@@ -561,19 +612,33 @@ SEC.foot = () => `<footer class="foot"><div class="wrap">
 </div></footer>`;
 
 // ======================================================= render + events
-const ORDER = ["top", "desk", "findings", "method", "questions", "journey", "segments", "opportunities", "bias", "validation", "limits", "lab", "foot"];
+// Views: one tab at a time, so people switch instead of scrolling.
+const TABS = [
+  ["overview", "Overview", ["top", "dash"], "c1"], ["desk", "Ask the Desk", ["desk"], "c5"], ["findings", "Key findings", ["findings"], "c2"], ["method", "How it works", ["method"], "c3"],
+  ["questions", "8 answers", ["questions"], "c4"], ["journey", "Journey", ["journey"], "c2"], ["segments", "Who's different", ["segments"], "c3"],
+  ["opportunities", "Opportunities", ["opportunities"], "c4"], ["bias", "Bias", ["bias"], "c2"], ["validation", "AI evidence log", ["validation"], "c5"],
+  ["limits", "Limits", ["limits"], "c1"], ["lab", "Try it", ["lab"], "c3"],
+];
+const ORDER = [...TABS.flatMap((t) => t[2]), "foot"];
+const tabOf = (id) => TABS.find((t) => t[0] === id || t[2].includes(id))?.[0];
 function render(only) {
   const page = $("#page");
-  if (!only) { page.innerHTML = ORDER.map((k) => `<div data-sec="${k}">${safe(k)}</div>`).join(""); observeNav(); return; }
+  if (!only) {
+    page.innerHTML = TABS.map(([id, , secs, col]) => `<div class="view ${col}" data-view="${id}" role="tabpanel" hidden>${secs.map((k) => `<div data-sec="${k}">${safe(k)}</div>`).join("")}</div>`).join("") + `<div data-sec="foot">${safe("foot")}</div>`;
+    $("#nav").innerHTML = TABS.map(([id, label, , col]) => `<li><a href="#${id}" class="${col}" data-tab="${id}" role="tab">${label}</a></li>`).join("");
+    showTab(); return;
+  }
   for (const k of [].concat(only)) { const el = page.querySelector(`[data-sec="${k}"]`); if (el) el.innerHTML = safe(k); }
 }
-function safe(k) { try { return SEC[k](); } catch (e) { console.error(e); return `<div class="wrap"><p class="pill bad">The ${k} section failed to render: ${esc(e.message)}</p></div>`; } }
-function observeNav() {
-  const links = [...document.querySelectorAll("#nav a")];
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach((a) => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) io.observe(t); });
+function showTab(scroll = false) {
+  const h = decodeURIComponent(location.hash.slice(1)) || "overview", id = tabOf(h) || (document.getElementById(h) ? tabOf(document.getElementById(h).closest("[data-view]")?.dataset.view) : null) || "overview";
+  document.querySelectorAll("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== id));
+  document.querySelectorAll("#nav a").forEach((a) => { const on = a.dataset.tab === id; a.classList.toggle("active", on); a.setAttribute("aria-selected", on); if (on) a.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+  if (scroll) { const target = document.getElementById(h); if (target && !TABS.some((t) => t[0] === h) && !TABS.find((t) => t[0] === id)[2].includes(h)) target.scrollIntoView(); else window.scrollTo(0, 0); }
 }
-const DATA_SECS = ["top", "findings", "questions", "journey", "segments", "opportunities", "bias"];
+window.addEventListener("hashchange", () => showTab(true));
+function safe(k) { try { return SEC[k](); } catch (e) { console.error(e); return `<div class="wrap"><p class="pill bad">The ${k} section failed to render: ${esc(e.message)}</p></div>`; } }
+const DATA_SECS = ["top", "dash", "findings", "questions", "journey", "segments", "opportunities", "bias"];
 const EV_COLS = ["evidence_id", "source_id", "platform", "source_url", "published_at", "rating", "text_kind", "raw_text", "core", "category", "city_display", "city_source", "journey_stage", "sentiment", "repeat_status", "primary_theme", "secondary_themes", "emergent_theme", "contradicts_themes", "need_trigger", "alternatives", "barriers", "unmet_needs", "expectations", "supporting_quote", "quote_verified", "interpretation", "evidence_type", "confidence", "needs_review", "model_version", "prompt_version", "validation_status"];
 function slide() {
   oppState(); const s = D.stats, g = goldenSummary();
@@ -598,10 +663,11 @@ document.addEventListener("click", async (e) => {
     "reset-w": () => { W = { ...D.opportunities.weights }; saveOpp(); S.wOpen = true; render("opportunities"); },
     "close-drawer": closeDrawer,
     "desk-ask": () => deskAsk(b.dataset.q),
+    "desk-go": () => { location.hash = "#desk"; deskAsk(b.dataset.q); },
     chip: () => { const art = b.closest("[id^=ans-]"); const ans = art ? DESK.answers[+art.id.slice(4)] : null; if (ans?.chips[b.dataset.id]) openDrawer(`${b.dataset.id} · ${ans.chips[b.dataset.id].title}`, Desk.chipHTML(ans, b.dataset.id)); },
     "desk-copy": async () => { try { await navigator.clipboard.writeText(Desk.plainText(DESK.answers[+b.dataset.i])); b.textContent = "✓ Copied"; } catch { b.textContent = "Copy failed"; } },
     "desk-sources": () => openDrawer("Sources for this answer", Desk.sourcesHTML(DESK.answers[+b.dataset.i])),
-    freeze: () => { const g = gload(); g.frozen = true; g.frozen_at = new Date().toISOString(); gsave(g); render(["validation", "top"]); },
+    freeze: () => { const g = gload(); g.frozen = true; g.frozen_at = new Date().toISOString(); gsave(g); render(["validation", "top", "dash"]); },
     "g-reset": () => { if (!gload().frozen) { localStorage.removeItem(GK); render("validation"); } },
     "g-template": () => download("golden_set_labelling.csv", toCSV(D.golden_set.items.map((g) => ({ ...g, human_repeat_status: "", human_primary_theme: "", human_secondary_themes: "", human_sentiment: "", human_alternatives: "" })), ["item_id", "evidence_id", "source_url", "text", "human_repeat_status", "human_primary_theme", "human_secondary_themes", "human_sentiment", "human_alternatives"]), "text/csv"),
     "g-json": () => { const g = gload(); download("golden_human_labels.json", JSON.stringify({ labeller_role: "researcher", frozen_at: g.frozen_at, taxonomy_version: D.golden_set.taxonomy_version, labels: g.labels }, null, 1), "application/json"); },

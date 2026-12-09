@@ -30,8 +30,9 @@ Labelling guide:
 
 ## Step 4: Testing checklist (about 15 minutes)
 Open the site in an **incognito window**. Tick each item and note anything odd.
-- [ ] Desktop: the page scrolls as one story: overview, Ask the Desk, Findings, How it works, 8 answers, Journey, Who's different, Opportunities, Bias, AI evidence log, Limits, Try it. Each top-menu link jumps to its section.
-- [ ] Phone: everything is readable, nothing spills off the side, and the top menu scrolls sideways.
+- [ ] Desktop: the coloured tabs at the top switch views (Overview, Ask the Desk, Key findings, How it works, 8 answers, Journey, Who's different, Opportunities, Bias, AI evidence log, Limits, Try it). Only one view shows at a time.
+- [ ] Overview: the dashboard tiles and panels show real counts. Each panel's link opens its tab, and a question chip opens Ask the Desk with an answer.
+- [ ] Phone: everything is readable, nothing spills off the side, and the tab row scrolls sideways.
 - [ ] Ask the Desk: click each suggestion. Every answer has a bold headline, purple source tags, a "Confidence" line and "See the full analysis".
 - [ ] Ask the Desk: click a tag such as **S-WHY**. A side panel opens with the survey question and counts. **View sources** lists the public posts behind the answer. **Copy answer** copies plain text.
 - [ ] Ask the Desk: type your own question, for example "how many reviews mention late arrival?". Then type nonsense such as "asdf". The Desk should say the data doesn't cover it rather than invent an answer.
