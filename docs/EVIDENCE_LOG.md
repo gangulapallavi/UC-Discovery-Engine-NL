@@ -1,0 +1,122 @@
+# AI Evidence Log: UC Discovery Engine (Part 1)
+
+Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-09T19:24:59+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
+
+## 1. Objective, metric and scope
+**Metric.** For a selected month, each customer whose first completed booking that month is in a core category (InstaHelp excluded) is an anchor, counted once. Numerator: anchors with at least one later qualifying completed booking (any category) within 90 days, excluding redos, warranty claims and refunded bookings. Denominator: anchors with a fully observed 90-day window. **Public feedback cannot measure this rate.** Stated intent is not completed behaviour, and review frequencies are never converted into a retention rate.
+
+**Research questions.** Post-service expectations; how the next need is recognised; who customers turn to; stated reasons for (not) rebooking; off-app alternatives; returners vs non-returners; differences by category, city, household and channel where stated; recurring unmet needs.
+
+**Constraints applied to opportunities.** No discounts, coupons, memberships, pricing changes, or changes to professional earnings or management. Customer-side only. Pricing themes are observed but rejected as opportunities.
+
+## 2. Source register
+| source_id | platform | access_method | collected_at | raw | eligible | duplicates | other exclusions | limitations |
+|---|---|---|---|---|---|---|---|---|
+| S10_RESEARCHER_V5 | app_store, complaint_forum, google_play, justdial, mouthshut, reddit, social, trustpilot, uc_company_hosted | Researcher-compiled sheet of public posts (manual collection) | 2026-12-09 | 234 | 172 | 0 | 62 | 135 of 172 items are researcher paraphrases, not verbatim |
+| S20_SURVEY | Google Form (researcher) | own survey | n/a | 28 | aggregate only | n/a | names and timestamps removed | small convenience sample, self-reported |
+| BUSINESS_CONTEXT | investor, news, aggregate pages | researcher sheet | n/a | 28 | kept separate | n/a | not customer feedback | context only |
+
+Window start: 2025-06-17 (18 months). Exclusion reasons: {"outside_window": 57, "too_short_low_information": 5}. Undated items kept and flagged: 23.
+Items by platform: trustpilot 108, uc_company_hosted 18, reddit 16, complaint_forum 12, mouthshut 7, app_store 4, justdial 4, social 2, google_play 1.
+Core analysis set: **143** items (AI-labelled, relevant, India market, category not InstaHelp or Native products). Excluded from core: {"non_core_category:native_products": 6, "non_core_category:instahelp": 11, "international": 12}.
+
+**Collection status of automated sources.** Collectors for Google Play (`scripts/collect_play.py`), the App Store public RSS (`scripts/collect_appstore.py`) and Reddit public JSON (`scripts/collect_reddit.py`) are implemented, and the *Collect public feedback* GitHub Action runs them. In the build environment these hosts were blocked by network policy, so **no automated pull has been run yet. Counts above come from the researcher dataset only.** Coverage is below the 500 to 1,000 target until the Action runs.
+
+## 3. Data dictionary and processing
+Schema fields: `evidence_id`, `source_id`, `platform`, `source_url`, `raw_text`, `text_kind`, `published_at`, `collected_at`, `rating`, `category`, `city`, `city_display`, `city_source`, `household_type`, `acquisition_channel`, `journey_stage`, `sentiment`, `repeat_status`, `repeat_window_days`, `expectations`, `need_trigger`, `barriers`, `alternatives`, `unmet_needs`, `primary_theme`, `secondary_themes`, `emergent_theme`, `contradicts_themes`, `supporting_quote`, `quote_verified`, `interpretation`, `evidence_type`, `confidence`, `needs_review`, `model_version`, `prompt_version`, `validation_status`, `correction_notes`. Unknowns are `unknown` or empty lists, never guesses.
+
+Pipeline: collect or import → 18-month window → minimum 6 words → exact and near-duplicate removal (5-word shingles, Jaccard ≥ 0.8) → PII redaction (phones, emails, booking IDs, name prefixes, honorific names, a private list of names found in review) → AI structured extraction → schema and taxonomy validation → explicit-only attribute check → exact-quote verification → deterministic counts and opportunity scoring.
+
+## 4. Models, prompts and runs
+| run | backend | model | prompt | attempted | ok | failed | schema problems | unverified quotes |
+|---|---|---|---|---|---|---|---|---|
+| R20261209191211 | import | claude-opus-5-5 (Claude Code session, batch run 1) | classify-v1.0 | 172 | 172 | 0 | 5 | 0 |
+| R20261209191359 | import | claude-opus-5-5 (Claude Code session, batch run 1) | classify-v1.0 | 172 | 172 | 0 | 5 | 0 |
+| R20261209192458 | import | claude-opus-5-5 (Claude Code session, batch run 1) | classify-v1.0 | 172 | 172 | 0 | 5 | 0 |
+
+Batch labels were produced by Claude (claude-opus-5-5) in a Claude Code session following `prompts/classify_v1.md`, written to `pipeline/labels/labels_run1.jsonl`, and imported through `scripts/classify.py`, which applies all the checks. Runs are idempotent: a re-run replaces labels by evidence_id, so nothing is double-counted. Live analysis on the site uses in-browser models: WebLLM (Qwen2.5-1.5B or Llama-3.2-1B, same prompt) or Transformers.js zero-shot (`Xenova/nli-deberta-v3-xsmall`) plus `Xenova/all-MiniLM-L6-v2` embeddings. Prompts: `prompts/classify_v1.md`, `prompts/assistant_v1.md`, `prompts/synthesis_v1.md`.
+
+## 5. Taxonomy v1.1 and theme discovery
+| theme | starting hypothesis | items (core, any position) |
+|---|---|---|
+| Unrecognised next need | yes | 0 |
+| Unsure when to service again | yes | 1 |
+| No post-service continuity | yes | 3 |
+| Wants the same professional | no | 3 |
+| Prefers local / off-app provider | yes | 4 |
+| Only books when something breaks | yes | 0 |
+| Hard to choose the right service | yes | 6 |
+| No view of home maintenance | yes | 0 |
+| Trust / inconsistent quality | yes | 59 |
+| Convenience and reliability praised | yes | 21 |
+| Price / extra charges perception | no | 27 |
+| Support and complaint resolution | no | 45 |
+| Slots, delays and cancellations | no | 39 |
+| App and booking flow issues | no | 5 |
+| Safety, privacy and conduct | no | 5 |
+| Other / emergent | no | 1 |
+
+Emergent themes proposed by the AI (not in the starting taxonomy): property_damage (14), diagnosis_distrust (2), cannot_verify_work (1), pro_initiated_off_app (1), rating_credibility (1), post_service_safety (1). *Property damage* recurred often enough to become opportunity O13. *Diagnosis distrust* became O14.
+Change log: v1.1 (2026-12-09): merged salon_women and salon_spa_men into salon_beauty_spa, because most reviews do not say whose service it was; added contradicts_themes for counter-evidence.
+
+## 6. Opportunity comparison method
+Weights (proposed, not official): evidence_strength 30%, retention_relevance 25%, customer_value 20%, customer_control 15%, feasibility 10%. Evidence strength is computed by code from support count, source diversity, share explicit and counter-evidence ratio (anchors below). The other four dimensions are human ratings, left **unscored** until rated. The site shows rank sensitivity at equal weights. Scores are prioritisation hypotheses, not measured uplift.
+
+- **evidence_strength**: Computed from data: 1 = <5 supporting items or 1 source; 3 = 15+ items, 2+ sources, mixed explicitness; 5 = 40+ items, 3+ sources, mostly explicit, counter-evidence < 25% of support.
+- **retention_relevance**: Analyst rating. 1 = no plausible path to a second completed booking in 90 days; 3 = indirect path; 5 = directly blocks or triggers the next booking.
+- **customer_value**: Analyst rating. 1 = minor annoyance; 3 = real but occasional need; 5 = recurring, costly or stressful unmet need.
+- **customer_control**: Analyst rating. 1 = needs pricing / pro pay / pro management changes (rejected); 3 = partly customer-side; 5 = fully addressable in the customer experience.
+- **feasibility**: Analyst rating. 1 = major new capability; 3 = moderate build; 5 = can be prototyped and tested in days.
+
+| id | hypothesis | support n/N | counter | sources | evidence strength |
+|---|---|---|---|---|---|
+| O1 | Customers do not notice their next home-service need until something fails, so the next booking never starts. | 0/143 | 0 | 0 | None |
+| O2 | Customers do not know when a service should be repeated, so the right moment passes. | 1/143 | 2 | 1 | 1 |
+| O3 | Nothing links one completed booking to the next (history, care advice, follow-up), so the relationship ends at completion. | 3/143 | 0 | 2 | 1 |
+| O4 | Customers who liked a professional want them again and leave (or take them off-app) when they cannot. | 3/143 | 1 | 2 | 1 |
+| O5 | For the next need, customers default to local providers, neighbours or WhatsApp contacts. | 4/143 | 1 | 2 | 1 |
+| O6 | UC is used only for breakdowns, so bookings are rare and unpredictable. | 0/143 | 3 | 0 | None |
+| O7 | Customers struggle to pick the right service or package and stall or mis-book. | 6/143 | 0 | 3 | 2 |
+| O8 | Households lack a view of what needs care and when. | 0/143 | 0 | 0 | None |
+| O9 | Variable quality between visits makes customers unsure the next booking will be as good. | 59/143 | 0 | 7 | 5 |
+| O10 | Poor complaint resolution after a bad visit ends the relationship. | 45/143 | 2 | 7 | 5 |
+| O11 | No slots, delays and cancellations push customers to alternatives at the moment of need. | 39/143 | 0 | 4 | 4 |
+| O13 | Fear of damage to fittings, floors or appliances during a service makes customers hesitant to let UC into the home again. | 14/143 | 0 | 2 | 2 |
+| O14 | Customers doubt repair diagnoses and quotes, check with brand or local technicians, and take the next repair elsewhere. | 2/143 | 0 | 2 | 1 |
+| O12 | Perceived high prices or add-on charges deter rebooking. **(rejected: constraint)** | 27/143 | 0 | 5 | 4 |
+
+## 7. Validation: golden set
+20 items selected deterministically (seed 20261209). Criteria: explicit repeat or non-repeat (5), alternative provider mentioned (3), positive or mixed (3), flagged for review / low confidence (2), multi-label (2+ secondary themes) (2), verbatim customer text (3), any other platform not yet covered (2). Fields compared: repeat_status, primary_theme, secondary_themes, sentiment, alternatives.
+**Status: pending.** The researcher has not yet labelled the items blind. No accuracy figure is claimed. The protocol: label on the Validation page without opening the AI labels → freeze → reveal → export → commit `data/golden_human_labels.json`.
+Note: the golden set is drawn from the same run it evaluates, and the AI labels were produced before selection. Prompt tuning after the golden set would need a separate development set.
+
+## 8. Errors caught and corrections
+### 8a. Automatic guardrail catches (AI output rejected by code)
+| evidence_id | what the AI said | what code did |
+|---|---|---|
+| EBC8178AE | city='Mumbai' | city='Mumbai' not stated in text -> unknown |
+| E87511C74 | city='Delhi' | city='Delhi' not stated in text -> unknown |
+| ED841C15E | city='Delhi' | city='Delhi' not stated in text -> unknown |
+| E5980B38E | city='Raipur' | city='Raipur' not stated in text -> unknown |
+| E228613DA | city='Gurgaon' | city='Gurgaon' not stated in text -> unknown |
+
+*Why:* the model copied the city from the researcher's source tag instead of the text. *Workflow change:* the site now shows source-tag cities separately (`city_source = source_metadata`), so explicit-in-text attributes stay pure.
+
+### 8b. Pipeline corrections found during review
+1. **Over-redaction.** The booking-ID pattern was case-insensitive, so it redacted ordinary words ("Booking cancelled" became "[booking-id]"). Found by reading the cleaned output. *Fix:* IDs must contain a digit; unit test `test_booking_word_not_redacted`. *Retest:* passes, and redactions fell to only real identifiers.
+2. **Reviewer names in verbatim text.** Justdial and complaint-forum rows began with reviewer names, and some texts named professionals. *Fix:* prefix patterns, honorific pattern and a private name list. *Retest:* name scan over published files is clean (`test_no_private_names_published`).
+3. **Taxonomy fit.** `salon_women` and `salon_spa_men` could not be told apart from most reviews. *Fix:* merged into `salon_beauty_spa` (taxonomy v1.1).
+
+### 8c. Human corrections of AI labels
+Pending the golden-set review. Each disagreement the researcher upholds will be logged in `pipeline/processed/corrections.json` with the original output preserved.
+
+## 9. Bias assessment
+- **Negative selection:** 81.8% of core items are negative. In the researcher's survey, 14 of 28 recent customers reported no issues.
+- **Silent churn:** only 1 item(s) describe a satisfied customer who did not return. Need-recognition themes are nearly absent, which may reflect what people post rather than what happens. This must be tested in interviews with non-returners.
+- **Missing attributes:** city stated in text for 1 core items (+44 from source tags), household type 0, acquisition channel 0.
+- **Source concentration:** trustpilot 62.8%, uc_company_hosted 10.5%, reddit 9.3%.
+- **Items, not people:** counts are feedback items. One person may author several.
+- No re-weighting has been applied. Re-weighting by star rating needs the Play Store rating distribution (collected by the Action), and it would not fix silent churn anyway.
+
+## 10. Reproduce
+See README: `scripts/import_feedback_v5.py`, `import_survey.py`, `clean.py`, `classify.py`, `compute.py`, `select_golden.py`, `build_evidence_log.py`. Tests: `pytest`, `node --test tests/core.test.mjs`, `tests/browser_smoke.mjs --live-ai` (runs in the *Test* GitHub Action on every push).

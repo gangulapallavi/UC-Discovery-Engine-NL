@@ -460,7 +460,7 @@ function goldenReport(m, labels) {
 V.log = () => {
   const cs = D.cleaning_stats || {}, runs = D.run_log || [];
   return `<h1>AI evidence log</h1>
-  <p class="lede">How the evidence was gathered, processed, labelled and checked. The full write-up is in <a href="docs/EVIDENCE_LOG.md">docs/EVIDENCE_LOG.md</a>.</p>
+  <p class="lede">How the evidence was gathered, processed, labelled and checked. The full write-up is in <a href="https://github.com/gangulapallavi/UC-Discovery-Engine-NL/blob/main/docs/EVIDENCE_LOG.md">docs/EVIDENCE_LOG.md</a>.</p>
   <h2>Source register</h2>
   ${table(["Source", "Platform(s)", "Raw", "Eligible", "Duplicates", "Other exclusions"], Object.entries(cs.per_source || {}).map(([k, v]) => [k, esc(Object.keys(D.stats.by_platform).join(", ")), v.raw_count || 0, v.eligible_count || 0, v.duplicate_count || 0, v.other_exclusions || 0]))}
   <p class="small">Window starts ${esc(cs.window_start)}. Exclusion reasons: ${esc(JSON.stringify(cs.exclusion_reasons))}. Items by platform: ${esc(sorted(D.stats.by_platform).map(([k, v]) => `${k} ${v}`).join(", "))}. Paraphrased vs verbatim: ${esc(JSON.stringify(D.stats.by_text_kind))}.</p>
