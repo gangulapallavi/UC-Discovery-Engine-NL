@@ -507,7 +507,7 @@ SEC.validation = () => {
     <div class="gdots">${dots}</div>
     <p class="small muted">${m ? `Each circle is one comment. The number shows how many of 4 answers the AI got the same as the person. The AI's answers were locked on ${esc(D.golden_set.built_at.slice(0, 10))}, before the person started.` : `Each circle will be one comment. It will show how many of 4 answers the AI got the same as the person. <strong>Waiting for the person's labels.</strong> The AI's answers were locked on ${esc(D.golden_set.built_at.slice(0, 10))}.`}</p>
     ${fieldPct.map(([l, v]) => hbar(l, v)).join("")}${hbar("All answers", all, true)}
-    <p class="small muted" style="margin-top:10px">Fair match score for "Booked again?": <strong>${k === null ? "–" : k.toFixed(2)}</strong> (it removes lucky matches; above 0.6 is good).${m ? ` With only ${rows.length} comments, this is a rough number.` : ""}</p></div>`;
+    <p class="small muted" style="margin-top:10px">Fair match score for "Booked again?": <strong>${k === null ? "–" : k.toFixed(2)}</strong> (it removes lucky matches; above 0.6 is good).${m ? ` With only ${rows.length} comments, this is a rough number.` : ""}</p>${m ? (() => { const lo = fieldPct.slice().sort((x, y) => x[1] - y[1])[0]; return `<p class="small" style="margin-top:6px"><strong>Biggest gap: ${esc(lo[0])} (${lo[1]}%).</strong> ${lo[0] === "Booked again?" ? "The AI only marks it when the words say so. The person often read it from the tone." : ""}</p>`; })() : ""}</div>`;
   const cell = (h, a) => rows.filter((r) => RS_GROUP(r.h.repeat_status) === h && RS_GROUP(r.a.repeat_status) === a).length;
   const matrix = `<div class="card">
     <h3>"Booked again?": where person and AI agree</h3>

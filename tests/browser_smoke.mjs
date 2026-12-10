@@ -85,7 +85,9 @@ check("summary: each picker button shows its own chart, one at a time", new Set(
 const vt = await p.locator("#validation").innerText();
 const cs = JSON.parse(fs.readFileSync("data/cleaning_stats.json"));
 check("evidence log: volume tiles use the real counts", vt.includes(String(Object.values(cs.per_source).reduce((t, x) => t + x.raw_count, 0))) && vt.includes(String(items.length)));
-check("evidence log: no accuracy shown before human labels", (await p.locator(".gdot.empty").count()) === JSON.parse(fs.readFileSync("data/golden_set.json")).items.length && (await p.locator(".cm-c.empty").count()) === 9);
+{ const nG = JSON.parse(fs.readFileSync("data/golden_set.json")).items.length, hl = JSON.parse(fs.readFileSync("data/golden_human_labels.json")).labels;
+  if (hl) check("evidence log: score uses the saved human labels", (await p.locator(".gdot:not(.empty)").count()) === Object.keys(hl).length && (await p.locator(".gdot.empty").count()) === 0);
+  else check("evidence log: no accuracy shown before human labels", (await p.locator(".gdot.empty").count()) === nG && (await p.locator(".cm-c.empty").count()) === 9); }
 await p.goto(base + "#validation"); await p.click('[data-act="vview"][data-v="fixes"]');
 check("evidence log: list of fixes present", (await p.locator("ol.corr li").count()) >= 5);
 check("interviews: listed as a source, empty until real interviews are imported", (await (async () => { await p.goto(base + "#sources"); await p.click('[data-act="sview"][data-v="other"]'); return p.locator("#sources").innerText(); })()).includes("Interviews: none added yet"));

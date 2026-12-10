@@ -1,1 +1,175 @@
-{"status": "pending", "note": "Replace this file with the frozen export from the AI evidence log section after blind labelling.", "labels": null}
+{
+ "round": 2,
+ "labeller_role": "researcher",
+ "frozen_at": "2026-12-10 (locked in the browser, exported as golden_set_comparison.csv)",
+ "taxonomy_version": "v1.1",
+ "labels": {
+  "R2-01": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "app_experience",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "support_resolution"
+   ],
+   "alternatives": []
+  },
+  "R2-02": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-03": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "price_perception",
+   "sentiment": "neutral",
+   "secondary_themes": [
+    "convenience_value",
+    "price_perception",
+    "other_emergent"
+   ],
+   "alternatives": []
+  },
+  "R2-04": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "availability_cancellation",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "support_resolution",
+    "app_experience"
+   ],
+   "alternatives": []
+  },
+  "R2-05": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-06": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "support_resolution",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "support_resolution",
+    "safety_privacy"
+   ],
+   "alternatives": []
+  },
+  "R2-07": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "app_experience",
+   "sentiment": "mixed",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-08": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-09": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "price_perception",
+   "sentiment": "neutral",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-10": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-11": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "safety_privacy",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "no_continuity",
+    "support_resolution",
+    "safety_privacy"
+   ],
+   "alternatives": []
+  },
+  "R2-12": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "app_experience",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "app_experience",
+    "other_emergent"
+   ],
+   "alternatives": [
+    "competitor_app"
+   ]
+  },
+  "R2-13": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "price_perception",
+   "sentiment": "neutral",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-14": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "price_perception",
+   "sentiment": "mixed",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-15": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "availability_cancellation",
+   "sentiment": "neutral",
+   "secondary_themes": [
+    "trust_inconsistency",
+    "support_resolution",
+    "app_experience"
+   ],
+   "alternatives": []
+  },
+  "R2-16": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-17": {
+   "repeat_status": "unknown",
+   "primary_theme": "app_experience",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "support_resolution"
+   ],
+   "alternatives": []
+  },
+  "R2-18": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "other_emergent",
+   "sentiment": "negative",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-19": {
+   "repeat_status": "intent_to_return",
+   "primary_theme": "availability_cancellation",
+   "sentiment": "neutral",
+   "secondary_themes": [],
+   "alternatives": []
+  },
+  "R2-20": {
+   "repeat_status": "intent_to_return",
+   "primary_theme": "price_perception",
+   "sentiment": "mixed",
+   "secondary_themes": [],
+   "alternatives": []
+  }
+ }
+}
