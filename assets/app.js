@@ -426,7 +426,7 @@ SEC.bias = () => {
 };
 
 // ---------------- validation
-const GK = "ucde-golden-v1";
+const GK = "ucde-golden-v2";
 const gload = () => JSON.parse(localStorage.getItem(GK) || '{"labels":{},"frozen":false}');
 const gsave = (g) => localStorage.setItem(GK, JSON.stringify(g));
 const gRows = (labels) => D.golden_set.items.map((g) => ({ g, h: labels[g.item_id] || {}, a: D.byId[g.evidence_id] || {} }));
@@ -514,7 +514,7 @@ SEC.validation = () => {
       ${table(["#", "Comment", "Person", "AI"], rows.filter(({ h, a }) => !S.onlyDis || G_FIELDS.some(([, , f]) => !f(h, a))).map(({ g: it, h, a }) => [it.item_id, `<span class="small">${esc(it.text.slice(0, 150))}…</span>`, `<span class="small">${esc(human(h.repeat_status))} · ${esc(tl(h.primary_theme))} · ${esc(h.sentiment)}</span>`, `<span class="small">${esc(human(a.repeat_status))} · ${esc(tl(a.primary_theme))} · ${esc(a.sentiment)}</span>`]))}
       <p class="tiny faint"><button class="link" data-act="g-csv">Download the comparison (CSV)</button> · <button class="link" data-act="g-json">Download the person's labels</button></p></details>`
     : `<details class="more" ${done ? "open" : ""}><summary>+ Label the ${nG} test comments yourself (${done} of ${nG} done)</summary>
-      <p class="muted small">These comments were picked by fixed rules (seed ${D.golden_set.seed}) to mix websites, moods and hard cases. Use your own judgement. Don't look at the AI's answers first. When all ${nG} are done, lock them to see the result.</p>
+      <p class="muted small">Label each comment using only its own words. Don't look at the AI's answers first. When all ${nG} are done, lock them to see the result.</p>
       ${D.golden_set.items.map((it) => { const cur = g.labels[it.item_id] || {}; const ok = cur.repeat_status && cur.primary_theme && cur.sentiment; return `<div class="ev" data-item="${it.item_id}"><div class="meta">${it.item_id} · ${esc(human(it.platform))}${it.text_kind === "paraphrase" ? " · paraphrase" : ""} ${ok ? `<span class="pill good">labelled</span>` : ""}</div><p class="quote">${esc(it.text)}</p>
         <div class="row">${sel("repeat_status", D.taxonomy.repeat_status, cur.repeat_status)}${sel("primary_theme", themeIds, cur.primary_theme, tl)}${sel("sentiment", D.taxonomy.sentiment, cur.sentiment)}</div>
         ${multi("secondary_themes", themeIds, cur.secondary_themes, tl)}${multi("alternatives", D.taxonomy.alternatives, cur.alternatives)}</div>`; }).join("")}

@@ -1,12 +1,19 @@
 """Pick ~20 golden-set items with documented, deterministic criteria (no look at whether the AI was right):
-cover every platform, positive and negative, explicit and unknown repeat status, alternatives mentioned,
+main services only, 8-40 words, cover every platform, positive and negative, explicit and unknown repeat status, alternatives mentioned,
 multi-label and needs_review cases, verbatim and paraphrased text. Seeded so the pick is reproducible."""
-import json, random
+import json, random, re
 from common import SITE_DATA, write_json, now_iso
 
 N = 20
+def is_title(t):  # headlines like 'Urban Company – Unlawful Use Of ...' are not real comments to label
+    w = [x for x in t.split() if x[:1].isalpha()]
+    return sum(x[0].isupper() for x in w) > 0.6 * len(w)
 def main():
-    ev = [r for r in json.load(open(SITE_DATA / "evidence.json")) if r.get("ai_labelled")]
+    # Only main services (InstaHelp and Native products are out of the case) and short, clear comments in the customer's own English words (8-40 words).
+    ev = [r for r in json.load(open(SITE_DATA / "evidence.json")) if r.get("ai_labelled") and r.get("core")
+          and r.get("category") not in ("instahelp", "native_products") and not re.search(r"insta ?help|daily (day )?small needs|\bmaids?\b|\bnative\b|\bdevices?\b|customers say| vs |\b(bhai|hai|aur|kaam|kya|nahi|nhi|acha|accha|bahut|bhut|dedo|rehte|usse|ache|ayesa|laga|kiya)\b|\.\.\.", r["raw_text"], re.I)
+          and r.get("text_kind") == "verbatim" and not r.get("translation_en") and r.get("platform") != "youtube"
+          and 8 <= len(re.findall(r"[A-Za-z]{2,}", r["raw_text"])) <= 40 and not is_title(r["raw_text"])]
     rnd = random.Random(20261209)
     rnd.shuffle(ev)
     want = [  # (criterion, predicate, how many)
