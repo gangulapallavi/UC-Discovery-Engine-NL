@@ -113,7 +113,7 @@ SEC.top = () => {
     <div class="controls"><span class="small muted">Show</span>
       <div class="seg" role="group" aria-label="Which reviews"><button data-act="scope" data-v="core" aria-pressed="${S.scope === "core"}">Main services</button><button data-act="scope" data-v="all" aria-pressed="${S.scope === "all"}">All reviews</button></div>
       <span class="tiny faint">Main services leave out InstaHelp and Native products.</span></div>
-    <details class="small faint" style="margin-top:12px"><summary>What are we trying to improve?</summary><p>The share of customers who book again within 90 days of their first booking in a month. Redos, warranty visits and refunded bookings don't count. Online comments can't tell us this number. They tell us the reasons behind it.</p></details>
+    <details class="small faint" style="margin-top:12px"><summary>Which number is this about?</summary><p>The share of customers who book again within 90 days of their first booking in a month. Redos, warranty visits and refunded bookings don't count. This engine does not measure that number. It finds the reasons behind it, from what customers say.</p></details>
   </div></section>`;
 };
 
