@@ -444,7 +444,7 @@ const RULES = `<details class="rules" open><summary><strong>Rules</strong> (the 
   <li><b>Secondary themes</b>: only other topics the words clearly name. Most short comments have none.</li>
   <li><b>Alternatives</b>: only if they say they used someone else instead. Comparing is not using.</li></ul></details>`;
 // Why the lock button is off: say how many comments still need all three picks.
-const gLeft = (done, n) => done >= n ? "All " + n + " done. You can lock them now." : `${done} of ${n} done. The button turns on when every comment has Repeat status, Primary theme and Sentiment picked. Unfinished ones have a red edge.`;
+const gLeft = (done, n) => done >= n ? "All " + n + " done. You can lock them now." : `${done} of ${n} done. The button turns on when every comment has Repeat status, Primary theme and Sentiment picked.`;
 const gload = () => JSON.parse(localStorage.getItem(GK) || '{"labels":{},"frozen":false}');
 const gsave = (g) => localStorage.setItem(GK, JSON.stringify(g));
 const gRows = (labels) => D.golden_set.items.map((g) => ({ g, h: labels[g.item_id] || {}, a: D.byId[g.evidence_id] || {} }));

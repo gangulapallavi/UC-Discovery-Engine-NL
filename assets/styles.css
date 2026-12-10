@@ -333,7 +333,6 @@ ol.corr details p{padding:0 20px 16px;margin:0}
 @media (min-width:900px){.ledger{grid-template-columns:1fr 1fr}.ledger li{padding:9px 12px;grid-template-columns:100px 1fr}}
 .three>.card:nth-child(1)::before{color:var(--c2)}.three>.card:nth-child(2)::before{color:var(--c5)}.three>.card:nth-child(3)::before{color:var(--c4)}
 
-.ev.todo{border-left:4px solid var(--problem)}
 #g-left{margin-left:10px;align-self:center}
 .rules{margin:10px 0 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--r)}
 .rules ul{margin:8px 0 0;padding-left:18px}.rules li{margin:4px 0}
