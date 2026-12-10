@@ -4,7 +4,7 @@ import * as Desk from "./desk.js";
 
 // =============================================================== data
 const D = {};
-const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels", "interviews"];
+const FILES = ["taxonomy", "evidence", "stats", "opportunities", "survey", "run_log", "cleaning_stats", "corrections", "golden_set", "business_context", "golden_human_labels", "interviews", "golden_round1"];
 async function loadData() {
   await Promise.all(FILES.map(async (f) => { try { D[f] = await fetch(`data/${f}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)); } catch { D[f] = null; } }));
   if (!D.golden_human_labels?.labels) D.golden_human_labels = null;
@@ -426,7 +426,23 @@ SEC.bias = () => {
 };
 
 // ---------------- validation
-const GK = "ucde-golden-v2";
+const GK = "ucde-golden-r2", GK1 = "ucde-golden-v2"; // round 2 (now) and round 1 (before) answers in this browser
+// Round 1 "before" score: saved file first, else the answers still in this browser.
+function round1() {
+  const set = D.golden_round1; if (!set) return null;
+  const loc = JSON.parse(localStorage.getItem(GK1) || "null");
+  const labels = set.labels || (loc?.frozen ? loc.labels : null); if (!labels) return null;
+  const rows = set.items.map((g) => ({ g, h: labels[g.item_id] || {}, a: D.byId[g.evidence_id] || {} })).filter((x) => x.h.repeat_status);
+  if (!rows.length) return null;
+  const fp = G_FIELDS.map(([, lab, f]) => [lab, Math.round((100 * rows.filter(({ h, a }) => f(h, a)).length) / rows.length)]);
+  return { n: rows.length, fp, all: Math.round((100 * rows.reduce((t, { h, a }) => t + G_FIELDS.filter(([, , f]) => f(h, a)).length, 0)) / (rows.length * 4)) };
+}
+const RULES = `<details class="rules" open><summary><strong>Rules</strong> (the AI follows the same ones)</summary><ul class="small">
+  <li><b>Booked again?</b> "Booked again" if they say they used it more than once or will use it again ("regular customer", "will book again"). "Stopped" if they say they quit or won't use it ("uninstalled", "never again", "switched to", or telling others "don't use it"). Anything else is "unknown". A bad review alone is not "Stopped".</li>
+  <li><b>Sentiment</b> comes from the words, not the stars. Positive: only good. Negative: only bad. Mixed: one good and one bad thing. Neutral: neither.</li>
+  <li><b>Primary theme</b> is what most of the comment is about. Only praise: "Easy and reliable (good)". Price or fees: price. Late, cancelled or no slot: cancellations. Customer care or refund: help team. Bad or rude work: quality. App, OTP or payment problem: app.</li>
+  <li><b>Secondary themes</b>: only other topics the words clearly name. Most short comments have none.</li>
+  <li><b>Alternatives</b>: only if they say they used someone else instead. Comparing is not using.</li></ul></details>`;
 // Why the lock button is off: say how many comments still need all three picks.
 const gLeft = (done, n) => done >= n ? "All " + n + " done. You can lock them now." : `${done} of ${n} done. The button turns on when every comment has Repeat status, Primary theme and Sentiment picked. Unfinished ones have a red edge.`;
 const gload = () => JSON.parse(localStorage.getItem(GK) || '{"labels":{},"frozen":false}');
@@ -484,8 +500,10 @@ SEC.validation = () => {
   const all = m ? Math.round((100 * rows.reduce((t, { h, a }) => t + G_FIELDS.filter(([, , f]) => f(h, a)).length, 0)) / (rows.length * 4)) : null;
   const k = m ? kappa(rows.map(({ h, a }) => [RS_GROUP(h.repeat_status), RS_GROUP(a.repeat_status)]), RS_CATS) : null;
   const hbar = (lab, v, strong) => `<div class="gbar ${strong ? "all" : ""}"><span>${strong ? `<strong>${lab}</strong>` : lab}</span><i><b style="width:${v ?? 0}%"></b></i><em>${v === null ? "–" : v + "%"}</em></div>`;
+  const r1 = round1();
+  const before = `<div class="card before"><h3>Round 1 (before)</h3>${r1 ? `<p class="small muted">${r1.n} harder comments, labelled before the shared rules existed.</p>${r1.fp.map(([l, v]) => hbar(l, v)).join("")}${hbar("All answers", r1.all, true)}${D.golden_round1.labels ? "" : `<p class="tiny"><button class="link" data-act="g-json1">Download round 1 answers</button></p>`}` : `<p class="small muted">Round 1 answers are not saved on this page yet.</p>`}</div>`;
   const golden = `<div class="card">
-    <h3>Test: person vs AI on ${nG} comments</h3>
+    <h3>${D.golden_set.round === 2 ? "Round 2 (now)" : "Test"}: person vs AI on ${nG} comments</h3>
     <div class="gdots">${dots}</div>
     <p class="small muted">${m ? `Each circle is one comment. The number shows how many of 4 answers the AI got the same as the person. The AI's answers were locked on ${esc(D.golden_set.built_at.slice(0, 10))}, before the person started.` : `Each circle will be one comment. It will show how many of 4 answers the AI got the same as the person. <strong>Waiting for the person's labels.</strong> The AI's answers were locked on ${esc(D.golden_set.built_at.slice(0, 10))}.`}</p>
     ${fieldPct.map(([l, v]) => hbar(l, v)).join("")}${hbar("All answers", all, true)}
@@ -515,8 +533,8 @@ SEC.validation = () => {
       <label class="small"><input type="checkbox" data-act="only-dis" ${S.onlyDis ? "checked" : ""}> Show only where they differ</label>
       ${table(["#", "Comment", "Person", "AI"], rows.filter(({ h, a }) => !S.onlyDis || G_FIELDS.some(([, , f]) => !f(h, a))).map(({ g: it, h, a }) => [it.item_id, `<span class="small">${esc(it.text.slice(0, 150))}…</span>`, `<span class="small">${esc(human(h.repeat_status))} · ${esc(tl(h.primary_theme))} · ${esc(h.sentiment)}</span>`, `<span class="small">${esc(human(a.repeat_status))} · ${esc(tl(a.primary_theme))} · ${esc(a.sentiment)}</span>`]))}
       <p class="tiny faint"><button class="link" data-act="g-csv">Download the comparison (CSV)</button> · <button class="link" data-act="g-json">Download the person's labels</button></p></details>`
-    : `<details class="more" ${done ? "open" : ""}><summary>+ Label the ${nG} test comments yourself (${done} of ${nG} done)</summary>
-      <p class="muted small">Label each comment using only its own words. Don't look at the AI's answers first. When all ${nG} are done, lock them to see the result.</p>
+    : `<details class="more" open><summary>+ Label the ${nG} test comments yourself (${done} of ${nG} done)</summary>
+      ${RULES}<p class="muted small">Label each comment using only its own words. Don't look at the AI's answers first. When all ${nG} are done, lock them to see the result.</p>
       ${D.golden_set.items.map((it) => { const cur = g.labels[it.item_id] || {}; const ok = cur.repeat_status && cur.primary_theme && cur.sentiment; return `<div class="ev ${ok ? "" : "todo"}" data-item="${it.item_id}"><div class="meta">${it.item_id} · ${esc(human(it.platform))}${it.text_kind === "paraphrase" ? " · paraphrase" : ""} ${ok ? `<span class="pill good">labelled</span>` : ""}</div><p class="quote">${esc(it.text)}</p>
         <div class="row">${sel("repeat_status", D.taxonomy.repeat_status, cur.repeat_status)}${sel("primary_theme", themeIds, cur.primary_theme, tl)}${sel("sentiment", D.taxonomy.sentiment, cur.sentiment)}</div>
         ${multi("secondary_themes", themeIds, cur.secondary_themes, tl)}${multi("alternatives", D.taxonomy.alternatives, cur.alternatives)}</div>`; }).join("")}
@@ -531,7 +549,7 @@ SEC.validation = () => {
       <div class="tile"><b>${st.n_quote_verified}/${st.n_core}</b><span>quotes found in the real comment</span></div>
     </div>
     <div class="seg" role="group" aria-label="AI evidence log view" style="margin:20px 0 16px"><button data-act="vview" data-v="score" aria-pressed="${S.vview === "score"}">Person vs AI test</button><button data-act="vview" data-v="fails" aria-pressed="${S.vview === "fails"}">Where the AI went wrong</button><button data-act="vview" data-v="fixes" aria-pressed="${S.vview === "fixes"}">Fixes we made (${corr.length})</button></div>
-    ${S.vview === "score" ? `<div class="grid g2">${golden}${matrix}</div>${form}` : S.vview === "fails" ? failed : `
+    ${S.vview === "score" ? `<div class="grid g2">${golden}${before}</div><div class="grid g2" style="margin-top:14px">${matrix}</div>${form}` : S.vview === "fails" ? failed : `
     <ol class="corr">${corr.map(([t, d, more]) => `<li><details><summary><span><strong>${t}</strong><span class="small muted">${d}</span></span><span class="det">More →</span></summary><p class="small">${more}</p></details></li>`).join("")}</ol>
     `}
   </div></section>`;
@@ -722,6 +740,7 @@ document.addEventListener("click", async (e) => {
     freeze: () => { const g = gload(); g.frozen = true; g.frozen_at = new Date().toISOString(); gsave(g); render(["validation", "top", "dash"]); },
     "g-reset": () => { if (!gload().frozen) { localStorage.removeItem(GK); render("validation"); } },
     "g-template": () => download("golden_set_labelling.csv", toCSV(D.golden_set.items.map((g) => ({ ...g, human_repeat_status: "", human_primary_theme: "", human_secondary_themes: "", human_sentiment: "", human_alternatives: "" })), ["item_id", "evidence_id", "source_url", "text", "human_repeat_status", "human_primary_theme", "human_secondary_themes", "human_sentiment", "human_alternatives"]), "text/csv"),
+    "g-json1": () => { const g = JSON.parse(localStorage.getItem(GK1) || "null"); if (!g?.labels) return; download("golden_round1_labels.json", JSON.stringify({ round: 1, labeller_role: "researcher", frozen_at: g.frozen_at, labels: g.labels }, null, 1), "application/json"); },
     "g-json": () => { const g = gload(); download("golden_human_labels.json", JSON.stringify({ labeller_role: "researcher", frozen_at: g.frozen_at, taxonomy_version: D.golden_set.taxonomy_version, labels: g.labels }, null, 1), "application/json"); },
     "g-csv": () => { const l = goldenLabels(); if (!l) return; download("golden_set_comparison.csv", toCSV(gRows(l).map(({ g, h, a }) => ({ item_id: g.item_id, evidence_id: g.evidence_id, source_url: g.source_url, text_excerpt: g.text.slice(0, 300), human_repeat_status: h.repeat_status, human_primary_theme: h.primary_theme, human_secondary_themes: h.secondary_themes, human_sentiment: h.sentiment, human_alternatives: h.alternatives, AI_repeat_status: a.repeat_status, AI_primary_theme: a.primary_theme, AI_secondary_themes: a.secondary_themes, AI_sentiment: a.sentiment, AI_alternatives: a.alternatives, AI_evidence_quote: a.supporting_quote, exact_match: ["repeat_status", "primary_theme", "sentiment"].every((f) => h[f] === a[f]), disagreement_type: ["repeat_status", "primary_theme", "sentiment"].filter((f) => h[f] !== a[f]).join("; ") })), ["item_id", "evidence_id", "source_url", "text_excerpt", "human_repeat_status", "human_primary_theme", "human_secondary_themes", "human_sentiment", "human_alternatives", "AI_repeat_status", "AI_primary_theme", "AI_secondary_themes", "AI_sentiment", "AI_alternatives", "AI_evidence_quote", "exact_match", "disagreement_type"]), "text/csv"); },
     "lab-run": labRun, "lab-back": () => { LAB.view--; renderLab(); }, "lab-next": () => { LAB.view++; renderLab(); },

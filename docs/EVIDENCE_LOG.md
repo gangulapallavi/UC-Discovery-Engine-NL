@@ -1,6 +1,6 @@
 # AI Evidence Log: UC Discovery Engine (Part 1)
 
-Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-09T21:21:13+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
+Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-10T19:44:48+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
 
 ## 1. Objective, metric and scope
 **Metric.** For a selected month, each customer whose first completed booking that month is in a core category (InstaHelp excluded) is an anchor, counted once. Numerator: anchors with at least one later qualifying completed booking (any category) within 90 days, excluding redos, warranty claims and refunded bookings. Denominator: anchors with a fully observed 90-day window. **Public feedback cannot measure this rate.** Stated intent is not completed behaviour, and review frequencies are never converted into a retention rate.
@@ -42,8 +42,9 @@ Pipeline: collect or import → 18-month window → minimum 6 words → exact an
 | R20261209192458 | import | claude-opus-5-5 (Claude Code session, batch run 1) | classify-v1.0 | 172 | 172 | 0 | 5 | 0 |
 | R20261209210416 | import | claude-opus-5-5 (Claude Code session, batch run 2: stratified sample of store reviews) | classify-v1.0 | 639 | 639 | 0 | 0 | 0 |
 | R20261209212112 | import | claude-opus-5-5 (Claude Code session, run 3: hand-copied YouTube comments) | classify-v1.0 | 12 | 12 | 0 | 0 | 0 |
+| R20261210194444 | import | claude-opus-5-5 (Claude Code session, run 4: round-2 test set re-read with rule card v1.1) | classify-v1.1 | 20 | 20 | 0 | 0 | 0 |
 
-Batch labels were produced by Claude (claude-opus-5-5) in a Claude Code session following `prompts/classify_v1.md`, written to `pipeline/labels/labels_run1.jsonl` (run 1, researcher set) and `pipeline/labels/labels_run2.jsonl` (run 2, store-review sample; batch files `run2_batch*.py`) and `pipeline/labels/labels_run3.jsonl` (run 3, hand-copied YouTube), and imported through `scripts/classify.py`, which applies all the checks. Runs are idempotent: a re-run replaces labels by evidence_id, so nothing is double-counted. Live analysis on the site uses in-browser models: WebLLM (Qwen2.5-1.5B or Llama-3.2-1B, same prompt) or Transformers.js zero-shot (`Xenova/nli-deberta-v3-xsmall`) plus `Xenova/all-MiniLM-L6-v2` embeddings. Prompts: `prompts/classify_v1.md`, `prompts/assistant_v1.md`, `prompts/synthesis_v1.md`.
+Batch labels were produced by Claude (claude-opus-5-5) in a Claude Code session following `prompts/classify_v1.md`, written to `pipeline/labels/labels_run1.jsonl` (run 1, researcher set) and `pipeline/labels/labels_run2.jsonl` (run 2, store-review sample; batch files `run2_batch*.py`) and `pipeline/labels/labels_run3.jsonl` (run 3, hand-copied YouTube), `pipeline/labels/labels_run4.jsonl` (run 4, round-2 test set re-read with rule card v1.1), and imported through `scripts/classify.py`, which applies all the checks. Runs are idempotent: a re-run replaces labels by evidence_id, so nothing is double-counted. Live analysis on the site uses in-browser models: WebLLM (Qwen2.5-1.5B or Llama-3.2-1B, same prompt) or Transformers.js zero-shot (`Xenova/nli-deberta-v3-xsmall`) plus `Xenova/all-MiniLM-L6-v2` embeddings. Prompts: `prompts/classify_v1.md`, `prompts/assistant_v1.md`, `prompts/synthesis_v1.md`.
 
 ## 5. Taxonomy v1.1 and theme discovery
 | theme | starting hypothesis | items (core, any position) |
@@ -65,7 +66,7 @@ Batch labels were produced by Claude (claude-opus-5-5) in a Claude Code session 
 | Safety, privacy and conduct | no | 8 |
 | Other / emergent | no | 3 |
 
-Emergent themes proposed by the AI (not in the starting taxonomy): property_damage (17), service_option_removed (7), loyalty_not_valued (2), diagnosis_distrust (2), worker_fairness_concern (1), cannot_verify_work (1), pro_initiated_off_app (1), rating_credibility (1), post_service_safety (1). *Property damage* recurred often enough to become opportunity O13. *Diagnosis distrust* became O14.
+Emergent themes proposed by the AI (not in the starting taxonomy): property_damage (16), service_option_removed (7), diagnosis_distrust (2), worker_fairness_concern (1), loyalty_not_valued (1), cannot_verify_work (1), pro_initiated_off_app (1), rating_credibility (1), post_service_safety (1). *Property damage* recurred often enough to become opportunity O13. *Diagnosis distrust* became O14.
 Change log: v1.1 (2026-12-09): merged salon_women and salon_spa_men into salon_beauty_spa, because most reviews do not say whose service it was; added contradicts_themes for counter-evidence.
 
 ## 6. Opportunity comparison method
@@ -83,21 +84,27 @@ Weights (proposed, not official): evidence_strength 30%, retention_relevance 25%
 | O2 | Customers do not know when a service should be repeated, so the right moment passes. | 1/647 | 2 | 1 | 1 |
 | O3 | Nothing links one completed booking to the next (history, care advice, follow-up), so the relationship ends at completion. | 4/647 | 0 | 3 | 1 |
 | O4 | Customers who liked a professional want them again and leave (or take them off-app) when they cannot. | 6/647 | 1 | 3 | 2 |
-| O5 | For the next need, customers default to local providers, neighbours or WhatsApp contacts. | 17/647 | 7 | 3 | 3 |
+| O5 | For the next need, customers default to local providers, neighbours or WhatsApp contacts. | 17/647 | 6 | 3 | 3 |
 | O6 | UC is used only for breakdowns, so bookings are rare and unpredictable. | 0/647 | 3 | 0 | None |
 | O7 | Customers struggle to pick the right service or package and stall or mis-book. | 22/647 | 0 | 6 | 3 |
 | O8 | Households lack a view of what needs care and when. | 1/647 | 0 | 1 | 1 |
 | O9 | Variable quality between visits makes customers unsure the next booking will be as good. | 134/647 | 20 | 10 | 5 |
 | O10 | Poor complaint resolution after a bad visit ends the relationship. | 162/647 | 5 | 8 | 5 |
 | O11 | No slots, delays and cancellations push customers to alternatives at the moment of need. | 121/647 | 0 | 6 | 5 |
-| O13 | Fear of damage to fittings, floors or appliances during a service makes customers hesitant to let UC into the home again. | 17/647 | 0 | 3 | 3 |
+| O13 | Fear of damage to fittings, floors or appliances during a service makes customers hesitant to let UC into the home again. | 16/647 | 0 | 3 | 3 |
 | O14 | Customers doubt repair diagnoses and quotes, check with brand or local technicians, and take the next repair elsewhere. | 2/647 | 0 | 2 | 1 |
 | O12 | Perceived high prices or add-on charges deter rebooking. **(rejected: constraint)** | 145/647 | 9 | 7 | 5 |
 
 ## 7. Validation: golden set
-20 items selected deterministically (seed 20261209). Criteria: explicit repeat or non-repeat (5), alternative provider mentioned (3), positive or mixed (3), flagged for review / low confidence (2), multi-label (2+ secondary themes) (2), verbatim customer text (3), any other platform not yet covered (2). Fields compared: repeat_status, primary_theme, secondary_themes, sentiment, alternatives.
+20 items selected deterministically (seed 20261211). Criteria: short and clear, 1 star (4), short and clear, 5 star (4), short and clear, 3 star (4), short and clear, 2 star (4), short and clear, 4 star (4). Fields compared: repeat_status, primary_theme, secondary_themes, sentiment, alternatives.
 **Status: pending.** The researcher has not yet labelled the items blind. No accuracy figure is claimed. The protocol: label on the Validation page without opening the AI labels → freeze → reveal → export → commit `data/golden_human_labels.json`.
-Note: the golden set is drawn from the same run it evaluates, and the AI labels were produced before selection. Prompt tuning after the golden set would need a separate development set.
+
+**Round 2.** Round 2 test set: 20 short, clear comments, picked on the TEXT ONLY (never on the AI's answers or on whether it was right).
+Rules: main services only (no InstaHelp / Native), the customer's own English words, 6-25 words, at most 2 sentences,
+not a headline, not in round 1, has a star rating. Then 4 comments per star (1 to 5) so happy and unhappy are mixed.
+Seeded so anyone can re-run it and get the same 20. Round 1 is kept in golden_round1.json as the 'before' score. After round 1 (harder comments, labelled before shared rules), a shared rule card was added to the prompt (classify-v1.1) and shown to the human labeller. The 20 round-2 comments were picked on the text only and locked first; then Claude re-read them with the v1.1 rules (run 4, `pipeline/labels/labels_run4.jsonl`) before any round-2 human label existed. Round 2 measures agreement on short, clear comments with shared rules; it is not an accuracy figure for hard or long comments.
+Round 1 (before): human labels were kept in the labeller's browser and are not yet saved in the repo; no round-1 figure is claimed here.
+Note: the golden set is drawn from the same run it evaluates. Rules changed after round 1, so round 1 is a development set and round 2 the check.
 
 ## 8. Errors caught and corrections
 ### 8a. Automatic guardrail catches (AI output rejected by code)
@@ -120,8 +127,8 @@ Note: the golden set is drawn from the same run it evaluates, and the AI labels 
 Pending the golden-set review. Each disagreement the researcher upholds will be logged in `pipeline/processed/corrections.json` with the original output preserved.
 
 ## 9. Bias assessment
-- **Negative selection:** 56.3% of core items are negative. In the researcher's survey, 14 of 28 recent customers reported no issues.
-- **Silent churn:** only 2 item(s) describe a satisfied customer who did not return. Need-recognition themes are nearly absent, which may reflect what people post rather than what happens. This must be tested in interviews with non-returners.
+- **Negative selection:** 57.2% of core items are negative. In the researcher's survey, 14 of 28 recent customers reported no issues.
+- **Silent churn:** only 1 item(s) describe a satisfied customer who did not return. Need-recognition themes are nearly absent, which may reflect what people post rather than what happens. This must be tested in interviews with non-returners.
 - **Missing attributes:** city stated in text for 11 core items (+44 from source tags), household type 2, acquisition channel 1.
 - **Source concentration:** google_play 77.9%, app_store 15.7%, trustpilot 3.9%.
 - **Items, not people:** counts are feedback items. One person may author several.

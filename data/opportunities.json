@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T21:21:13+00:00",
+ "built_at": "2026-12-10T19:44:48+00:00",
  "config_version": "opp-v1.1",
  "weights": {
   "evidence_strength": 0.3,
@@ -211,7 +211,6 @@
     "EB422A7E3",
     "EF326D639",
     "EE951752D",
-    "E727F8774",
     "E21E7ED5A",
     "E4CC02D3E"
    ],
@@ -232,7 +231,7 @@
     "n_sources": 3,
     "share_explicit": 0.94,
     "share_verbatim": 0.76,
-    "counter_ratio": 0.41
+    "counter_ratio": 0.35
    },
    "weighted_score": 18.0,
    "dimensions_scored": [
@@ -990,28 +989,26 @@
     "E9120C2D2",
     "E92CAF47C",
     "E4A9A6B94",
-    "E8DDD2FBD",
     "EF99FA535",
     "E1F1C0D14"
    ],
    "counter_ids": [],
-   "n_support": 17,
+   "n_support": 16,
    "n_eligible": 647,
    "source_diversity": {
     "youtube": 3,
     "trustpilot": 7,
-    "reddit": 7
+    "reddit": 6
    },
    "repeat_mix": {
     "unknown": 15,
-    "completed_repeat": 1,
-    "explicit_non_repeat": 1
+    "completed_repeat": 1
    },
    "evidence_detail": {
-    "n_support": 17,
+    "n_support": 16,
     "n_sources": 3,
     "share_explicit": 1.0,
-    "share_verbatim": 0.59,
+    "share_verbatim": 0.56,
     "counter_ratio": 0.0
    },
    "weighted_score": 18.0,

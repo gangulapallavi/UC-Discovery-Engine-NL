@@ -335,3 +335,5 @@ ol.corr details p{padding:0 20px 16px;margin:0}
 
 .ev.todo{border-left:4px solid var(--problem)}
 #g-left{margin-left:10px;align-self:center}
+.rules{margin:10px 0 14px;padding:10px 14px;border:1px solid var(--rule);border-radius:var(--r)}
+.rules ul{margin:8px 0 0;padding-left:18px}.rules li{margin:4px 0}

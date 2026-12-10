@@ -42,7 +42,7 @@ def main():
     A("## 4. Models, prompts and runs")
     A("| run | backend | model | prompt | attempted | ok | failed | schema problems | unverified quotes |\n|---|---|---|---|---|---|---|---|---|")
     for r in RUNS: A(f"| {r['run_id']} | {r['backend']} | {r['model_version']} | {r['prompt_version']} | {r['n_attempted']} | {r['n_ok']} | {r['n_failed']} | {r['n_schema_problems']} | {r['n_quote_unverified']} |")
-    A("\nBatch labels were produced by Claude (claude-opus-5-5) in a Claude Code session following `prompts/classify_v1.md`, written to `pipeline/labels/labels_run1.jsonl` (run 1, researcher set) and `pipeline/labels/labels_run2.jsonl` (run 2, store-review sample; batch files `run2_batch*.py`) and `pipeline/labels/labels_run3.jsonl` (run 3, hand-copied YouTube), and imported through `scripts/classify.py`, which applies all the checks. Runs are idempotent: a re-run replaces labels by evidence_id, so nothing is double-counted. Live analysis on the site uses in-browser models: WebLLM (Qwen2.5-1.5B or Llama-3.2-1B, same prompt) or Transformers.js zero-shot (`Xenova/nli-deberta-v3-xsmall`) plus `Xenova/all-MiniLM-L6-v2` embeddings. Prompts: `prompts/classify_v1.md`, `prompts/assistant_v1.md`, `prompts/synthesis_v1.md`.\n")
+    A("\nBatch labels were produced by Claude (claude-opus-5-5) in a Claude Code session following `prompts/classify_v1.md`, written to `pipeline/labels/labels_run1.jsonl` (run 1, researcher set) and `pipeline/labels/labels_run2.jsonl` (run 2, store-review sample; batch files `run2_batch*.py`) and `pipeline/labels/labels_run3.jsonl` (run 3, hand-copied YouTube), `pipeline/labels/labels_run4.jsonl` (run 4, round-2 test set re-read with rule card v1.1), and imported through `scripts/classify.py`, which applies all the checks. Runs are idempotent: a re-run replaces labels by evidence_id, so nothing is double-counted. Live analysis on the site uses in-browser models: WebLLM (Qwen2.5-1.5B or Llama-3.2-1B, same prompt) or Transformers.js zero-shot (`Xenova/nli-deberta-v3-xsmall`) plus `Xenova/all-MiniLM-L6-v2` embeddings. Prompts: `prompts/classify_v1.md`, `prompts/assistant_v1.md`, `prompts/synthesis_v1.md`.\n")
     A(f"## 5. Taxonomy {T['taxonomy_version']} and theme discovery")
     A("| theme | starting hypothesis | items (core, any position) |\n|---|---|---|")
     for t in T["themes"]: A(f"| {t['label']} | {'yes' if t['hypothesis'] else 'no'} | {S['any_theme'].get(t['id'],0)} |")
@@ -59,7 +59,13 @@ def main():
         A(f"Human labels frozen {GH.get('frozen_at')}. See the Validation page for agreement, micro-F1 and Wilson intervals.")
     else:
         A("**Status: pending.** The researcher has not yet labelled the items blind. No accuracy figure is claimed. The protocol: label on the Validation page without opening the AI labels → freeze → reveal → export → commit `data/golden_human_labels.json`.")
-    A(f"Note: the golden set is drawn from the same run it evaluates, and the AI labels were produced before selection. Prompt tuning after the golden set would need a separate development set.\n")
+    R1 = read_json(SITE_DATA / "golden_round1.json", {})
+    if G.get("round") == 2:
+        A("\n**Round 2.** " + G.get("selection", "") + " After round 1 (harder comments, labelled before shared rules), a shared rule card was added to the prompt (classify-v1.1) and shown to the human labeller. "
+          "The 20 round-2 comments were picked on the text only and locked first; then Claude re-read them with the v1.1 rules (run 4, `pipeline/labels/labels_run4.jsonl`) before any round-2 human label existed. "
+          "Round 2 measures agreement on short, clear comments with shared rules; it is not an accuracy figure for hard or long comments.")
+        A("Round 1 (before): " + (f"{len(R1.get('items', []))} items; human labels saved in `data/golden_round1.json`." if R1.get("labels") else "human labels were kept in the labeller's browser and are not yet saved in the repo; no round-1 figure is claimed here."))
+    A(f"Note: the golden set is drawn from the same run it evaluates. Rules changed after round 1, so round 1 is a development set and round 2 the check.\n")
     A("## 8. Errors caught and corrections")
     A("### 8a. Automatic guardrail catches (AI output rejected by code)")
     A("| evidence_id | what the AI said | what code did |\n|---|---|---|")

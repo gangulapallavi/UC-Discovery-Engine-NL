@@ -1,6 +1,7 @@
 {
- "built_at": "2026-12-10T19:04:39+00:00",
- "seed": 20261209,
+ "round": 2,
+ "built_at": "2026-12-10T19:43:51+00:00",
+ "seed": 20261211,
  "taxonomy_version": "v1.1",
  "fields_compared": [
   "repeat_status",
@@ -9,187 +10,189 @@
   "sentiment",
   "alternatives"
  ],
- "protocol": "Label every item yourself before revealing AI labels. Labels freeze on submit. The golden set is drawn from the same run that was labelled, so it measures this run, not unseen data.",
+ "selection": "Round 2 test set: 20 short, clear comments, picked on the TEXT ONLY (never on the AI's answers or on whether it was right).\nRules: main services only (no InstaHelp / Native), the customer's own English words, 6-25 words, at most 2 sentences,\nnot a headline, not in round 1, has a star rating. Then 4 comments per star (1 to 5) so happy and unhappy are mixed.\nSeeded so anyone can re-run it and get the same 20. Round 1 is kept in golden_round1.json as the 'before' score.",
+ "pool_size": 243,
+ "protocol": "Picked on the text only and locked before anyone compared answers. Label every item yourself before seeing the AI's labels.",
  "items": [
   {
-   "item_id": "G01",
-   "evidence_id": "E9DE6D4E4",
+   "item_id": "R2-01",
+   "evidence_id": "E810A5BB6",
    "platform": "google_play",
    "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "highly disappointing , horrible , didn't give my money back , making everyone uninstall it , ridiculous experience. never ever recomend it to anyone. just saying we will refund ur money. ,but not refunding nor taking booking horrible horrible experience",
+   "text": "app is not customer friendly with respect to customer service and grievance handling",
    "text_kind": "verbatim",
-   "selection_reason": "explicit repeat or non-repeat"
+   "selection_reason": "short and clear, 1 star"
   },
   {
-   "item_id": "G02",
-   "evidence_id": "E4B5B7F39",
+   "item_id": "R2-02",
+   "evidence_id": "EB5C56FFE",
    "platform": "google_play",
    "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "worthless app rubbish service do not use urban Company service. the plumber abandoned his job and ran away. no proper response from customer support",
+   "text": "Uc service is very comfortable and convenient",
    "text_kind": "verbatim",
-   "selection_reason": "explicit repeat or non-repeat"
+   "selection_reason": "short and clear, 5 star"
   },
   {
-   "item_id": "G03",
-   "evidence_id": "EA595C53B",
-   "platform": "app_store",
-   "source_url": "https://apps.apple.com/in/app/id1032480595",
-   "text": "Why is the price changing and increasing on every booking?. Try to keep standard pricing",
-   "text_kind": "verbatim",
-   "selection_reason": "explicit repeat or non-repeat"
-  },
-  {
-   "item_id": "G04",
-   "evidence_id": "E687E03A7",
-   "platform": "app_store",
-   "source_url": "https://apps.apple.com/in/app/id1032480595",
-   "text": "Expensive for service. Several times we are booking all the timeUC is charging consultation fees",
-   "text_kind": "verbatim",
-   "selection_reason": "explicit repeat or non-repeat"
-  },
-  {
-   "item_id": "G05",
-   "evidence_id": "ED90E0EC4",
+   "item_id": "R2-03",
+   "evidence_id": "E82C5896E",
    "platform": "google_play",
    "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "services quality has reduced a lot! Prices became very expensive for everything. payment after service option has been disabled completely! Utterly disappointed. Need to find alternative apps. UC started to think it is the only one and taking advantage of this.",
+   "text": "iam eh regular costumer..but no discount",
    "text_kind": "verbatim",
-   "selection_reason": "explicit repeat or non-repeat"
+   "selection_reason": "short and clear, 3 star"
   },
   {
-   "item_id": "G06",
-   "evidence_id": "EF326D639",
+   "item_id": "R2-04",
+   "evidence_id": "EE55E9FCB",
    "platform": "google_play",
    "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "i will definitely recommend everyone to UC sometimes friends relatives dont show up About UC is like god helping you when u need them",
+   "text": "no booking slot available very poor service",
    "text_kind": "verbatim",
-   "selection_reason": "alternative provider mentioned"
+   "selection_reason": "short and clear, 2 star"
   },
   {
-   "item_id": "G07",
-   "evidence_id": "E83231D1C",
-   "platform": "app_store",
-   "source_url": "https://apps.apple.com/in/app/id1032480595",
-   "text": "Costly. To me, the services are too costly compared to local repairs. I’ll stay away from the app and prefer local people going forward. This can at best be used for price comparison and background .",
+   "item_id": "R2-05",
+   "evidence_id": "E727F8774",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "Always rate very good by comparing nobroker.",
    "text_kind": "verbatim",
-   "selection_reason": "alternative provider mentioned"
+   "selection_reason": "short and clear, 4 star"
   },
   {
-   "item_id": "G08",
-   "evidence_id": "E4CC02D3E",
+   "item_id": "R2-06",
+   "evidence_id": "E8369DCB7",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "fake and misleading advertisements. The customer service was very poor, the executive was rude and illogical and the grievance redressal is missing.",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 1 star"
+  },
+  {
+   "item_id": "R2-07",
+   "evidence_id": "E6515A6FA",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "the app goes blank the otp doesnt come - this keep happening- I can share screen shot",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 2 star"
+  },
+  {
+   "item_id": "R2-08",
+   "evidence_id": "ECE4219B4",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "the staff is polite and quality of work is also great.",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 5 star"
+  },
+  {
+   "item_id": "R2-09",
+   "evidence_id": "E21B5306E",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "Prices are on the higher side",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 4 star"
+  },
+  {
+   "item_id": "R2-10",
+   "evidence_id": "E27E387AC",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "Urban Company works from door to door and does a very good job. The partners are very good at any company.",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 5 star"
+  },
+  {
+   "item_id": "R2-11",
+   "evidence_id": "E0B9CDCD3",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "the lady didnt knw her work,was rude n troublesome.Her name was [name].",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 1 star"
+  },
+  {
+   "item_id": "R2-12",
+   "evidence_id": "E8DDD2FBD",
    "platform": "reddit",
-   "source_url": "https://www.reddit.com/r/GatedCommunitiesIndia/comments/1xdbj3v/vijayadashami_deep_cleaning_in_bangalore_urban/",
-   "text": "On time, good teams, very professional. A few folks in our building including us use them.",
+   "source_url": "https://www.reddit.com/r/chennaicity/comments/1lxv1ky/urban_company_bathroom_intense_cleaning/",
+   "text": "I had the similar experience with urban company, switched to nobroker cleaning after a bad experience and the difference was the products they use.",
    "text_kind": "verbatim",
-   "selection_reason": "alternative provider mentioned"
+   "selection_reason": "short and clear, 4 star"
   },
   {
-   "item_id": "G09",
-   "evidence_id": "EE4C2C087",
+   "item_id": "R2-13",
+   "evidence_id": "EA10E4528",
    "platform": "google_play",
    "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "Very quick and efficient service. We are very happy with his professional service in solving our problems.Thanks to UC for sending us the right person for solving my problems in replacing the toilet seat, flush tank and water leakage.",
+   "text": "repairs are expensive through this app",
    "text_kind": "verbatim",
-   "selection_reason": "positive or mixed"
+   "selection_reason": "short and clear, 3 star"
   },
   {
-   "item_id": "G10",
-   "evidence_id": "E180A1E6B",
+   "item_id": "R2-14",
+   "evidence_id": "E33621D73",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "charging extra towards platform fee and service charges for visit and rectification",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 2 star"
+  },
+  {
+   "item_id": "R2-15",
+   "evidence_id": "E839FC8F5",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "good but unreliable since lot of last minute cancelation",
+   "text_kind": "verbatim",
+   "selection_reason": "short and clear, 3 star"
+  },
+  {
+   "item_id": "R2-16",
+   "evidence_id": "E1722FBD7",
    "platform": "app_store",
    "source_url": "https://apps.apple.com/in/app/id1032480595",
-   "text": "Helpful. This idea of business is very good.",
+   "text": "[name]. After multiple cancellations from our side they have provided good services",
    "text_kind": "verbatim",
-   "selection_reason": "positive or mixed"
+   "selection_reason": "short and clear, 5 star"
   },
   {
-   "item_id": "G11",
-   "evidence_id": "E0733DDCA",
+   "item_id": "R2-17",
+   "evidence_id": "EDB820323",
    "platform": "google_play",
    "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "The services given by [name] were exceptionally good.",
+   "text": "only AI taking with us , No human interaction in customer care",
    "text_kind": "verbatim",
-   "selection_reason": "positive or mixed"
+   "selection_reason": "short and clear, 3 star"
   },
   {
-   "item_id": "G12",
-   "evidence_id": "ED047B45C",
+   "item_id": "R2-18",
+   "evidence_id": "E146DFEC0",
    "platform": "google_play",
    "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "very bad poor service company didnt co-operate in payment part they disagreed at the end after completed deal",
+   "text": "very bad service not delivered promise",
    "text_kind": "verbatim",
-   "selection_reason": "flagged for review / low confidence"
+   "selection_reason": "short and clear, 1 star"
   },
   {
-   "item_id": "G13",
-   "evidence_id": "E608A2B13",
-   "platform": "google_play",
-   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "very poor service don't call them don't waste your money and time,very bad experience",
-   "text_kind": "verbatim",
-   "selection_reason": "flagged for review / low confidence"
-  },
-  {
-   "item_id": "G14",
-   "evidence_id": "E9D95CB6E",
-   "platform": "justdial",
-   "source_url": "https://www.justdial.com/Bangalore/Urban-Company-Koramangala-6th-Block/080PXX80-XX80-150714154256-L2U3_BZDET/reviews",
-   "text": "I got tile grouting for my bathroom, was waiting for the seepage to dry , but it got worse and now they have stop responding",
-   "text_kind": "verbatim",
-   "selection_reason": "multi-label (2+ secondary themes)"
-  },
-  {
-   "item_id": "G15",
-   "evidence_id": "E00ACD359",
-   "platform": "mouthshut",
-   "source_url": "https://www.mouthshut.com/product-reviews/urban-company-reviews-926055417",
-   "text": "I asked them to book cleaning for my office they asked me to book 3 BHK. I did the same but after that they cancelled my service and charges me cancellation 699.",
-   "text_kind": "verbatim",
-   "selection_reason": "multi-label (2+ secondary themes)"
-  },
-  {
-   "item_id": "G16",
-   "evidence_id": "EAABD87E2",
-   "platform": "google_play",
-   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "Need latest technology T&P items. pl check your technician tool kit before take service order",
-   "text_kind": "verbatim",
-   "selection_reason": "verbatim customer text"
-  },
-  {
-   "item_id": "G17",
-   "evidence_id": "E39A10710",
-   "platform": "google_play",
-   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
-   "text": "good service but sometime come lazy person to do work",
-   "text_kind": "verbatim",
-   "selection_reason": "verbatim customer text"
-  },
-  {
-   "item_id": "G18",
-   "evidence_id": "EA3A2D3E4",
+   "item_id": "R2-19",
+   "evidence_id": "EA625FF95",
    "platform": "app_store",
    "source_url": "https://apps.apple.com/in/app/id1032480595",
-   "text": "Kitchen Cleaning. Very comprehensive service patiently done by UC rep .",
+   "text": "Uninformed cancellation. Despite prior booking, cancellation of the service is done and that too without prior information",
    "text_kind": "verbatim",
-   "selection_reason": "verbatim customer text"
+   "selection_reason": "short and clear, 2 star"
   },
   {
-   "item_id": "G19",
-   "evidence_id": "EEEEE8583",
-   "platform": "complaint_forum",
-   "source_url": "https://voxya.com/consumer-complaints/laptop-damaged/220084",
-   "text": "Urban company – My order was cancelled my the company and I didn t get the complete refund",
+   "item_id": "R2-20",
+   "evidence_id": "ECEDD39B2",
+   "platform": "google_play",
+   "source_url": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap&hl=en_IN",
+   "text": "u r rates to high plz lower the rates because we are also paid tax also so plz little lower the rates thanks",
    "text_kind": "verbatim",
-   "selection_reason": "any other platform not yet covered"
-  },
-  {
-   "item_id": "G20",
-   "evidence_id": "E49E47B78",
-   "platform": "trustpilot",
-   "source_url": "https://www.trustpilot.com/review/www.urbancompany.com?page=4",
-   "text": "After paying and assigning their professional, urban company professional [name] doesnt come today. And no intimation of her of not coming.",
-   "text_kind": "verbatim",
-   "selection_reason": "any other platform not yet covered"
+   "selection_reason": "short and clear, 4 star"
   }
  ]
 }

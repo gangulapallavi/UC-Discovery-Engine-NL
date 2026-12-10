@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T21:21:13+00:00",
+ "built_at": "2026-12-10T19:44:48+00:00",
  "n_items": 2778,
  "n_unlabelled": 1955,
  "by_platform_labelled": {
@@ -69,8 +69,8 @@
  },
  "undated": 24,
  "sentiment": {
-  "negative": 364,
-  "mixed": 58,
+  "negative": 370,
+  "mixed": 52,
   "positive": 215,
   "neutral": 9,
   "unknown": 1
@@ -134,8 +134,8 @@
   "same_professional": 3
  },
  "any_theme": {
-  "trust_inconsistency": 134,
   "support_resolution": 162,
+  "trust_inconsistency": 134,
   "price_perception": 145,
   "convenience_value": 200,
   "availability_cancellation": 121,
@@ -143,14 +143,14 @@
   "emergent:service_option_removed": 7,
   "choice_difficulty": 22,
   "local_preference": 17,
-  "emergent:property_damage": 17,
-  "no_continuity": 4,
+  "emergent:property_damage": 16,
   "same_professional": 6,
+  "no_continuity": 4,
   "maintenance_visibility": 1,
-  "emergent:loyalty_not_valued": 2,
   "other_emergent": 3,
   "safety_privacy": 8,
   "emergent:worker_fairness_concern": 1,
+  "emergent:loyalty_not_valued": 1,
   "interval_uncertainty": 1,
   "emergent:cannot_verify_work": 1,
   "emergent:pro_initiated_off_app": 1,
@@ -174,9 +174,9 @@
  },
  "emergent": {
   "service_option_removed": 7,
-  "property_damage": 17,
-  "loyalty_not_valued": 2,
+  "property_damage": 16,
   "worker_fairness_concern": 1,
+  "loyalty_not_valued": 1,
   "cannot_verify_work": 1,
   "pro_initiated_off_app": 1,
   "rating_credibility": 1,
@@ -290,7 +290,7 @@
    "explicit_non_repeat": 1
   },
   "emergent:loyalty_not_valued": {
-   "completed_repeat": 2
+   "completed_repeat": 1
   },
   "emergent:post_service_safety": {
    "unknown": 1
@@ -300,8 +300,7 @@
   },
   "emergent:property_damage": {
    "unknown": 15,
-   "completed_repeat": 1,
-   "explicit_non_repeat": 1
+   "completed_repeat": 1
   },
   "emergent:rating_credibility": {
    "unknown": 1
@@ -344,8 +343,8 @@
    "positive": 1
   },
   "trust_inconsistency": {
-   "negative": 122,
-   "mixed": 9,
+   "negative": 123,
+   "mixed": 8,
    "positive": 3
   },
   "convenience_value": {
@@ -354,15 +353,15 @@
    "negative": 4
   },
   "price_perception": {
-   "mixed": 24,
-   "negative": 112,
+   "mixed": 20,
+   "negative": 116,
    "neutral": 5,
    "positive": 4
   },
   "support_resolution": {
-   "negative": 149,
+   "negative": 150,
    "positive": 5,
-   "mixed": 8
+   "mixed": 7
   },
   "availability_cancellation": {
    "negative": 110,
@@ -480,8 +479,8 @@
  },
  "category_by_theme": {
   "ac_appliance_repair": {
-   "trust_inconsistency": 29,
    "support_resolution": 20,
+   "trust_inconsistency": 29,
    "price_perception": 18,
    "app_experience": 1,
    "convenience_value": 7,
@@ -494,33 +493,33 @@
    "emergent:diagnosis_distrust": 2
   },
   "cleaning": {
-   "trust_inconsistency": 38,
    "support_resolution": 25,
+   "trust_inconsistency": 38,
    "availability_cancellation": 26,
    "price_perception": 27,
    "emergent:service_option_removed": 6,
    "convenience_value": 33,
    "choice_difficulty": 15,
-   "emergent:property_damage": 13,
+   "emergent:property_damage": 12,
+   "same_professional": 3,
    "app_experience": 4,
    "no_continuity": 1,
-   "same_professional": 3,
    "local_preference": 2,
    "safety_privacy": 2,
    "emergent:cannot_verify_work": 1,
    "other_emergent": 1
   },
   "salon_beauty_spa": {
-   "price_perception": 8,
    "app_experience": 1,
+   "price_perception": 8,
    "convenience_value": 4,
    "support_resolution": 6,
    "availability_cancellation": 6,
-   "choice_difficulty": 1,
    "emergent:service_option_removed": 1,
+   "choice_difficulty": 1,
    "trust_inconsistency": 11,
-   "emergent:worker_fairness_concern": 1,
    "other_emergent": 1,
+   "emergent:worker_fairness_concern": 1,
    "safety_privacy": 3,
    "same_professional": 1,
    "emergent:property_damage": 2
@@ -538,8 +537,8 @@
    "no_continuity": 1
   },
   "pest_control": {
-   "trust_inconsistency": 2,
    "support_resolution": 3,
+   "trust_inconsistency": 2,
    "availability_cancellation": 1,
    "no_continuity": 1
   },
@@ -549,8 +548,8 @@
    "support_resolution": 3
   },
   "water_purifier": {
-   "trust_inconsistency": 2,
    "support_resolution": 7,
+   "trust_inconsistency": 2,
    "availability_cancellation": 1,
    "price_perception": 1,
    "no_continuity": 1,
@@ -563,8 +562,8 @@
    "support_resolution": 20,
    "availability_cancellation": 18,
    "convenience_value": 2,
-   "price_perception": 8,
    "trust_inconsistency": 7,
+   "price_perception": 8,
    "choice_difficulty": 1,
    "local_preference": 2,
    "app_experience": 4,
@@ -578,16 +577,15 @@
    "availability_cancellation": 59,
    "app_experience": 25,
    "local_preference": 5,
-   "emergent:loyalty_not_valued": 2,
    "other_emergent": 1,
    "safety_privacy": 1,
    "same_professional": 2,
-   "choice_difficulty": 2
+   "choice_difficulty": 2,
+   "emergent:loyalty_not_valued": 1
   }
  },
  "satisfied_non_returners": [
-  "E21BC7A3D",
-  "E8DDD2FBD"
+  "E21BC7A3D"
  ],
  "bias": {
   "population_histogram": [

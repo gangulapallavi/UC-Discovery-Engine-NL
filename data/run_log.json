@@ -68,5 +68,19 @@
   "failures": [],
   "finished_at": "2026-12-09T21:21:12+00:00",
   "model_version": "claude-opus-5-5 (Claude Code session, run 3: hand-copied YouTube comments)"
+ },
+ {
+  "run_id": "R20261210194444",
+  "started_at": "2026-12-10T19:44:44+00:00",
+  "backend": "import",
+  "prompt_version": "classify-v1.1",
+  "n_attempted": 20,
+  "n_ok": 20,
+  "n_failed": 0,
+  "n_schema_problems": 0,
+  "n_quote_unverified": 0,
+  "failures": [],
+  "finished_at": "2026-12-10T19:44:44+00:00",
+  "model_version": "claude-opus-5-5 (Claude Code session, run 4: round-2 test set re-read with rule card v1.1)"
  }
 ]
