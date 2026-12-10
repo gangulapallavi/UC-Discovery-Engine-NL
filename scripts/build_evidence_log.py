@@ -64,7 +64,15 @@ def main():
         A("\n**Round 2.** " + G.get("selection", "") + " After round 1 (harder comments, labelled before shared rules), a shared rule card was added to the prompt (classify-v1.1) and shown to the human labeller. "
           "The 20 round-2 comments were picked on the text only and locked first; then Claude re-read them with the v1.1 rules (run 4, `pipeline/labels/labels_run4.jsonl`) before any round-2 human label existed. "
           "Round 2 measures agreement on short, clear comments with shared rules; it is not an accuracy figure for hard or long comments.")
-        A("Round 1 (before): " + (f"{len(R1.get('items', []))} items; human labels saved in `data/golden_round1.json`." if R1.get("labels") else "human labels were kept in the labeller's browser and are not yet saved in the repo; no round-1 figure is claimed here."))
+        def r1score():
+            ev = {r["evidence_id"]: r for r in json.load(open(SITE_DATA / "evidence.json"))}
+            grp = lambda v: "back" if v in ("completed_repeat", "intent_to_return") else "stop" if v in ("explicit_non_repeat", "intent_not_to_return") else "?"
+            rows = [(R1["labels"][i["item_id"]], ev[i["evidence_id"]]) for i in R1["items"] if i["item_id"] in R1["labels"]]
+            f = {"main topic": lambda h, a: h["primary_theme"] == a["primary_theme"], "booked again": lambda h, a: grp(h["repeat_status"]) == grp(a["repeat_status"]),
+                 "mood": lambda h, a: h["sentiment"] == a["sentiment"], "who else they used": lambda h, a: sorted(set(h.get("alternatives") or [])) == sorted(set(a.get("alternatives") or []))}
+            per = {k: round(100 * sum(fn(h, a) for h, a in rows) / len(rows)) for k, fn in f.items()}
+            return f"{round(sum(per.values()) / 4)}% of answers matched (" + ", ".join(f"{k} {v}%" for k, v in per.items()) + f") on {len(rows)} items"
+        A("Round 1 (before): " + (f"{r1score()}; human labels saved in `data/golden_round1.json` (frozen {R1.get('frozen_at')}). Most gaps: the person ticked 'who else they used' and 'booked again' where the comment does not say it; real AI mistakes found on review: G03 and G16 mood (the words are not mixed or positive), G06 and G08 'who else they used' (friends or neighbours mentioned, but not used instead), G13 'don't call them' not marked Stopped (now a v1.1 rule). Round-1 AI labels are left as they were so the before score stays honest. Rules were then written down and shared." if R1.get("labels") else "human labels were kept in the labeller's browser and are not yet saved in the repo; no round-1 figure is claimed here."))
     A(f"Note: the golden set is drawn from the same run it evaluates. Rules changed after round 1, so round 1 is a development set and round 2 the check.\n")
     A("## 8. Errors caught and corrections")
     A("### 8a. Automatic guardrail catches (AI output rejected by code)")

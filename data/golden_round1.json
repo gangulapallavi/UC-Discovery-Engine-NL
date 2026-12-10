@@ -193,5 +193,259 @@
   }
  ],
  "round": 1,
- "note": "Round 1 (before): 20 harder comments picked to include tricky cases. Kept as the 'before' score."
+ "note": "Round 1 (before): 20 harder comments picked to include tricky cases. Kept as the 'before' score.",
+ "labels": {
+  "G01": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "support_resolution",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "no_continuity",
+    "support_resolution"
+   ],
+   "alternatives": [
+    "local_provider",
+    "diy"
+   ]
+  },
+  "G02": {
+   "repeat_status": "intent_to_return",
+   "primary_theme": "availability_cancellation",
+   "sentiment": "mixed",
+   "secondary_themes": [
+    "availability_cancellation"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app"
+   ]
+  },
+  "G03": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "app_experience",
+   "sentiment": "neutral",
+   "secondary_themes": [
+    "price_perception",
+    "app_experience"
+   ],
+   "alternatives": [
+    "local_provider"
+   ]
+  },
+  "G04": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "price_perception",
+   "sentiment": "neutral",
+   "secondary_themes": [
+    "price_perception"
+   ],
+   "alternatives": [
+    "local_provider",
+    "diy"
+   ]
+  },
+  "G05": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "app_experience",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "local_preference",
+    "price_perception",
+    "app_experience"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app"
+   ]
+  },
+  "G06": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [],
+   "alternatives": [
+    "competitor_app"
+   ]
+  },
+  "G07": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "price_perception",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "price_perception"
+   ],
+   "alternatives": [
+    "local_provider"
+   ]
+  },
+  "G08": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [
+    "convenience_value"
+   ],
+   "alternatives": [
+    "competitor_app"
+   ]
+  },
+  "G09": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [
+    "same_professional"
+   ],
+   "alternatives": [
+    "competitor_app",
+    "same_pro_off_app"
+   ]
+  },
+  "G10": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [
+    "convenience_value"
+   ],
+   "alternatives": [
+    "competitor_app"
+   ]
+  },
+  "G11": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "same_professional",
+   "sentiment": "positive",
+   "secondary_themes": [
+    "same_professional"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app",
+    "same_pro_off_app"
+   ]
+  },
+  "G12": {
+   "repeat_status": "intent_to_return",
+   "primary_theme": "price_perception",
+   "sentiment": "mixed",
+   "secondary_themes": [
+    "price_perception",
+    "app_experience",
+    "safety_privacy"
+   ],
+   "alternatives": [
+    "local_provider",
+    "brand_service_centre"
+   ]
+  },
+  "G13": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "support_resolution",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "no_continuity",
+    "trust_inconsistency",
+    "price_perception"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app",
+    "diy"
+   ]
+  },
+  "G14": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "no_continuity",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "no_continuity",
+    "support_resolution"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app"
+   ]
+  },
+  "G15": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "app_experience",
+   "sentiment": "negative",
+   "secondary_themes": [
+    "no_continuity",
+    "support_resolution",
+    "app_experience"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app"
+   ]
+  },
+  "G16": {
+   "repeat_status": "intent_to_return",
+   "primary_theme": "trust_inconsistency",
+   "sentiment": "mixed",
+   "secondary_themes": [
+    "trust_inconsistency"
+   ],
+   "alternatives": [
+    "brand_service_centre"
+   ]
+  },
+  "G17": {
+   "repeat_status": "completed_repeat",
+   "primary_theme": "same_professional",
+   "sentiment": "neutral",
+   "secondary_themes": [
+    "same_professional",
+    "trust_inconsistency",
+    "support_resolution"
+   ],
+   "alternatives": [
+    "local_provider"
+   ]
+  },
+  "G18": {
+   "repeat_status": "explicit_non_repeat",
+   "primary_theme": "convenience_value",
+   "sentiment": "positive",
+   "secondary_themes": [
+    "unrecognised_need",
+    "interval_uncertainty",
+    "reactive_usage"
+   ],
+   "alternatives": []
+  },
+  "G19": {
+   "repeat_status": "intent_to_return",
+   "primary_theme": "availability_cancellation",
+   "sentiment": "mixed",
+   "secondary_themes": [
+    "support_resolution",
+    "app_experience"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app",
+    "diy"
+   ]
+  },
+  "G20": {
+   "repeat_status": "intent_not_to_return",
+   "primary_theme": "availability_cancellation",
+   "sentiment": "mixed",
+   "secondary_themes": [
+    "support_resolution",
+    "availability_cancellation",
+    "app_experience"
+   ],
+   "alternatives": [
+    "local_provider",
+    "competitor_app",
+    "diy"
+   ]
+  }
+ },
+ "frozen_at": "2026-12-10T19:40:35.645Z",
+ "labeller_role": "researcher"
 }
