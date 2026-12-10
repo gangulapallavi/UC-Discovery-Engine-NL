@@ -32,7 +32,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const sq = (re) => D.survey?.questions.find((q) => re.test(q.question));
 
 // ----------------------------------------------------- global view state
-const S = { cav: "bias", dview: "ret", vview: "score", sview: "used", scope: "core", bias: "collected", mix: JSON.parse(localStorage.getItem("ucde-mix") || "null"), stage: "service_delivery", seg: "return", oppView: "rank", pipe: 0, onlyDis: false };
+const S = { cav: "bias", dview: "glance", vview: "score", sview: "used", scope: "core", bias: "collected", mix: JSON.parse(localStorage.getItem("ucde-mix") || "null"), stage: "service_delivery", seg: "return", oppView: "rank", pipe: 0, onlyDis: false };
 const pool = () => (S.scope === "core" ? D.evidence.filter((r) => r.core) : D.evidence.filter((r) => r.ai_labelled && r.relevant !== false));
 
 function targetMix() { return D.stats.bias?.population_histogram || S.mix; }
@@ -56,11 +56,11 @@ const VLAB = { problem: "Problem", praise: "Good thing", neutral: "Need or habit
 // ======================================================= UI helpers
 function strength(n) { return `<span class="strength" aria-label="proof ${n} of 5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`; }
 function table(cols, rows) { return `<div class="tablewrap"><table><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
-function bars(entries, { denom, act, unit = "items", color } = {}) {
-  const m = Math.max(1e-9, ...entries.map((e) => e[1]));
+function bars(entries, { denom, act, unit = "items", color, suffix = "", max } = {}) {
+  const m = max || Math.max(1e-9, ...entries.map((e) => e[1]));
   return `<div class="bars">${entries.map(([k, v, label, col]) => {
     const tip = `${label || k}: ${fmt(v)} ${unit}${denom ? ` of ${fmt(denom)} (${pct(v, denom)}%)` : ""}`;
-    const inner = `<span>${esc(label || k)}</span><span class="track"><span class="fill" style="width:${(100 * v) / m}%;background:${col || color || "var(--neutral)"}"></span></span><span class="val">${fmt(v)}${denom ? ` · ${pct(v, denom)}%` : ""}</span>`;
+    const inner = `<span>${esc(label || k)}</span><span class="track"><span class="fill" style="width:${(100 * v) / m}%;background:${col || color || "var(--neutral)"}"></span></span><span class="val">${fmt(v)}${suffix}${denom ? ` · ${pct(v, denom)}%` : ""}</span>`;
     return act ? `<button class="bar" data-act="${act}" data-key="${esc(k)}" title="${esc(tip)} (click for quotes)">${inner}</button>` : `<div class="bar" title="${esc(tip)}">${inner}</div>`; }).join("")}</div>`;
 }
 function highlight(text, quote) {
@@ -146,6 +146,21 @@ async function deskAsk(qtext) {
 
 // ---------------- Overview dashboard: everything at a glance, each panel opens its tab
 const PLATFORM_NAMES = { youtube: "YouTube (copied by hand)", uc_company_hosted: "Urban Company website", trustpilot: "Trustpilot", reddit: "Reddit", complaint_forum: "Complaint forums", mouthshut: "MouthShut", justdial: "Justdial", app_store: "App Store", google_play: "Google Play", social: "Social media" };
+// Ring chart: slices with a 2px gap, the total (or a word) in the middle, legend with values beside it.
+function donut(parts, total, mid, sub) {
+  const R = 54, C = 2 * Math.PI * R, live = parts.filter(([, v]) => v > 0); let at = 0;
+  const arcs = live.map(([l, v, c]) => { const len = (v / total) * C, gap = live.length > 1 ? 2 : 0;
+    const el = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-at}" transform="rotate(-90 70 70)"><title>${esc(l)}: ${v} of ${total} (${pct(v, total)}%)</title></circle>`; at += len; return el; }).join("");
+  return `<div class="donut"><svg viewBox="0 0 140 140" role="img" aria-label="${esc(parts.map(([l, v]) => `${l} ${v}`).join(", "))}">${arcs}<text x="70" y="68" text-anchor="middle" class="d-mid">${esc(mid)}</text><text x="70" y="86" text-anchor="middle" class="d-sub">${esc(sub || "")}</text></svg>
+    <div class="legend col">${parts.map(([l, v, c]) => `<span><i style="background:${c}"></i>${esc(l)} <b>${v}</b> <em>${pct(v, total)}%</em></span>`).join("")}</div></div>`;
+}
+// Iceberg: what people say out loud online (above the water) vs what only shows up when asked (survey, below).
+function iceberg(top, below) {
+  const row = (l, v, d) => `<li><b>${v}</b><span>${esc(l)}</span><em>${d}</em></li>`;
+  return `<div class="berg"><div class="tip"><p class="eyebrow">Above the water: said out loud online</p><ul>${top.map(([l, v, d]) => row(l, v, d)).join("")}</ul></div>
+    <div class="sea"><svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15 Q 25 3 50 15 T 100 15 T 150 15 T 200 15 T 250 15 T 300 15 T 350 15 T 400 15 V30 H0Z"/></svg></div>
+    <div class="deep"><p class="eyebrow">Below the water: only seen when we asked (survey)</p><ul>${below.map(([l, v, d]) => row(l, v, d)).join("")}</ul></div></div>`;
+}
 function stack(parts, total) {
   return `<div class="stack" role="img" aria-label="${esc(parts.map(([l, v]) => `${l} ${v}`).join(", "))}">${parts.filter(([, v]) => v).map(([l, v, c]) => `<span style="flex:${v};background:${c}" title="${esc(l)}: ${v} of ${total}">${pct(v, total) >= 9 ? v : ""}</span>`).join("")}</div>
   <div class="legend">${parts.map(([l, v, c]) => `<span><i style="background:${c}"></i>${esc(l)} <b>${v}</b></span>`).join("")}</div>`;
@@ -159,16 +174,35 @@ SEC.dash = () => {
   const g = goldenSummary(), rs = wcount(c, (r) => RS_GROUP(r.repeat_status));
   const local = who?.counts?.["A local person I already knew"] ?? 0, ucw = who?.counts?.["Urban Company"] ?? 0;
   const topT = sorted(any)[0];
+  const u = c.filter((r) => r.sentiment === "negative" || r.sentiment === "mixed"), uT = wcount(u, themesOf);
+  const reasons = sorted(uT).filter(([k]) => k !== "convenience_value" && k !== "other_emergent").slice(0, 5);
+  const sv = (re, k) => sq(re)?.counts?.[k] ?? 0, svN = (re) => sq(re)?.n_answered ?? 0;
+  const keep = /relationship with the/i, next = /who actually did the work/i;
+  const happyN = Math.round(sent.positive || 0), badN = Math.round(sent.negative || 0), midN = Math.round(sTot) - happyN - badN;
+  const whoParts = who ? [["A local person they knew", local, "var(--problem)"], ["Urban Company", ucw, "var(--praise)"], ["Did it themselves", who.counts["I did it myself"] || 0, "var(--s4)"], ["Another app", who.counts["Another app / online platform"] || 0, "var(--s5)"], ["Building staff", who.counts["Society / building staff arranged someone"] || 0, "var(--neutral)"]] : [];
+  const stageU = STAGES.map(([k, l]) => [k, u.filter((r) => r.journey_stage === k).length, l.replace(/^\d+\. /, "")]).filter(([, v]) => v);
+  const CATL = { cleaning: "Cleaning", ac_appliance_repair: "AC and appliances", electrician_plumber_carpenter: "Electrician, plumber, carpenter", salon_beauty_spa: "Salon and spa", pest_control: "Pest control", water_purifier: "Water purifier", painting_waterproofing: "Painting" };
+  const cats = Object.entries(CATL).map(([k, l]) => { const all = c.filter((r) => r.category === k); return [k, all.length, l, all.filter((r) => r.sentiment === "negative" || r.sentiment === "mixed").length]; }).filter(([, n]) => n >= 10).sort((a, b) => b[3] / b[1] - a[3] / a[1]);
   const VIEWS = {
+    glance: ["At a glance", "Most comments are unhappy, and the next job often goes to a local person.", () => `<div class="glance">
+      <div><h4>Mood of ${fmt(Math.round(sTot))} online comments</h4>${donut([["Unhappy", badN, "var(--problem)"], ["Mixed or unclear", midN, "var(--neutral)"], ["Happy", happyN, "var(--praise)"]], Math.round(sTot), pct(badN, sTot) + "%", "unhappy")}</div>
+      <div><h4>Who did the next job (survey)</h4>${who ? donut(whoParts, whoParts.reduce((t, [, v]) => t + v, 0), String(local), "local person") : ""}</div>
+      <div class="wide"><h4>Top reasons in ${fmt(u.length)} unhappy comments</h4>${bars(reasons.map(([k, v], i) => [k, v, tl(k), ["var(--problem)", "var(--s5)", "var(--s4)", "var(--neutral)", "var(--praise)"][i]]), { denom: u.length })}</div></div>`, "findings"],
+    berg: ["Iceberg", "Online, people complain about visits. Asked directly, the bigger story is quieter: no link to the worker and a local person gets the next job.", () => iceberg(
+      reasons.slice(0, 3).map(([k, v]) => [tl(k), fmt(v), `${pct(v, u.length)}% of unhappy comments`]),
+      [["Did not keep the worker's details", sv(keep, "They were a one-time provider; I did not keep their details"), `of ${svN(keep)} people`], ["Next job went to a local person they knew", local, `of ${svN(next)} people`], ["Would not use a home-care helper: fear it serves the company first", sv(/Imagine a tool/i, "It might prioritise the company's interests over mine"), `of ${svN(/Imagine a tool/i)} people`]]), "segments"],
     ret: ["Did they book again?", `${yes} of ${full} people (whose 90 days are over) booked again.`, () => stack([["Yes, other service", ret["Yes — a different core service category"] || 0, "var(--praise)"], ["Yes, same service", ret["Yes — same service category"] || 0, "color-mix(in srgb,var(--praise) 55%,var(--paper))"], ["No", ret["No"] || 0, "var(--problem)"], ["90 days not over", ret["The full 90 days have not passed yet"] || 0, "var(--ink-3)"], ["Not sure", ret["I’m not sure / can’t remember"] || 0, "var(--rule)"]], rN) + `<p class="tiny faint">From our survey of ${rN} people. People told us this themselves.</p>`, "segments"],
     who: ["Who did the next job?", `A local person they knew (${local}) got the next job about as often as Urban Company (${ucw}).`, () => (who ? bars(sorted(who.counts).filter(([k]) => !/Not applicable/.test(k)).slice(0, 5).map(([k, v]) => [k, v, k, k === "Urban Company" ? "var(--praise)" : /local/i.test(k) ? "var(--problem)" : "var(--neutral)"]), { denom: who.n_answered, unit: "people" }) : ""), "segments"],
     talk: ["What do people write about?", topT ? `"${tl(topT[0])}" comes up the most: ${fmt(topT[1])} of ${n} comments.` : "", () => bars(sorted(any).slice(0, 6).map(([k, v]) => [k, v, tl(k), VCOL[VAL(k)]]), { denom: n }) + `<div class="legend">${Object.entries(VLAB).map(([k, l]) => `<span><i style="background:${VCOL[k]}"></i>${l}</span>`).join("")}</div>`, "journey"],
     mood: ["Happy or unhappy?", `Most online comments are unhappy (${pct(sent.negative || 0, sTot)}%). Most don't say if the person booked again.`, () => `<p class="small muted" style="margin:0 0 4px">Mood of the comment</p>${stack([["Unhappy", Math.round(sent.negative || 0), "var(--problem)"], ["Mixed", Math.round((sent.mixed || 0) + (sent.neutral || 0) + (sent.unknown || 0)), "var(--s4)"], ["Happy", Math.round(sent.positive || 0), "var(--praise)"]], Math.round(sTot))}<p class="small muted" style="margin:16px 0 4px">Does the comment say they booked again?</p>${stack([["Booked again", Math.round(rs["Came back"] || 0), "var(--praise)"], ["Stopped", Math.round(rs["Stopped"] || 0), "var(--problem)"], ["Doesn't say", Math.round(rs["Can't tell"] || 0), "var(--rule)"]], n)}`, "caveats"],
+    stage: ["Where it goes wrong", stageU.length ? `Most unhappy comments are about the step "${stageU.slice().sort((a, b) => b[1] - a[1])[0][2].toLowerCase()}".` : "", () => bars(stageU.map(([k, v, l]) => [k, v, l, "var(--problem)"]), { denom: u.length }) + `<p class="tiny faint">Unhappy comments by step of the journey.</p>`, "journey"],
+    service: ["By service", cats.length ? `${cats[0][2]} has the highest share of unhappy comments.` : "", () => cats.length ? bars(cats.map(([k, n2, l, bad]) => [k, Math.round((100 * bad) / n2), `${l} (${n2})`, "var(--problem)"]), { unit: "% unhappy", suffix: "%", max: 100 }) + `<p class="tiny faint">Share of unhappy comments per service. Only services with 10 or more comments.</p>` : "", "segments"],
     help: ["What would help?", "People picked help to find the right service, easy rebooking of a trusted worker, and a record of the work done.", () => (imp ? bars(sorted(imp.counts).filter(([k]) => !/^Other$/.test(k)).slice(0, 5).map(([k, v]) => [k, v, k, /None/.test(k) ? "var(--ink-3)" : "var(--s5)"]), { denom: imp.n_answered, unit: "people" }) : "") + `<p class="tiny faint">Survey. Price and discount options were not offered.</p>`, "opportunities"],
     ideas: ["Best-backed ideas", "These ideas have the most proof in the comments.", () => `<ol class="olist">${opps.map((o) => `<li><span class="oid">${esc(o.id)}</span> ${esc(o.hypothesis)} <span class="tiny faint">${o.n_support} comments · proof ${o.ratings.evidence_strength}/5</span></li>`).join("")}</ol>`, "opportunities"],
     src: ["Where is the data from?", `${n} comments from ${Object.keys(c.reduce((m, r) => ((m[r.platform] = 1), m), {})).length} websites, plus our survey.`, () => bars(sorted(c.reduce((m, r) => ((m[r.platform] = (m[r.platform] || 0) + 1), m), {})).slice(0, 6).map(([k, v], i) => [k, v, PLATFORM_NAMES[k] || cap(human(k)), ["var(--s5)", "var(--neutral)", "var(--praise)", "var(--s4)", "var(--problem)", "var(--ink-3)"][i]]), { denom: n }), "method"],
   };
-  const V = VIEWS[S.dview] || VIEWS.ret;
+  for (const k of ["mood", "who", "src"]) delete VIEWS[k];
+  const V = VIEWS[S.dview] || VIEWS.glance;
   return `<section class="block dash" id="dash"><div class="wrap">
     <div class="kpis">
       <div class="kpi k1"><b>${n}</b><span>online comments</span></div>
