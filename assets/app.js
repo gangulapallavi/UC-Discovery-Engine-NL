@@ -427,6 +427,8 @@ SEC.bias = () => {
 
 // ---------------- validation
 const GK = "ucde-golden-v2";
+// Why the lock button is off: say how many comments still need all three picks.
+const gLeft = (done, n) => done >= n ? "All " + n + " done. You can lock them now." : `${done} of ${n} done. The button turns on when every comment has Repeat status, Primary theme and Sentiment picked. Unfinished ones have a red edge.`;
 const gload = () => JSON.parse(localStorage.getItem(GK) || '{"labels":{},"frozen":false}');
 const gsave = (g) => localStorage.setItem(GK, JSON.stringify(g));
 const gRows = (labels) => D.golden_set.items.map((g) => ({ g, h: labels[g.item_id] || {}, a: D.byId[g.evidence_id] || {} }));
@@ -515,10 +517,10 @@ SEC.validation = () => {
       <p class="tiny faint"><button class="link" data-act="g-csv">Download the comparison (CSV)</button> · <button class="link" data-act="g-json">Download the person's labels</button></p></details>`
     : `<details class="more" ${done ? "open" : ""}><summary>+ Label the ${nG} test comments yourself (${done} of ${nG} done)</summary>
       <p class="muted small">Label each comment using only its own words. Don't look at the AI's answers first. When all ${nG} are done, lock them to see the result.</p>
-      ${D.golden_set.items.map((it) => { const cur = g.labels[it.item_id] || {}; const ok = cur.repeat_status && cur.primary_theme && cur.sentiment; return `<div class="ev" data-item="${it.item_id}"><div class="meta">${it.item_id} · ${esc(human(it.platform))}${it.text_kind === "paraphrase" ? " · paraphrase" : ""} ${ok ? `<span class="pill good">labelled</span>` : ""}</div><p class="quote">${esc(it.text)}</p>
+      ${D.golden_set.items.map((it) => { const cur = g.labels[it.item_id] || {}; const ok = cur.repeat_status && cur.primary_theme && cur.sentiment; return `<div class="ev ${ok ? "" : "todo"}" data-item="${it.item_id}"><div class="meta">${it.item_id} · ${esc(human(it.platform))}${it.text_kind === "paraphrase" ? " · paraphrase" : ""} ${ok ? `<span class="pill good">labelled</span>` : ""}</div><p class="quote">${esc(it.text)}</p>
         <div class="row">${sel("repeat_status", D.taxonomy.repeat_status, cur.repeat_status)}${sel("primary_theme", themeIds, cur.primary_theme, tl)}${sel("sentiment", D.taxonomy.sentiment, cur.sentiment)}</div>
         ${multi("secondary_themes", themeIds, cur.secondary_themes, tl)}${multi("alternatives", D.taxonomy.alternatives, cur.alternatives)}</div>`; }).join("")}
-      <div class="row" style="margin-top:18px"><button class="primary" data-act="freeze" ${done < nG ? "disabled" : ""}>Lock my labels and show the AI's</button><button data-act="g-template">Use a spreadsheet instead</button><button class="ghost" data-act="g-reset">Clear</button></div></details>`;
+      <div class="row" style="margin-top:18px"><button class="primary" data-act="freeze" ${done < nG ? "disabled" : ""}>Lock my labels and show the AI's</button><span class="small muted" id="g-left">${gLeft(done, nG)}</span><button data-act="g-template">Use a spreadsheet instead</button><button class="ghost" data-act="g-reset">Clear</button></div></details>`;
   return `<section class="block" id="validation"><div class="wrap">
     <p class="eyebrow">AI evidence log</p>
     <h2>Can we trust the AI? Our checks</h2>
@@ -743,7 +745,8 @@ document.addEventListener("change", async (e) => {
   if (t.dataset.g) {
     const g = gload(); if (g.frozen) return; const id = t.closest("[data-item]").dataset.item; g.labels[id] = g.labels[id] || {};
     g.labels[id][t.dataset.g] = t.type === "checkbox" ? [...t.closest("[data-item]").querySelectorAll(`input[data-g="${t.dataset.g}"]:checked`)].map((x) => x.value) : t.value; gsave(g);
-    const done = Object.values(g.labels).filter((l) => l.repeat_status && l.primary_theme && l.sentiment).length; const f = $('[data-act="freeze"]'); if (f) f.disabled = done < D.golden_set.items.length;
+    const done = Object.values(g.labels).filter((l) => l.repeat_status && l.primary_theme && l.sentiment).length; const nG = D.golden_set.items.length, f = $('[data-act="freeze"]'); if (f) f.disabled = done < nG; const gl = $("#g-left"); if (gl) gl.innerHTML = gLeft(done, nG);
+    const l = g.labels[id], box = t.closest("[data-item]"), ok = l.repeat_status && l.primary_theme && l.sentiment; box.classList.toggle("todo", !ok);
   }
   if (t.id === "file" && t.files[0]) handleFile(t.files[0]);
 });
