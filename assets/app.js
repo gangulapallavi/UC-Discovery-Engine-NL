@@ -195,7 +195,7 @@ function ivSource() {
       <p class="small"><strong>Ask:</strong> What prompted your last booking? What did you expect after the job? Next time something needed doing, who did you call and why? Did you keep the professional's details, and use them? Have you been unsure which service a problem needed?</p></details>`;
   return `<h3 style="margin-top:22px">Survey and interviews</h3>
     <p class="small muted">${D.survey?.n_responses ?? 0} survey answers. We only show totals, never one person's answers. ${items.length ? `${nI} real, consented interview${nI === 1 ? "" : "s"} with ${items.length} quote${items.length === 1 ? "" : "s"}, names removed. <button class="link" data-act="iv-quotes">Read the interview quotes</button>` : "Interviews: none added yet. They will show here when they are done."}</p>
-    ${guide}`;
+    `;
 }
 
 SEC.findings = () => {
@@ -290,7 +290,6 @@ SEC.sources = () => {
         <div>${ivSource()}</div></div>`
     : `<ul class="ledger">${used.map(([n, k, st, how, cnt]) => `<li><span class="pill ${k}">${st}</span><div><b>${esc(n)}</b><p class="small muted">${esc(how)}</p><p class="tiny">${esc(cnt)}</p></div></li>`).join("")}</ul>
       <p class="small">${s.n_labelled} of the ${s.n_items} kept comments are used: all from your sheet and YouTube, plus a fair random sample of new store reviews with the same star mix. ${s.by_text_kind.paraphrase || 0} comments in your sheet are short summaries, not the customer's own words. They are marked everywhere.</p>`}
-    <p class="small"><a href="${REPO}/blob/main/docs/EVIDENCE_LOG.md">Full source list in the evidence log →</a></p>
     <details class="small"><summary>Download the data</summary><div class="row" style="gap:8px;margin-top:8px"><button class="small" data-act="x-ev">All comments (CSV)</button><button class="small" data-act="x-evj">All comments (JSON)</button><button class="small" data-act="x-opp">Ideas (CSV)</button><button class="small" data-act="x-stats">Numbers (JSON)</button><button class="small" data-act="x-slide">One-page summary</button></div></details>
   </div></section>`;
 };
@@ -399,8 +398,7 @@ SEC.opportunities = () => {
       <div class="small muted" style="margin-top:4px">${strength(o.ratings.evidence_strength || 0)} ${o.n_support} of ${o.n_eligible} comments · ${Object.keys(o.source_diversity).length} websites · ${o.counter_ids.length} against · <button class="link" data-act="opp-quotes" data-id="${o.id}" data-k="supporting_ids">read support</button>${o.counter_ids.length ? ` · <button class="link" data-act="opp-quotes" data-id="${o.id}" data-k="counter_ids">read against</button>` : ""}</div>
       ${o.constraint_note ? `<div class="tiny" style="color:var(--warn);margin-top:4px">${esc(o.constraint_note)}</div>` : ""}
       <div class="rates">${dims.map((d) => `<label class="tiny">${dimName(d)} <select data-rate="${o.id}" data-dim="${d}"><option value="">–</option>${[1, 2, 3, 4, 5].map((v) => `<option ${R[o.id][d] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>`).join("")}</div></div>
-      <div class="score num">${o.ws.score ?? "–"}<div class="tiny faint">${o.ws.complete ? "all scored" : `${o.ws.scored.length} of 5 scored`} · rank ${eqRank.indexOf(o.id) + 1} if all count the same</div></div></div>`).join("")}</div>
-    <p class="tiny faint">Dropped because the case doesn't allow price changes: ${D.opportunities.items.filter((o) => o.rejected).map((o) => `${o.id} ${esc(o.hypothesis)} (${o.n_support} items). ${esc(o.rejected)}`).join(" ")}</p>`;
+      <div class="score num">${o.ws.score ?? "–"}<div class="tiny faint">${o.ws.complete ? "all scored" : `${o.ws.scored.length} of 5 scored`} · rank ${eqRank.indexOf(o.id) + 1} if all count the same</div></div></div>`).join("")}</div>`;
   else if (S.oppView === "mech") body = `<div class="grid g2">${ranked.map((o) => `<div class="card"><p class="eyebrow">${o.id} · ${esc(human(o.journey_stage))}</p><h3>${esc(o.hypothesis)}</h3><p class="muted">${esc(o.retention_mechanism)}</p><p class="small">${o.n_support} for, ${o.counter_ids.length} against. Did the supporters book again? ${esc(sorted(o.repeat_mix).map(([k, v]) => `${human(k)} ${v}`).join(", "))}.</p></div>`).join("")}</div>`;
   else { const g = unmetGroups(pool()); body = `<p class="muted">Needs the AI found in the comments.</p>${bars(sorted(Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.length]))).map(([k, v]) => [k, v, k]), { act: "unmet-quotes" })}`; }
   return `<section class="block" id="opportunities"><div class="wrap">
@@ -534,7 +532,6 @@ SEC.validation = () => {
     ${S.vview === "score" ? `<div class="grid g2">${golden}${matrix}</div>${form}` : S.vview === "fails" ? failed : `
     <ol class="corr">${corr.map(([t, d, more]) => `<li><details><summary><span><strong>${t}</strong><span class="small muted">${d}</span></span><span class="det">More →</span></summary><p class="small">${more}</p></details></li>`).join("")}</ol>
     `}
-    <p class="tiny faint">Full record with run numbers and prompt versions: <a href="${REPO}/blob/main/docs/EVIDENCE_LOG.md">EVIDENCE_LOG.md</a>.</p>
   </div></section>`;
 };
 
