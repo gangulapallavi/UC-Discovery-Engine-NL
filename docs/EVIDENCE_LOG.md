@@ -97,7 +97,7 @@ Weights (proposed, not official): evidence_strength 30%, retention_relevance 25%
 
 ## 7. Validation: golden set
 20 items selected deterministically (seed 20261211). Criteria: short and clear, 1 star (4), short and clear, 5 star (4), short and clear, 3 star (4), short and clear, 2 star (4), short and clear, 4 star (4). Fields compared: repeat_status, primary_theme, secondary_themes, sentiment, alternatives.
-Human labels frozen 2026-12-10 (locked in the browser, exported as golden_set_comparison.csv). See the Validation page for agreement, micro-F1 and Wilson intervals.
+**Status: done, two rounds.** Round 1 (20 harder comments) then round 2 (20 short, clear comments, rule card shared). Round-2 human labels frozen 2026-12-10 (locked in the browser, exported as golden_set_comparison.csv) and saved in `data/golden_human_labels.json`; round 1 in `data/golden_round1.json`. Results below; the AI evidence log page shows the same numbers per comment.
 
 **Round 2.** Round 2 test set: 20 short, clear comments, picked on the TEXT ONLY (never on the AI's answers or on whether it was right).
 Rules: main services only (no InstaHelp / Native), the customer's own English words, 6-25 words, at most 2 sentences,
@@ -124,8 +124,27 @@ Note: the golden set is drawn from the same run it evaluates. Rules changed afte
 2. **Reviewer names in verbatim text.** Justdial and complaint-forum rows began with reviewer names, and some texts named professionals. *Fix:* prefix patterns, honorific pattern and a private name list. *Retest:* name scan over published files is clean (`test_no_private_names_published`).
 3. **Taxonomy fit.** `salon_women` and `salon_spa_men` could not be told apart from most reviews. *Fix:* merged into `salon_beauty_spa` (taxonomy v1.1).
 
-### 8c. Human corrections of AI labels
-Pending the golden-set review. Each disagreement the researcher upholds will be logged in `pipeline/processed/corrections.json` with the original output preserved.
+### 8c. Human check: AI labels rejected, and where the engine fails
+The person's labels were the reference. Each disagreement was read by Claude against the comment text and the rules; the outcome is below. Round-1 AI labels are kept as first produced, so the before score does not move.
+
+**AI output rejected after review (the AI was wrong):**
+
+| round, item | evidence_id | AI said | why it was wrong | change made |
+|---|---|---|---|---|
+| R1 G16 | EAABD87E2 | mood: positive | "Need latest technology... check your technician tool kit" is a complaint, not praise | Rule v1.1: mood comes from the words, not the stars |
+| R1 G03 | EA595C53B | mood: mixed | "Why is the price changing and increasing on every booking?" says nothing good | Same rule; round-2 re-read (run 4) applied it |
+| R1 G06, G08 | EF326D639, E4CC02D3E | who else they used: family or friends / neighbour referral | Friends and neighbours were only mentioned; nobody says they used them instead | Rule v1.1: comparing or mentioning is not using |
+| R1 G13 | E608A2B13 | booked again: unknown | "don't call them don't waste your money" tells others to stop; under the shared rule that counts as Stopped | Rule v1.1 written down for both AI and person |
+
+*Retest:* in round 2, 'who else they used' matched 100% (was 10%) and main topic 75% (was 45%).
+
+**Where the engine still fails (round 2):**
+
+1. **Booked again (15%).** The AI says "doesn't say" unless the words say it (18 of 20). The person read it from tone, for example "Prices are on the higher side" (E21B5306E) as won't return, and "Uc service is very comfortable and convenient" (EB5C56FFE) as booked again. Public comments rarely state a repeat booking, so this field stays weak; the engine relies on the survey for repeat behaviour.
+2. **Mood (60%).** The person chose neutral or mixed for plain complaints such as "repairs are expensive through this app" (EA10E4528) and "charging extra towards platform fee..." (E33621D73); the rules call these negative. Mood counts on the site group negative and mixed together as unhappy, which softens this gap.
+3. **Main topic close calls (75%).** For example "only AI taking with us , No human interaction in customer care" (EDB820323): AI said help team, the person said app. Both are defensible; the rule card now names customer care as help team.
+
+No round-2 comment or AI answer was changed after the person's labels.
 
 ## 9. Bias assessment
 - **Negative selection:** 57.2% of core items are negative. In the researcher's survey, 15 of 30 recent customers reported no issues.
@@ -133,7 +152,7 @@ Pending the golden-set review. Each disagreement the researcher upholds will be 
 - **Missing attributes:** city stated in text for 11 core items (+44 from source tags), household type 2, acquisition channel 1.
 - **Source concentration:** google_play 77.9%, app_store 15.7%, trustpilot 3.9%.
 - **Items, not people:** counts are feedback items. One person may author several.
-- No re-weighting has been applied. Re-weighting by star rating needs the Play Store rating distribution (collected by the Action), and it would not fix silent churn anyway.
+- **Star fix:** the site can re-weight comments so each star rating has its real share of Google Play ratings ("Negativity check" on the Summary). This fixes the star mix only; it cannot add people who never wrote (silent churn).
 
 ## 10. Reproduce
 See README: `scripts/import_feedback_v5.py`, `import_survey.py`, `clean.py`, `classify.py`, `compute.py`, `select_golden.py`, `build_evidence_log.py`. Tests: `pytest`, `node --test tests/core.test.mjs`, `tests/browser_smoke.mjs --live-ai` (runs in the *Test* GitHub Action on every push).
