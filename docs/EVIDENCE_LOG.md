@@ -1,6 +1,6 @@
 # AI Evidence Log: UC Discovery Engine (Part 1)
 
-Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-10T19:44:48+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
+Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-11T19:56:47+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
 
 ## 1. Objective, metric and scope
 **Metric.** For a selected month, each customer whose first completed booking that month is in a core category (InstaHelp excluded) is an anchor, counted once. Numerator: anchors with at least one later qualifying completed booking (any category) within 90 days, excluding redos, warranty claims and refunded bookings. Denominator: anchors with a fully observed 90-day window. **Public feedback cannot measure this rate.** Stated intent is not completed behaviour, and review frequencies are never converted into a retention rate.
@@ -16,7 +16,7 @@ Generated from the repository data by `scripts/build_evidence_log.py`. Dataset b
 | S09_YOUTUBE_MANUAL | youtube | Copied by hand by the researcher from public YouTube comments (no login); handles and names removed; Hindi/Hinglish kept as written with an AI English translation in `translation_en` | 2026-12-09 | 12 | 12 | 0 | 0 | Two cleaning videos plus one review-video title; YouTube shows rounded ages ('1 year ago'), so dates are the latest possible date and flagged; price and scope questions under 6 words were dropped by the cleaner |
 | S01_PLAY | google_play | GitHub Action `collect.yml` → `scripts/collect_play.py` (public Play reviews, India, newest first) | 2026-12-09 | 4000 | 2162 | 5 | 1833 | Newest reviews only (about 2 months); 1-star and 5-star heavy; most are very short |
 | S10_RESEARCHER_V5 | app_store, complaint_forum, google_play, justdial, mouthshut, reddit, social, trustpilot, uc_company_hosted | Researcher-compiled sheet of public posts (manual collection) | 2026-12-09 | 234 | 172 | 0 | 62 | 135 items are researcher paraphrases, not verbatim |
-| S20_SURVEY | Google Form (researcher) | own survey | n/a | 28 | aggregate only | n/a | names and timestamps removed | small convenience sample, self-reported |
+| S20_SURVEY | Google Form (researcher) | own survey | n/a | 30 | aggregate only | n/a | names and timestamps removed | small convenience sample, self-reported |
 | BUSINESS_CONTEXT | investor, news, aggregate pages | researcher sheet | n/a | 28 | kept separate | n/a | not customer feedback | context only |
 
 Window start: 2025-06-17 (18 months). Exclusion reasons: {"too_short_low_information": 1905, "exact_duplicate": 4, "near_duplicate_of": 1, "removed_harmful_content": 1, "outside_window": 57}. Undated items kept and flagged: 24.
@@ -128,7 +128,7 @@ Note: the golden set is drawn from the same run it evaluates. Rules changed afte
 Pending the golden-set review. Each disagreement the researcher upholds will be logged in `pipeline/processed/corrections.json` with the original output preserved.
 
 ## 9. Bias assessment
-- **Negative selection:** 57.2% of core items are negative. In the researcher's survey, 14 of 28 recent customers reported no issues.
+- **Negative selection:** 57.2% of core items are negative. In the researcher's survey, 15 of 30 recent customers reported no issues.
 - **Silent churn:** only 1 item(s) describe a satisfied customer who did not return. Need-recognition themes are nearly absent, which may reflect what people post rather than what happens. This must be tested in interviews with non-returners.
 - **Missing attributes:** city stated in text for 11 core items (+44 from source tags), household type 2, acquisition channel 1.
 - **Source concentration:** google_play 77.9%, app_store 15.7%, trustpilot 3.9%.

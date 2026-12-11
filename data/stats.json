@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T19:44:48+00:00",
+ "built_at": "2026-12-11T19:56:47+00:00",
  "n_items": 2778,
  "n_unlabelled": 1955,
  "by_platform_labelled": {
@@ -502,21 +502,21 @@
    "choice_difficulty": 15,
    "emergent:property_damage": 12,
    "same_professional": 3,
-   "app_experience": 4,
    "no_continuity": 1,
+   "app_experience": 4,
    "local_preference": 2,
    "safety_privacy": 2,
    "emergent:cannot_verify_work": 1,
    "other_emergent": 1
   },
   "salon_beauty_spa": {
-   "app_experience": 1,
    "price_perception": 8,
+   "app_experience": 1,
    "convenience_value": 4,
    "support_resolution": 6,
    "availability_cancellation": 6,
-   "emergent:service_option_removed": 1,
    "choice_difficulty": 1,
+   "emergent:service_option_removed": 1,
    "trust_inconsistency": 11,
    "other_emergent": 1,
    "emergent:worker_fairness_concern": 1,
@@ -532,8 +532,8 @@
    "availability_cancellation": 3,
    "trust_inconsistency": 10,
    "local_preference": 1,
-   "emergent:post_service_safety": 1,
    "safety_privacy": 1,
+   "emergent:post_service_safety": 1,
    "no_continuity": 1
   },
   "pest_control": {
@@ -562,8 +562,8 @@
    "support_resolution": 20,
    "availability_cancellation": 18,
    "convenience_value": 2,
-   "trust_inconsistency": 7,
    "price_perception": 8,
+   "trust_inconsistency": 7,
    "choice_difficulty": 1,
    "local_preference": 2,
    "app_experience": 4,

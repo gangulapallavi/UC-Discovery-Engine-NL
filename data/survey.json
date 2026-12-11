@@ -1,28 +1,29 @@
 {
  "source_id": "S20_SURVEY",
  "label": "Researcher screening survey (Google Form)",
- "n_responses": 28,
- "built_at": "2026-12-09T19:41:53+00:00",
+ "n_responses": 30,
+ "built_at": "2026-12-11T19:56:46+00:00",
  "privacy": "Names and timestamps removed; aggregate counts only.",
  "caveat": "Small convenience sample, self-reported. Use to shape interviews and hypotheses, not to estimate the 90-day rate.",
  "return_question": "After this booking, did you complete another Urban Company booking within the following 90 days?",
  "questions": [
   {
    "question": "What is your age group?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
     "28–32 years": 15,
     "23–27 years": 8,
-    "33–40 years": 5
+    "33–40 years": 7
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "28–32 years": 2,
-      "23–27 years": 2
+      "23–27 years": 2,
+      "33–40 years": 1
      }
     },
     "No": {
@@ -42,11 +43,11 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "28–32 years": 5,
-      "23–27 years": 1,
-      "33–40 years": 1
+      "33–40 years": 2,
+      "23–27 years": 1
      }
     },
     "Yes — same service category": {
@@ -60,19 +61,19 @@
   },
   {
    "question": "Have you completed an Urban Company home-service booking in the last 6 months? (Exclude InstaHelp / quick housekeeping.)",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Yes": 25,
-    "No": 3
+    "Yes": 26,
+    "No": 4
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "Yes": 3,
-      "No": 1
+      "No": 2
      }
     },
     "No": {
@@ -89,9 +90,9 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "Yes": 7
+      "Yes": 8
      }
     },
     "Yes — same service category": {
@@ -104,20 +105,20 @@
   },
   {
    "question": "When did you complete the Urban Company booking you are thinking about?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Within the last 30 days": 10,
-    "3–6 months ago": 10,
+    "Within the last 30 days": 11,
+    "3–6 months ago": 11,
     "1–3 months ago": 8
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "1–3 months ago": 2,
-      "3–6 months ago": 1,
+      "3–6 months ago": 2,
       "Within the last 30 days": 1
      }
     },
@@ -137,9 +138,9 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "Within the last 30 days": 4,
+      "Within the last 30 days": 5,
       "1–3 months ago": 2,
       "3–6 months ago": 1
      }
@@ -156,11 +157,11 @@
   },
   {
    "question": "Which service category was this booking for?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Deep cleaning / bathroom or kitchen cleaning": 20,
+    "Deep cleaning / bathroom or kitchen cleaning": 22,
     "Plumbing": 2,
     "Salon / beauty at home": 2,
     "AC servicing or repair": 1,
@@ -170,9 +171,9 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "Deep cleaning / bathroom or kitchen cleaning": 4
+      "Deep cleaning / bathroom or kitchen cleaning": 5
      }
     },
     "No": {
@@ -191,10 +192,10 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
+      "Deep cleaning / bathroom or kitchen cleaning": 3,
       "Plumbing": 2,
-      "Deep cleaning / bathroom or kitchen cleaning": 2,
       "Salon / beauty at home": 1,
       "AC servicing or repair": 1,
       "Electrical work": 1
@@ -210,23 +211,23 @@
   },
   {
    "question": "Approximately how many Urban Company bookings have you completed in total?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
     "2–3": 11,
-    "7 or more": 10,
+    "7 or more": 11,
     "1": 4,
-    "4–6": 3
+    "4–6": 4
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
+      "4–6": 2,
       "2–3": 1,
       "1": 1,
-      "7 or more": 1,
-      "4–6": 1
+      "7 or more": 1
      }
     },
     "No": {
@@ -246,9 +247,9 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "7 or more": 3,
+      "7 or more": 4,
       "2–3": 3,
       "4–6": 1
      }
@@ -264,25 +265,25 @@
   },
   {
    "question": "After this booking, did you complete another Urban Company booking within the following 90 days?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
     "No": 9,
-    "Yes — a different core service category": 7,
+    "Yes — a different core service category": 8,
+    "I’m not sure / can’t remember": 5,
     "The full 90 days have not passed yet": 5,
-    "I’m not sure / can’t remember": 4,
     "Yes — same service category": 3
    }
   },
   {
    "question": "Which city do you live in?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Bengaluru": 20,
-    "Hyderabad": 3,
+    "Bengaluru": 21,
+    "Hyderabad": 4,
     "Gurugram": 1,
     "Pune": 1,
     "Greater Noida": 1,
@@ -291,10 +292,11 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "Bengaluru": 3,
-      "Noida": 1
+      "Noida": 1,
+      "Hyderabad": 1
      }
     },
     "No": {
@@ -315,9 +317,9 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "Bengaluru": 5,
+      "Bengaluru": 6,
       "Hyderabad": 2
      }
     },
@@ -331,23 +333,23 @@
   },
   {
    "question": "Which best describes your current household?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Family with elders": 12,
+    "Family with elders": 13,
     "I live with my partner / spouse": 6,
-    "Family with children": 4,
+    "Family with children": 5,
     "I live alone": 3,
     "Shared flat / roommates": 2,
     "Other": 1
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "I live with my partner / spouse": 2,
-      "Family with elders": 2
+      "Family with elders": 3,
+      "I live with my partner / spouse": 2
      }
     },
     "No": {
@@ -369,13 +371,13 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "Family with elders": 3,
+      "Family with children": 2,
       "I live alone": 1,
       "Shared flat / roommates": 1,
-      "Other": 1,
-      "Family with children": 1
+      "Other": 1
      }
     },
     "Yes — same service category": {
@@ -390,20 +392,20 @@
   },
   {
    "question": "In the last 90 days after that Urban Company booking, did your household need another home service (cleaning, repair, maintenance, salon, etc.)?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "multi_select",
    "counts": {
-    "No other need came up": 9,
-    "Yes, one other need": 8,
+    "No other need came up": 10,
+    "Yes, one other need": 9,
     "I’m not sure / can’t remember": 6,
     "Yes, two or more needs": 5
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "No other need came up": 1,
+      "No other need came up": 2,
       "Yes, one other need": 1,
       "Yes, two or more needs": 1,
       "I’m not sure / can’t remember": 1
@@ -426,10 +428,10 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
+      "Yes, one other need": 3,
       "Yes, two or more needs": 3,
-      "Yes, one other need": 2,
       "I’m not sure / can’t remember": 1,
       "No other need came up": 1
      }
@@ -446,21 +448,21 @@
   },
   {
    "question": "If another need came up, what happened the next time your household needed a home service?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Booked Urban Company again": 15,
-    "Did it myself / household handled it": 6,
+    "Booked Urban Company again": 16,
+    "Did it myself / household handled it": 7,
     "Used a local technician / regular provider / maid": 4,
     "Postponed it / did not get it done": 2,
     "Used another app / platform": 1
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "Did it myself / household handled it": 2,
+      "Did it myself / household handled it": 3,
       "Booked Urban Company again": 1,
       "Used another app / platform": 1
      }
@@ -483,9 +485,9 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "Booked Urban Company again": 6,
+      "Booked Urban Company again": 7,
       "Used a local technician / regular provider / maid": 1
      }
     },
@@ -499,23 +501,23 @@
   },
   {
    "question": "When something at home needs fixing, cleaning or maintenance, who usually takes the lead in getting it done?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "I identify the need and arrange the service": 13,
+    "I identify the need and arrange the service": 14,
     "We decide together": 6,
     "My parents / elders usually decide and arrange it": 5,
-    "My spouse / partner usually decides and arranges it": 2,
+    "My spouse / partner usually decides and arranges it": 3,
     "Someone else identifies the need, but I arrange it": 2
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "We decide together": 2,
-      "I identify the need and arrange the service": 1,
-      "My spouse / partner usually decides and arranges it": 1
+      "My spouse / partner usually decides and arranges it": 2,
+      "I identify the need and arrange the service": 1
      }
     },
     "No": {
@@ -536,9 +538,9 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "I identify the need and arrange the service": 2,
+      "I identify the need and arrange the service": 3,
       "We decide together": 2,
       "My parents / elders usually decide and arrange it": 2,
       "Someone else identifies the need, but I arrange it": 1
@@ -555,31 +557,35 @@
   },
   {
    "question": "In the last 6 months, what home-service needs has your household had? Select all that apply.",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "multi_select",
    "counts": {
-    "Bathroom / kitchen cleaning": 21,
-    "Deep cleaning": 20,
-    "Plumbing": 9,
+    "Bathroom / kitchen cleaning": 23,
+    "Deep cleaning": 22,
+    "Plumbing": 10,
+    "Electrical work": 10,
+    "Salon / beauty at home": 10,
     "AC service or repair": 9,
-    "Salon / beauty at home": 9,
-    "Electrical work": 8,
-    "Appliance repair (washing machine, fridge, RO, etc.)": 7,
-    "Carpentry": 3,
-    "Other": 3,
-    "Painting": 1,
+    "Appliance repair (washing machine, fridge, RO, etc.)": 8,
+    "Carpentry": 4,
+    "Other": 4,
+    "Painting": 2,
     "No other service needs": 1
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "Deep cleaning": 4,
-      "Bathroom / kitchen cleaning": 3,
+      "Deep cleaning": 5,
+      "Bathroom / kitchen cleaning": 4,
       "AC service or repair": 2,
-      "Other": 1,
-      "Salon / beauty at home": 1
+      "Other": 2,
+      "Salon / beauty at home": 1,
+      "Plumbing": 1,
+      "Electrical work": 1,
+      "Appliance repair (washing machine, fridge, RO, etc.)": 1,
+      "Carpentry": 1
      }
     },
     "No": {
@@ -609,16 +615,17 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "Bathroom / kitchen cleaning": 7,
-      "Deep cleaning": 5,
+      "Bathroom / kitchen cleaning": 8,
+      "Deep cleaning": 6,
+      "Electrical work": 5,
+      "Salon / beauty at home": 5,
       "Plumbing": 4,
-      "Electrical work": 4,
       "AC service or repair": 4,
-      "Salon / beauty at home": 4,
       "Appliance repair (washing machine, fridge, RO, etc.)": 1,
-      "Other": 1
+      "Other": 1,
+      "Painting": 1
      }
     },
     "Yes — same service category": {
@@ -638,12 +645,12 @@
   },
   {
    "question": "For the most recent need (other than your anchor booking), who actually did the work?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "A local person I already knew": 9,
-    "Urban Company": 8,
+    "A local person I already knew": 10,
+    "Urban Company": 9,
     "Not applicable — no other need": 4,
     "I did it myself": 3,
     "Another app / online platform": 3,
@@ -651,10 +658,10 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
+      "A local person I already knew": 2,
       "I did it myself": 1,
-      "A local person I already knew": 1,
       "Urban Company": 1,
       "Another app / online platform": 1
      }
@@ -679,10 +686,10 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "A local person I already knew": 3,
-      "Urban Company": 2,
+      "Urban Company": 3,
       "Not applicable — no other need": 2
      }
     },
@@ -697,25 +704,25 @@
   },
   {
    "question": "Which issues have you personally faced with a home-service app or traditional provider in the last 6 months? Select all that apply.",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "multi_select",
    "counts": {
-    "No issues faced": 14,
-    "Booking reliability or scheduling": 6,
-    "Pricing, billing or payment transparency": 5,
+    "No issues faced": 15,
+    "Booking reliability or scheduling": 7,
+    "Pricing, billing or payment transparency": 6,
     "Trust, safety or professional conduct": 4,
+    "Service quality or incomplete work": 4,
     "Other": 3,
-    "Service quality or incomplete work": 3,
     "App reliability, service coverage or access": 3,
     "Materials, products or property damage": 2,
-    "Support / communication / issue resolution": 1
+    "Support / communication / issue resolution": 2
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "No issues faced": 2,
+      "No issues faced": 3,
       "Trust, safety or professional conduct": 1,
       "Other": 1,
       "Booking reliability or scheduling": 1
@@ -742,14 +749,15 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
-      "Pricing, billing or payment transparency": 3,
-      "Booking reliability or scheduling": 3,
-      "Service quality or incomplete work": 2,
+      "Pricing, billing or payment transparency": 4,
+      "Booking reliability or scheduling": 4,
+      "Service quality or incomplete work": 3,
       "Trust, safety or professional conduct": 2,
       "Materials, products or property damage": 2,
-      "No issues faced": 1
+      "No issues faced": 1,
+      "Support / communication / issue resolution": 1
      }
     },
     "Yes — same service category": {
@@ -765,27 +773,28 @@
   },
   {
    "question": "Which TWO of these issues would be most likely to stop you from booking the same provider or app again?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "multi_select",
    "counts": {
-    "Trust, safety or professional conduct": 12,
-    "Pricing, billing or payment transparency": 11,
+    "Trust, safety or professional conduct": 13,
+    "Pricing, billing or payment transparency": 13,
     "None of these": 8,
     "Service quality or incomplete work": 8,
-    "Support / communication / issue resolution": 5,
+    "Support / communication / issue resolution": 7,
     "Materials, products or property damage": 3,
     "App reliability, service coverage or access": 2,
     "Booking reliability or scheduling": 2
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "None of these": 2,
-      "Trust, safety or professional conduct": 1,
-      "Pricing, billing or payment transparency": 1,
-      "Booking reliability or scheduling": 1
+      "Trust, safety or professional conduct": 2,
+      "Pricing, billing or payment transparency": 2,
+      "Booking reliability or scheduling": 1,
+      "Support / communication / issue resolution": 1
      }
     },
     "No": {
@@ -811,14 +820,14 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "Service quality or incomplete work": 5,
-      "Pricing, billing or payment transparency": 4,
+      "Pricing, billing or payment transparency": 5,
       "Trust, safety or professional conduct": 3,
       "Materials, products or property damage": 2,
-      "None of these": 1,
-      "Support / communication / issue resolution": 1
+      "Support / communication / issue resolution": 2,
+      "None of these": 1
      }
     },
     "Yes — same service category": {
@@ -835,19 +844,19 @@
   },
   {
    "question": "Thinking about your most recent home-service experience, how smooth was the overall process—from finding a provider to completion?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
     "4": 13,
-    "5": 8,
+    "5": 10,
     "3": 7
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "5": 3,
+      "5": 4,
       "4": 1
      }
     },
@@ -868,10 +877,11 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "4": 6,
-      "3": 1
+      "3": 1,
+      "5": 1
      }
     },
     "Yes — same service category": {
@@ -885,7 +895,7 @@
   },
   {
    "question": "Without opening the app, complete this sentence: “Urban Company is the place I go for ______.”",
-   "n_answered": 27,
+   "n_answered": 29,
    "n_missing": 1,
    "type": "free_text",
    "answers": [
@@ -905,8 +915,10 @@
     "Instant help",
     "Multiple services",
     "My need",
+    "Not sure.",
     "Nothing - I have not used it",
     "Quick access to multiple services.",
+    "Reliable and professional services.",
     "Repair works",
     "Repairs",
     "Sometimes",
@@ -916,23 +928,25 @@
   },
   {
    "question": "After the Urban Company service was completed, what happened to your relationship with the professional who visited?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
     "They were a one-time provider; I did not keep their details": 13,
     "I don’t remember / not applicable": 7,
     "I saved their number but have not contacted them": 6,
-    "I wanted the same professional again but could not reach / rebook them": 1,
-    "I contacted them directly for another job": 1
+    "I wanted the same professional again but could not reach / rebook them": 2,
+    "I contacted them directly for another job": 1,
+    "I would prefer a different professional next time": 1
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "I don’t remember / not applicable": 2,
       "They were a one-time provider; I did not keep their details": 1,
-      "I saved their number but have not contacted them": 1
+      "I saved their number but have not contacted them": 1,
+      "I wanted the same professional again but could not reach / rebook them": 1
      }
     },
     "No": {
@@ -954,11 +968,12 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "I saved their number but have not contacted them": 3,
       "They were a one-time provider; I did not keep their details": 2,
-      "I don’t remember / not applicable": 2
+      "I don’t remember / not applicable": 2,
+      "I would prefer a different professional next time": 1
      }
     },
     "Yes — same service category": {
@@ -971,11 +986,11 @@
   },
   {
    "question": "If you needed each of these services tomorrow, who would you be most likely to contact first?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Deep cleaning": 18,
+    "Deep cleaning": 20,
     "Salon / beauty at home": 3,
     "AC service / repair": 3,
     "Appliance repair": 2,
@@ -984,9 +999,9 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "Deep cleaning": 4
+      "Deep cleaning": 5
      }
     },
     "No": {
@@ -1006,10 +1021,10 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "Salon / beauty at home": 3,
-      "Deep cleaning": 2,
+      "Deep cleaning": 3,
       "Electrical work": 1,
       "Appliance repair": 1
      }
@@ -1024,7 +1039,7 @@
   },
   {
    "question": "Think of one service need you did not give to Urban Company. What was the main reason?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
@@ -1032,21 +1047,22 @@
     "I wanted to compare options": 4,
     "Price / value influenced my choice": 4,
     "The job felt too small / informal": 3,
+    "I did not know UC offered it": 3,
     "I did not think of Urban Company": 3,
     "Other": 2,
     "Someone recommended another provider": 2,
     "I already trusted another provider": 2,
-    "I did not know UC offered it": 1,
     "App booking felt like extra effort": 1
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "The job felt too small / informal": 1,
       "Other": 1,
       "App booking felt like extra effort": 1,
-      "I wanted to compare options": 1
+      "I wanted to compare options": 1,
+      "I did not know UC offered it": 1
      }
     },
     "No": {
@@ -1069,14 +1085,15 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "Someone recommended another provider": 2,
       "No such need / have not chosen another provider": 1,
       "Price / value influenced my choice": 1,
       "I wanted to compare options": 1,
       "Other": 1,
-      "I did not think of Urban Company": 1
+      "I did not think of Urban Company": 1,
+      "I did not know UC offered it": 1
      }
     },
     "Yes — same service category": {
@@ -1090,7 +1107,7 @@
   },
   {
    "question": "What is the strongest reason you would choose one home-service provider over another?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
@@ -1098,19 +1115,20 @@
     "I can compare providers before deciding": 6,
     "They have worked in my home before": 6,
     "They are easy to reach if something goes wrong": 3,
+    "A person I trust recommended them": 3,
     "They are available when I need them": 3,
-    "A person I trust recommended them": 2,
-    "They understand my home's specific needs": 1,
+    "They understand my home's specific needs": 2,
     "I can judge their ratings and reviews": 1
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "I know what quality to expect": 1,
       "They understand my home's specific needs": 1,
       "They have worked in my home before": 1,
-      "I can compare providers before deciding": 1
+      "I can compare providers before deciding": 1,
+      "A person I trust recommended them": 1
      }
     },
     "No": {
@@ -1131,14 +1149,15 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "They are available when I need them": 2,
       "A person I trust recommended them": 1,
       "I can compare providers before deciding": 1,
       "They are easy to reach if something goes wrong": 1,
       "I know what quality to expect": 1,
-      "I can judge their ratings and reviews": 1
+      "I can judge their ratings and reviews": 1,
+      "They understand my home's specific needs": 1
      }
     },
     "Yes — same service category": {
@@ -1153,13 +1172,13 @@
   },
   {
    "question": "Without changing prices or offering discounts, which ONE improvement would make you most likely to use a home-service app again when another need comes up?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
-    "Guided diagnosis to help identify the right service": 6,
+    "Guided diagnosis to help identify the right service": 7,
+    "Easier rebooking of a professional I already trust": 6,
     "None of these would change my behaviour": 5,
-    "Easier rebooking of a professional I already trust": 5,
     "A clear post-visit record of work done, parts used and warranty coverage": 5,
     "Other": 5,
     "Timely reminders when a home-care task is actually due": 1,
@@ -1167,12 +1186,13 @@
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
       "None of these would change my behaviour": 1,
       "Timely reminders when a home-care task is actually due": 1,
       "Other": 1,
-      "Easier rebooking of a professional I already trust": 1
+      "Easier rebooking of a professional I already trust": 1,
+      "Guided diagnosis to help identify the right service": 1
      }
     },
     "No": {
@@ -1195,12 +1215,12 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "Guided diagnosis to help identify the right service": 3,
       "None of these would change my behaviour": 2,
-      "Other": 1,
-      "Easier rebooking of a professional I already trust": 1
+      "Easier rebooking of a professional I already trust": 2,
+      "Other": 1
      }
     },
     "Yes — same service category": {
@@ -1215,23 +1235,23 @@
   },
   {
    "question": "Imagine a tool that helps you keep track of home services and understand what may need attention. What would concern you most?",
-   "n_answered": 28,
+   "n_answered": 30,
    "n_missing": 0,
    "type": "single_select",
    "counts": {
     "It might prioritise the company's interests over mine": 10,
-    "Nothing in particular": 7,
+    "Nothing in particular": 8,
     "It might recommend services I do not actually need": 3,
     "It might send too many reminders": 3,
-    "I would be concerned about sharing information about my home": 2,
+    "I would be concerned about sharing information about my home": 3,
     "I would not find this kind of tool useful": 2,
     "It might give incorrect advice about what is due": 1
    },
    "by_return_status": {
     "I’m not sure / can’t remember": {
-     "n": 4,
+     "n": 5,
      "counts": {
-      "Nothing in particular": 1,
+      "Nothing in particular": 2,
       "It might send too many reminders": 1,
       "I would be concerned about sharing information about my home": 1,
       "It might prioritise the company's interests over mine": 1
@@ -1256,11 +1276,11 @@
      }
     },
     "Yes — a different core service category": {
-     "n": 7,
+     "n": 8,
      "counts": {
       "It might prioritise the company's interests over mine": 4,
-      "Nothing in particular": 2,
-      "I would be concerned about sharing information about my home": 1
+      "I would be concerned about sharing information about my home": 2,
+      "Nothing in particular": 2
      }
     },
     "Yes — same service category": {
@@ -1275,7 +1295,7 @@
   },
   {
    "question": "How did you first find urban company?",
-   "n_answered": 16,
+   "n_answered": 18,
    "n_missing": 12,
    "type": "free_text",
    "answers": [
@@ -1283,6 +1303,7 @@
     "Ads",
     "Advertisement on social media",
     "Don't remember",
+    "Exactly i dont remember. But app is always available in my phone.",
     "Google",
     "Ios",
     "It was good",
@@ -1291,6 +1312,7 @@
     "Online advertisment",
     "Referral",
     "Social media",
+    "TV advertisement",
     "Through a common friend",
     "Word of Mouth"
    ]
