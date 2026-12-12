@@ -4,7 +4,7 @@ An AI-powered research engine that turns public Urban Company customer feedback 
 opportunities for one metric: **the share of customers who complete another booking within 90 days of a core-category
 anchor booking.** Part 1 of a NextLeap Product Management case. Independent student work, not affiliated with Urban Company.
 
-**Live site:** https://gangulapallavi.github.io/UC-Discovery-Engine-NL/ (after GitHub Pages is enabled; see `docs/DEPLOY.md`)
+**Live site:** https://productprg.github.io/UC-Discovery-Engine-NL/ (after GitHub Pages is enabled; see `docs/DEPLOY.md`)
 
 ## What it does
 | Module | What you can do |

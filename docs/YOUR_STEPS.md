@@ -1,12 +1,12 @@
 # What Pallavi needs to do (about 1 hour in total)
 
 ## Step 1: Turn on the public website (2 minutes)
-1. Open https://github.com/gangulapallavi/UC-Discovery-Engine-NL
+1. Open https://github.com/productprg/UC-Discovery-Engine-NL
 2. Click **Settings** (the gear tab at the top of the repo, at the far right).
 3. In the left menu, under *Code and automation*, click **Pages**.
 4. Under **Build and deployment** → **Source**, choose **Deploy from a branch**.
 5. Under **Branch**, choose **main**, leave the folder as **/ (root)**, and click **Save**.
-6. Wait 1 to 2 minutes and refresh. A box appears: "Your site is live at https://gangulapallavi.github.io/UC-Discovery-Engine-NL/".
+6. Wait 1 to 2 minutes and refresh. A box appears: "Your site is live at https://productprg.github.io/UC-Discovery-Engine-NL/".
 
 ## Step 2: Collect more public reviews (3 clicks, then about 15 minutes of waiting)
 1. In the repo, click the **Actions** tab.

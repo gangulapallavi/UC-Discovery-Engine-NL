@@ -1,6 +1,6 @@
 # AI Evidence Log: UC Discovery Engine (Part 1)
 
-Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-11T19:56:47+00:00. Live engine: https://gangulapallavi.github.io/UC-Discovery-Engine-NL/
+Generated from the repository data by `scripts/build_evidence_log.py`. Dataset built 2026-12-11T19:56:47+00:00. Live engine: https://productprg.github.io/UC-Discovery-Engine-NL/
 
 ## 1. Objective, metric and scope
 **Metric.** For a selected month, each customer whose first completed booking that month is in a core category (InstaHelp excluded) is an anchor, counted once. Numerator: anchors with at least one later qualifying completed booking (any category) within 90 days, excluding redos, warranty claims and refunded bookings. Denominator: anchors with a fully observed 90-day window. **Public feedback cannot measure this rate.** Stated intent is not completed behaviour, and review frequencies are never converted into a retention rate.
