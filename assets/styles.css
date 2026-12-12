@@ -355,3 +355,6 @@ ol.corr details p{padding:0 20px 16px;margin:0}
 @media (max-width:700px){.drow{grid-template-columns:1fr 90px}.drow .dtrack{grid-column:1/-1;order:3}}
 .legend i.dot-l{display:inline-block;border-radius:50%;width:11px!important;height:11px!important;min-height:11px;box-sizing:border-box;padding:0}.legend i.dot-l.open{background:transparent;border:2px solid var(--ink-3)}
 .dot{width:15px;height:15px;margin-left:-7.5px;top:1.5px}
+/* Research assistant question box: clear coloured outline in light and dark mode */
+.desk-input #desk-q{border:2px solid var(--c5);box-shadow:0 0 0 3px color-mix(in srgb,var(--c5) 18%,transparent)}
+.desk-input #desk-q:focus{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c5) 35%,transparent)}
