@@ -26,7 +26,6 @@ main:focus{outline:none}
 .masthead{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
 .mast-inner{display:flex;align-items:center;gap:18px;height:52px}
 .wordmark{font-family:var(--serif);font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.wordmark .dot{width:11px;height:11px;border-radius:50%;border:3px solid var(--accent)}
 nav{min-width:0;flex:1}
 nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
@@ -348,13 +347,13 @@ ol.corr details p{padding:0 20px 16px;margin:0}
 .drow{display:grid;grid-template-columns:minmax(140px,30%) 1fr 110px;align-items:center;gap:14px;font-size:14px}
 .dtrack{position:relative;height:18px;background:linear-gradient(var(--rule),var(--rule)) center/100% 2px no-repeat}
 .dline{position:absolute;top:7px;height:4px;border-radius:2px;opacity:.45}
-.dot{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--paper)}
-.dot.open{background:var(--paper);border:2px solid var(--ink-3)}
+.dumb .dot{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--paper)}
+.dumb .dot.open{background:var(--paper);border:2px solid var(--ink-3)}
 .dval{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}.dval b{color:var(--ink)}
 .dot-l{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink-2);margin-right:6px;vertical-align:-1px}.dot-l.open{background:transparent;border:2px solid var(--ink-3)}
 @media (max-width:700px){.drow{grid-template-columns:1fr 90px}.drow .dtrack{grid-column:1/-1;order:3}}
 .legend i.dot-l{display:inline-block;border-radius:50%;width:11px!important;height:11px!important;min-height:11px;box-sizing:border-box;padding:0}.legend i.dot-l.open{background:transparent;border:2px solid var(--ink-3)}
-.dot{width:15px;height:15px;margin-left:-7.5px;top:1.5px}
+.dumb .dot{width:15px;height:15px;margin-left:-7.5px;top:1.5px}
 /* Research assistant question box: clear coloured outline in light and dark mode */
 .desk-input #desk-q{border:2px solid var(--c5);box-shadow:0 0 0 3px color-mix(in srgb,var(--c5) 18%,transparent)}
 .desk-input #desk-q:focus{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c5) 35%,transparent)}
